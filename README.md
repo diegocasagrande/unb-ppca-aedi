@@ -12,6 +12,10 @@ python -m venv .venv
 .venv/bin/python main.py --grupo 4 --sem-relatorio   # sem relatório, parecer e planilha
 ```
 
+O relatório precisa de duas ferramentas externas: **pandoc** (md → docx/html) e um **Chromium** para o Playwright (html → pdf A4). Use `.venv/bin/playwright install chromium` ou deixe o código usar o Chrome/Chromium instalado no sistema.
+
+`main.py` termina rodando `src/checar_textos.py`, que falha se algum template de `src/textos_grupo.py` citar uma chave inexistente em `saidas/resultados.json`, se houver número digitado fora dos marcadores, se o parecer passar de 1 página ou se o relatório passar de 30.
+
 O comando único `python main.py --grupo 4` executa, em ordem, o gerador das bases (Parte A), as análises das Questões 2 a 13 (Parte B), a SMC de decisão da Questão 14 (Parte C) e a geração do relatório.
 
 ## Semente e reprodutibilidade
@@ -31,7 +35,8 @@ O comando único `python main.py --grupo 4` executa, em ordem, o gerador das bas
 | `saidas/resultados.json` | Todos os números citados no relatório |
 | `saidas/tabelas/` | Tabelas em CSV |
 | `saidas/figuras/` | Gráficos em PNG |
-| `relatorio/` | Relatório técnico, parecer executivo (Q15) e planilha Excel |
+| `relatorio/` | `relatorio_tecnico.{md,docx,pdf}`, `parecer_executivo.{md,docx,pdf}` (Q15) e `parecer_numeros.csv` (cada número do parecer com a chave de origem) |
+| `saidas/resultados.xlsx` | Planilha Excel com as 5 bases e todas as tabelas de `saidas/tabelas/`, uma aba por arquivo |
 | `memorial_ia/` | Memorial do Uso de IA; `memorial_ia/anexos/` guarda os anexos |
 | `prova/` | Enunciado da prova |
 
@@ -39,6 +44,8 @@ O comando único `python main.py --grupo 4` executa, em ordem, o gerador das bas
 
 1. Código do gerador (Parte A) e das análises (Partes B e C), executável com um único comando e a semente do grupo.
 2. Bases geradas em `dados/`: `unidades.csv`, `ataques.csv`, `perdas.csv`, `painel_trimestral.csv` e `serie_mensal.csv`. O arquivo auxiliar `lambda_programado.csv` traz as taxas teóricas λ_{u,t} usadas na verificação. `sha256.json` guarda o hash de cada base, para conferir a reprodutibilidade. A coluna `p_programado` de `ataques.csv` é auxiliar, usada só na Q2 (fora da Parte B).
-3. Relatório técnico de até 30 páginas, organizado pelas Questões 1 a 14 (`relatorio/`).
-4. Parecer executivo de uma página, a Questão 15 (`relatorio/`).
+3. Relatório técnico de até 30 páginas, organizado pelas Questões 1 a 14 (`relatorio/relatorio_tecnico.pdf`, também em .docx e .md).
+4. Parecer executivo de uma página, a Questão 15 (`relatorio/parecer_executivo.pdf`, também em .docx e .md).
+
+Todo número do relatório e do parecer é lido de `saidas/resultados.json` por marcadores `{{chave|formato}}` (`src/marcadores.py`). As seções "Leitura do grupo" e o parecer ficam em `src/textos_grupo.py` como templates e começam com a marca "[RASCUNHO DA IA — revisar pelo grupo]", que só o grupo remove ao revisar. Os PDFs, DOCX e o XLSX carregam carimbos de data internos, então não são idênticos byte a byte entre execuções; as bases e o `resultados.json` são.
 5. Memorial do Uso de IA (`memorial_ia/`).
