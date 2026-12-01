@@ -75,5 +75,69 @@
       "perda_total_rs": 87423560.54094617,
       "lambda_total_programado": 2956.1981716081364
     }
+  },
+  "bases": {
+    "linhas": {
+      "unidades": 24,
+      "ataques": 2965,
+      "perdas": 1248,
+      "painel_trimestral": 288,
+      "serie_mensal": 36
+    },
+    "sha256": {
+      "unidades": "d25c2828164291e35d130429717e06c586825e7cf628f737e9bdd8c62de29381",
+      "ataques": "45b72f1808ad49ec85fda29532ae54fdd8516a54638cb6e1ab56ea28fc73b551",
+      "perdas": "2c73b241bd05982cf32074e2e42da2f1c97e4b4546a3e6d5e6333770c086bd0e",
+      "painel_trimestral": "2ec36b12821aa894cb219c1afd777b30d2762af37ca53044cf93d54dc2c8fe00",
+      "serie_mensal": "166dda27a19a7e2f58e2ae271b4ef4f99e638c69e76323342db094a9d356d641"
+    }
+  },
+  "q02": {
+    "a": {
+      "n_unidades_abs_z_maior_1_96": 3,
+      "unidades_abs_z_maior_1_96": [
+        5,
+        9,
+        13
+      ],
+      "esperado_sob_h0": 1.2000000000000002,
+      "correlacao_obs_teorica": 0.9221316475422269,
+      "z_max_abs": 2.999498792758639
+    },
+    "b": {
+      "unidade_sem_soc_escolhida": 23,
+      "criterio_escolha": "média observada mediana entre as sem SOC (ordem crescente, posição len//2)",
+      "escolhida_media_obs": 3.3333333333333335,
+      "escolhida_var_obs_ddof1": 3.7714285714285714,
+      "escolhida_indice_var_media": 1.1314285714285715,
+      "escolhida_media_desvio_quad_rel": 1.235174212094658,
+      "indice_var_media_mediano_sem_soc": 1.1432653061224491,
+      "media_desvio_quad_rel_mediano_sem_soc": 1.1492643914143819,
+      "agregado_n_unidades_mes": 864,
+      "agregado_media": 3.431712962962963,
+      "agregado_var_ddof1": 5.056745150422729,
+      "agregado_indice_var_media": 1.4735338313542117,
+      "agregado_media_desvio_quad_rel": 1.0650793704041197,
+      "decomposicao_variancia": {
+        "variancia_total_ddof0": 5.050892436128258,
+        "media_das_variancias_ddof0": 4.1391782407407405,
+        "variancia_das_medias_ddof0": 0.9117141953875171,
+        "soma_componentes": 5.050892436128257,
+        "fracao_entre_unidades": 0.18050556548505475
+      }
+    },
+    "c": {
+      "n_ataques": 2965,
+      "tipos_max_abs_z": 2.9842899506038036,
+      "qui_quadrado": 10.872641130651248,
+      "qui_quadrado_gl": 5,
+      "qui_quadrado_p_valor": 0.05396443254650036,
+      "qui_quadrado_rejeita_5pct": false,
+      "taxa_materializacao_obs": 0.4209106239460371,
+      "media_p_programado": 0.4310776697317369,
+      "ep_materializacao": 0.007969444035418142,
+      "z_materializacao": -1.275753457896806,
+      "n_materializados": 1248
+    }
   }
 }

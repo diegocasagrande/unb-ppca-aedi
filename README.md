@@ -38,7 +38,7 @@ O comando único `python main.py --grupo 4` executa, em ordem, o gerador das bas
 ## Entregáveis
 
 1. Código do gerador (Parte A) e das análises (Partes B e C), executável com um único comando e a semente do grupo.
-2. Bases geradas em `dados/`: `unidades.csv`, `ataques.csv`, `perdas.csv`, `painel_trimestral.csv` e `serie_mensal.csv`. O arquivo auxiliar `lambda_programado.csv` traz as taxas teóricas λ_{u,t} usadas na verificação.
+2. Bases geradas em `dados/`: `unidades.csv`, `ataques.csv`, `perdas.csv`, `painel_trimestral.csv` e `serie_mensal.csv`. O arquivo auxiliar `lambda_programado.csv` traz as taxas teóricas λ_{u,t} usadas na verificação. `sha256.json` guarda o hash de cada base, para conferir a reprodutibilidade. A coluna `p_programado` de `ataques.csv` é auxiliar, usada só na Q2 (fora da Parte B).
 3. Relatório técnico de até 30 páginas, organizado pelas Questões 1 a 14 (`relatorio/`).
 4. Parecer executivo de uma página, a Questão 15 (`relatorio/`).
 5. Memorial do Uso de IA (`memorial_ia/`).

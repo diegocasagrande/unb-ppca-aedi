@@ -204,6 +204,87 @@ def salvar_lambda(lambda_programado: pd.DataFrame) -> None:
     lambda_programado[cols].to_csv(util.DADOS / "lambda_programado.csv", index=False)
 
 
+def montar_bases(g: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
+    """PASSO 3 — CALCULAR: monta as cinco bases a partir dos sorteios (precisão completa).
+
+    Agregações (painel e série) somam as perdas sem arredondar; os arredondamentos
+    pedidos para os CSVs são aplicados só em `salvar`.
+    """
+    un, at = g["unidades"], g["ataques"].copy()
+    at.insert(0, "id_ataque", np.arange(1, len(at) + 1))       # ordem: mês → unidade → ataque
+    at["data"] = (at["ano"].astype(str) + "-" + at["mes"].map("{:02d}".format) + "-"
+                  + at["dia"].map("{:02d}".format))
+    ataques = at[["id_ataque", "unidade", "data", "ano", "mes", "trimestre", "tipo",
+                  "fora_expediente", "cvss", "tempo_deteccao_h", "materializou"]].copy()
+    ataques["p_programado"] = at["p_materializacao"]
+
+    mat = at[at["materializou"] == 1]
+    perdas = pd.DataFrame({
+        "id_perda": np.arange(1, len(mat) + 1),
+        "id_ataque": mat["id_ataque"].to_numpy(),
+        "unidade": mat["unidade"].to_numpy(),
+        "data": mat["data"].to_numpy(),
+        "tipo": mat["tipo"].to_numpy(),
+        "tempo_deteccao_h": mat["tempo_deteccao_h"].to_numpy(),
+        "perda_rs": mat["perda_rs"].to_numpy(),
+    })
+
+    # painel unidade × trimestre: grade completa 24 × 12, com zeros
+    grade = pd.MultiIndex.from_product([un["unidade"], range(1, 13)], names=["unidade", "trimestre"])
+    ag = at.groupby(["unidade", "trimestre"]).agg(
+        n_ataques=("id_ataque", "size"), n_perdas=("materializou", "sum"),
+        perda_total=("perda_rs", "sum"))
+    painel = ag.reindex(grade, fill_value=0).reset_index()
+    painel["n_ataques"] = painel["n_ataques"].astype(int)
+    painel["n_perdas"] = painel["n_perdas"].astype(int)
+    painel["perda_total"] = painel["perda_total"].astype(float)
+    painel = painel.merge(un, on="unidade", how="left")[
+        ["unidade", "trimestre", "n_ataques", "n_perdas", "perda_total",
+         "servicos", "patch", "treino", "soc"]]
+
+    # série mensal: 36 meses
+    at["t"] = (at["ano"] - ANO_INICIAL) * 12 + at["mes"]
+    sm = at.groupby("t").agg(n_ataques=("id_ataque", "size"), n_perdas=("materializou", "sum"),
+                             perda_total=("perda_rs", "sum")).reindex(range(1, N_MESES + 1),
+                                                                     fill_value=0)
+    serie = pd.DataFrame({
+        "mes_ref": [f"{ANO_INICIAL + (t - 1) // 12}-{(t - 1) % 12 + 1:02d}" for t in sm.index],
+        "n_ataques": sm["n_ataques"].astype(int).to_numpy(),
+        "n_perdas": sm["n_perdas"].astype(int).to_numpy(),
+        "perda_total": sm["perda_total"].astype(float).to_numpy(),
+    })
+    return {"unidades": un.copy(), "ataques": ataques, "perdas": perdas,
+            "painel_trimestral": painel, "serie_mensal": serie}
+
+
+def salvar(bases: dict[str, pd.DataFrame]) -> dict[str, str]:
+    """Exporta as cinco bases para dados/ (to_csv padrão, index=False) e grava dados/sha256.json.
+
+    Arredondamentos só na exportação: cvss 1 casa, tempo_deteccao_h 4, p_programado 10,
+    perda_rs e perda_total 2. unidades.csv em precisão total.
+    """
+    import hashlib
+    import json
+
+    util.DADOS.mkdir(parents=True, exist_ok=True)
+    out = {k: v.copy() for k, v in bases.items()}
+    out["ataques"]["cvss"] = out["ataques"]["cvss"].round(1)
+    out["ataques"]["tempo_deteccao_h"] = out["ataques"]["tempo_deteccao_h"].round(4)
+    out["ataques"]["p_programado"] = out["ataques"]["p_programado"].round(10)
+    out["perdas"]["tempo_deteccao_h"] = out["perdas"]["tempo_deteccao_h"].round(4)
+    out["perdas"]["perda_rs"] = out["perdas"]["perda_rs"].round(2)
+    out["painel_trimestral"]["perda_total"] = out["painel_trimestral"]["perda_total"].round(2)
+    out["serie_mensal"]["perda_total"] = out["serie_mensal"]["perda_total"].round(2)
+
+    hashes = {}
+    for nome in util.BASES:
+        caminho = util.DADOS / f"{nome}.csv"
+        out[nome].to_csv(caminho, index=False)
+        hashes[nome] = hashlib.sha256(caminho.read_bytes()).hexdigest()
+    (util.DADOS / "sha256.json").write_text(json.dumps(hashes, indent=2) + "\n", encoding="utf-8")
+    return hashes
+
+
 # =====================================================================
-# PASSO 4 — ANALISAR: Questão 2 (src/q02_verificacao.py, próxima etapa)
+# PASSO 4 — ANALISAR: Questão 2 (src/q02_verificacao.py)
 # =====================================================================
