@@ -139,5 +139,390 @@
       "z_materializacao": -1.275753457896806,
       "n_materializados": 1248
     }
+  },
+  "q03": {
+    "a": {
+      "n_colunas_classificadas": 18,
+      "estrutura_geral": "Dados em microdados (uma linha por evento) com dimensão temporal (36 meses) e de grupo (24 unidades): ataques.csv e perdas.csv são registros transversais empilhados no tempo; o painel trimestral é um painel balanceado (unidade × trimestre) e a série mensal é uma série temporal.",
+      "populacao": "Todos os ataques cibernéticos (e as perdas decorrentes) a que as 24 unidades da ANDI estão e estarão expostas sob o mesmo processo gerador — inclusive 2026.",
+      "amostra": "Os ataques registrados pelo SOC de jan/2023 a dez/2025 (ataques.csv) e as perdas materializadas (perdas.csv).",
+      "unidade_de_observacao": "O ataque (ataques.csv) e o ataque materializado em perda (perdas.csv); no painel, a unidade-trimestre.",
+      "parametro": "Medidas desconhecidas da população: por exemplo, a perda média e a mediana por incidente, a probabilidade de materialização e a taxa média de ataques por unidade-mês. As estatísticas calculadas nas bases são suas estimativas."
+    },
+    "b": {
+      "n_ataques": 2965,
+      "freq_tipo": [
+        {
+          "tipo": "Phishing",
+          "freq_abs": 1005,
+          "freq_rel": 0.33895446880269814,
+          "freq_abs_acum": 1005,
+          "freq_rel_acum": 0.33895446880269814
+        },
+        {
+          "tipo": "Força bruta",
+          "freq_abs": 658,
+          "freq_rel": 0.22192242833052275,
+          "freq_abs_acum": 1663,
+          "freq_rel_acum": 0.5608768971332209
+        },
+        {
+          "tipo": "Exploração de vulnerabilidade",
+          "freq_abs": 444,
+          "freq_rel": 0.14974704890387858,
+          "freq_abs_acum": 2107,
+          "freq_rel_acum": 0.7106239460370994
+        },
+        {
+          "tipo": "Malware",
+          "freq_abs": 422,
+          "freq_rel": 0.14232715008431704,
+          "freq_abs_acum": 2529,
+          "freq_rel_acum": 0.8529510961214165
+        },
+        {
+          "tipo": "DDoS",
+          "freq_abs": 279,
+          "freq_rel": 0.09409780775716695,
+          "freq_abs_acum": 2808,
+          "freq_rel_acum": 0.9470489038785834
+        },
+        {
+          "tipo": "Ransomware",
+          "freq_abs": 157,
+          "freq_rel": 0.052951096121416526,
+          "freq_abs_acum": 2965,
+          "freq_rel_acum": 1.0
+        }
+      ],
+      "n_perdas": 1248,
+      "k_sturges": 11,
+      "largura_classe": 131012.28727272729,
+      "perda_min": 944.44,
+      "perda_max": 1442079.6,
+      "fracao_na_primeira_classe": 0.8693910256410257
+    },
+    "c": {
+      "posicao": [
+        {
+          "tipo": "Phishing",
+          "n": 384,
+          "media": 34080.752317708335,
+          "mediana": 20300.795,
+          "moda_classe_modal": 17531.059500000003,
+          "k_sturges": 10,
+          "media_sobre_mediana": 1.6787890482963026
+        },
+        {
+          "tipo": "Força bruta",
+          "n": 199,
+          "media": 22502.13608040201,
+          "mediana": 15416.9,
+          "moda_classe_modal": 11264.098888888888,
+          "k_sturges": 9,
+          "media_sobre_mediana": 1.4595759251472094
+        },
+        {
+          "tipo": "Malware",
+          "n": 192,
+          "media": 59771.14723958333,
+          "mediana": 35751.8,
+          "moda_classe_modal": 54945.147777777776,
+          "k_sturges": 9,
+          "media_sobre_mediana": 1.6718360261464689
+        },
+        {
+          "tipo": "Exploração de vulnerabilidade",
+          "n": 254,
+          "media": 95613.5674409449,
+          "mediana": 56109.685,
+          "moda_classe_modal": 76807.50055555557,
+          "k_sturges": 9,
+          "media_sobre_mediana": 1.7040474820157145
+        },
+        {
+          "tipo": "DDoS",
+          "n": 118,
+          "media": 62302.843050847456,
+          "mediana": 29911.975,
+          "moda_classe_modal": 93801.93750000001,
+          "k_sturges": 8,
+          "media_sobre_mediana": 2.0828729313543306
+        },
+        {
+          "tipo": "Ransomware",
+          "n": 101,
+          "media": 264801.8298019802,
+          "mediana": 187553.43,
+          "moda_classe_modal": 89236.96562499998,
+          "k_sturges": 8,
+          "media_sobre_mediana": 1.411874097967604
+        },
+        {
+          "tipo": "Geral",
+          "n": 1248,
+          "media": 70050.93001602564,
+          "mediana": 29733.88,
+          "moda_classe_modal": 66450.58363636365,
+          "k_sturges": 11,
+          "media_sobre_mediana": 2.3559296673029433
+        }
+      ]
+    }
+  },
+  "q04": {
+    "a": {
+      "tabela": [
+        {
+          "tipo": "Phishing",
+          "n": 384,
+          "media": 34080.752317708335,
+          "desvio_padrao": 42409.77305095949,
+          "cv": 1.2443907533380183,
+          "q1": 11215.08,
+          "mediana": 20300.795,
+          "q3": 40516.3325,
+          "aiq": 29301.252499999995,
+          "lim_sup_outlier": 84468.21125,
+          "n_outliers": 31,
+          "pct_outliers": 0.08072916666666667,
+          "fatia_perda_outliers": 0.3434967063738275
+        },
+        {
+          "tipo": "Força bruta",
+          "n": 199,
+          "media": 22502.13608040201,
+          "desvio_padrao": 24936.14758290668,
+          "cv": 1.1081680198629917,
+          "q1": 7444.08,
+          "mediana": 15416.9,
+          "q3": 27593.905,
+          "aiq": 20149.824999999997,
+          "lim_sup_outlier": 57818.642499999994,
+          "n_outliers": 18,
+          "pct_outliers": 0.09045226130653267,
+          "fatia_perda_outliers": 0.34684949217596106
+        },
+        {
+          "tipo": "Malware",
+          "n": 192,
+          "media": 59771.14723958333,
+          "desvio_padrao": 94090.44900045585,
+          "cv": 1.5741784012160405,
+          "q1": 19848.822500000002,
+          "mediana": 35751.8,
+          "q3": 67523.9825,
+          "aiq": 47675.159999999996,
+          "lim_sup_outlier": 139036.72249999997,
+          "n_outliers": 12,
+          "pct_outliers": 0.0625,
+          "fatia_perda_outliers": 0.33210964305958635
+        },
+        {
+          "tipo": "Exploração de vulnerabilidade",
+          "n": 254,
+          "media": 95613.5674409449,
+          "desvio_padrao": 128339.7030022947,
+          "cv": 1.3422750184649568,
+          "q1": 28889.9725,
+          "mediana": 56109.685,
+          "q3": 111289.7075,
+          "aiq": 82399.735,
+          "lim_sup_outlier": 234889.31,
+          "n_outliers": 16,
+          "pct_outliers": 0.06299212598425197,
+          "fatia_perda_outliers": 0.3055060626788217
+        },
+        {
+          "tipo": "DDoS",
+          "n": 118,
+          "media": 62302.843050847456,
+          "desvio_padrao": 141371.90369713775,
+          "cv": 2.2691083869440654,
+          "q1": 14754.765,
+          "mediana": 29911.975,
+          "q3": 57597.4225,
+          "aiq": 42842.6575,
+          "lim_sup_outlier": 121861.40875,
+          "n_outliers": 11,
+          "pct_outliers": 0.09322033898305085,
+          "fatia_perda_outliers": 0.49315528011897414
+        },
+        {
+          "tipo": "Ransomware",
+          "n": 101,
+          "media": 264801.8298019802,
+          "desvio_padrao": 225344.8181028728,
+          "cv": 0.8509941878852821,
+          "q1": 110867.12,
+          "mediana": 187553.43,
+          "q3": 329043.26,
+          "aiq": 218176.14,
+          "lim_sup_outlier": 656307.47,
+          "n_outliers": 9,
+          "pct_outliers": 0.0891089108910891,
+          "fatia_perda_outliers": 0.2622604462043813
+        },
+        {
+          "tipo": "Geral",
+          "n": 1248,
+          "media": 70050.93001602564,
+          "desvio_padrao": 123622.49502586052,
+          "cv": 1.7647516599362671,
+          "q1": 14725.1575,
+          "mediana": 29733.88,
+          "q3": 70564.315,
+          "aiq": 55839.1575,
+          "lim_sup_outlier": 154323.05125000002,
+          "n_outliers": 140,
+          "pct_outliers": 0.11217948717948718,
+          "fatia_perda_outliers": 0.5280599284847294
+        }
+      ],
+      "tipo_maior_cv": "DDoS",
+      "maior_cv": 2.2691083869440654,
+      "tipo_maior_fatia_outliers": "DDoS"
+    },
+    "b": {
+      "n_outliers_geral": 140,
+      "pct_outliers_geral": 0.11217948717948718,
+      "fatia_perda_outliers_geral": 0.5280599284847294
+    },
+    "c": {
+      "forma": [
+        {
+          "variavel": "perda_rs",
+          "assimetria": 5.033486568370584,
+          "curtose_pearson": 38.33467703304831
+        },
+        {
+          "variavel": "ln(perda_rs)",
+          "assimetria": 0.24073803840187943,
+          "curtose_pearson": 2.996127990192652
+        }
+      ]
+    },
+    "d": {
+      "covariancias": {
+        "n_ataques": {
+          "n_ataques": 19.5118926636,
+          "perda_total": 605567.6967110676,
+          "servicos": 11.1492450639,
+          "patch": 0.0909231908,
+          "treino": -1.5451323524,
+          "soc": -0.293844367
+        },
+        "perda_total": {
+          "n_ataques": 605567.6967110676,
+          "perda_total": 112299301278.85063,
+          "servicos": 124894.2632113822,
+          "patch": -317121.6977988372,
+          "treino": -178116.6600010723,
+          "soc": -50458.3288037166
+        },
+        "servicos": {
+          "n_ataques": 11.1492450639,
+          "perda_total": 124894.2632113822,
+          "servicos": 25.1428571429,
+          "patch": 9.5531354734,
+          "treino": 4.2719748334,
+          "soc": 0.1533101045
+        },
+        "patch": {
+          "n_ataques": 0.0909231908,
+          "perda_total": -317121.6977988372,
+          "servicos": 9.5531354734,
+          "patch": 40.3517906123,
+          "treino": -4.1431421649,
+          "soc": 0.4807445252
+        },
+        "treino": {
+          "n_ataques": -1.5451323524,
+          "perda_total": -178116.6600010723,
+          "servicos": 4.2719748334,
+          "patch": -4.1431421649,
+          "treino": 14.4773796879,
+          "soc": -0.0986990262
+        },
+        "soc": {
+          "n_ataques": -0.293844367,
+          "perda_total": -50458.3288037166,
+          "servicos": 0.1533101045,
+          "patch": 0.4807445252,
+          "treino": -0.0986990262,
+          "soc": 0.2229965157
+        }
+      },
+      "correlacoes": {
+        "n_ataques": {
+          "n_ataques": 1.0,
+          "perda_total": 0.4090952849,
+          "servicos": 0.5033712978,
+          "patch": 0.0032403622,
+          "treino": -0.0919329094,
+          "soc": -0.1408700381
+        },
+        "perda_total": {
+          "n_ataques": 0.4090952849,
+          "perda_total": 1.0,
+          "servicos": 0.0743270077,
+          "patch": -0.1489724723,
+          "treino": -0.1396918386,
+          "soc": -0.3188565162
+        },
+        "servicos": {
+          "n_ataques": 0.5033712978,
+          "perda_total": 0.0743270077,
+          "servicos": 1.0,
+          "patch": 0.2999212359,
+          "treino": 0.2239114949,
+          "soc": 0.0647462213
+        },
+        "patch": {
+          "n_ataques": 0.0032403622,
+          "perda_total": -0.1489724723,
+          "servicos": 0.2999212359,
+          "patch": 1.0,
+          "treino": -0.1714168254,
+          "soc": 0.1602632342
+        },
+        "treino": {
+          "n_ataques": -0.0919329094,
+          "perda_total": -0.1396918386,
+          "servicos": 0.2239114949,
+          "patch": -0.1714168254,
+          "treino": 1.0,
+          "soc": -0.0549311697
+        },
+        "soc": {
+          "n_ataques": -0.1408700381,
+          "perda_total": -0.3188565162,
+          "servicos": 0.0647462213,
+          "patch": 0.1602632342,
+          "treino": -0.0549311697,
+          "soc": 1.0
+        }
+      },
+      "corr_patch_servicos_painel": 0.2999212358601755,
+      "corr_patch_n_ataques_painel": 0.0032403622443083276,
+      "corr_patch_servicos_unidades": 0.299921235860175,
+      "corr_n_ataques_perda_total": 0.40909528492879765
+    },
+    "e": {
+      "var95_mensal": 4480711.6825,
+      "n_meses": 36,
+      "posicao_quantil_base1": 34.25,
+      "entre_ordenados_base1": [
+        34,
+        35
+      ],
+      "valor_ordenado_inferior": 4273136.63,
+      "valor_ordenado_superior": 5103436.84,
+      "meses_acima_do_var": 2,
+      "maior_mes": "2024-09",
+      "maior_mes_perda": 5562639.79,
+      "var95_sem_maior_mes": 4266185.924,
+      "variacao_pct_sem_maior_mes": -0.047877608224126234
+    }
   }
 }
