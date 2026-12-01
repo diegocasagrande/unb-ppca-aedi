@@ -524,5 +524,121 @@
       "var95_sem_maior_mes": 4266185.924,
       "variacao_pct_sem_maior_mes": -0.047877608224126234
     }
+  },
+  "q05": {
+    "a": {
+      "n_ataques": 2965,
+      "p_materializou_dado_ransomware": 0.643312101910828,
+      "p_ransomware_dado_materializou": 0.08092948717948718,
+      "n_ransomware": 157,
+      "n_ransomware_materializados": 101,
+      "n_materializados": 1248,
+      "p_materializou_marginal": 0.4209106239460371,
+      "p_ransomware_marginal": 0.052951096121416526,
+      "p_materializou_dado_tipo": {
+        "Phishing": 0.382089552238806,
+        "Força bruta": 0.30243161094224924,
+        "Malware": 0.4549763033175355,
+        "Exploração de vulnerabilidade": 0.5720720720720721,
+        "DDoS": 0.4229390681003584,
+        "Ransomware": 0.643312101910828
+      }
+    },
+    "b": {
+      "p_soc": 0.3048903878583474,
+      "p_materializou": 0.4209106239460371,
+      "p_soc_e_materializou": 0.07284991568296796,
+      "p_soc_vezes_p_materializou": 0.12833160338860625,
+      "razao_conjunta_produto": 0.5676693328795099,
+      "p_materializou_dado_soc": 0.23893805309734514,
+      "p_materializou_dado_sem_soc": 0.5007278020378457,
+      "tabela_soc_x_materializou": {
+        "0": {
+          "0": 1029,
+          "1": 688
+        },
+        "1": {
+          "0": 1032,
+          "1": 216
+        }
+      },
+      "qui_quadrado": 176.68167696097015,
+      "gl": 1,
+      "p_valor": 2.570285769437177e-40,
+      "rejeita_independencia_5pct": true,
+      "n": 2965
+    },
+    "c": {
+      "regra": "alarme se cvss >= 7",
+      "vp": 411,
+      "fp": 246,
+      "fn": 837,
+      "vn": 1471,
+      "sensibilidade": 0.3293269230769231,
+      "especificidade": 0.8567268491555038,
+      "prevalencia": 0.4209106239460371,
+      "p_alarme": 0.22158516020236088,
+      "vpp_bayes": 0.6255707762557078,
+      "vpp_contagem_direta": 0.6255707762557078,
+      "vpn_bayes": 0.6373483535528596,
+      "vpn_contagem_direta": 0.6373483535528596,
+      "prevalencia_metade": 0.21045531197301856,
+      "vpp_prevalencia_metade": 0.37992063351061856,
+      "vpn_prevalencia_metade": 0.8273584331078783
+    }
+  },
+  "q06": {
+    "a": {
+      "unidade": 23,
+      "n_meses": 36,
+      "lambda_hat_empirico": 3.3333333333333335,
+      "p_N_maior_igual_6_poisson": 0.12116701437132282,
+      "p_N_maior_igual_6_empirica": 0.1388888888888889,
+      "meses_com_N_maior_igual_6": 5,
+      "variancia_empirica_ddof1": 3.7714285714285714
+    },
+    "b": {
+      "n_ataques": 591,
+      "theta_programado": 4.0,
+      "p_T_maior_8_teorica_theta_programado": 0.1353352832366127,
+      "theta_hat_empirico": 3.905482741116751,
+      "p_T_maior_8_teorica_theta_hat": 0.12894074210942486,
+      "p_T_maior_8_observada": 0.12013536379018612,
+      "ep_sob_programado": 0.014071346144364272,
+      "z_obs_vs_programado": -1.0802036486405613,
+      "p_valor_bilateral": 0.28005150398554135
+    },
+    "c": {
+      "Ransomware": {
+        "n": 101,
+        "media_ln": 12.122636577562918,
+        "dp_ln_ddof1": 0.9124151545134791,
+        "qq_r": 0.9919925954510882,
+        "qq_inclinacao": 0.918869566447828,
+        "qq_intercepto": 12.122636577562917,
+        "shapiro_W": 0.9812674781419006,
+        "shapiro_p": 0.16197951290682017,
+        "shapiro_rejeita_5pct": false,
+        "perda_maxima": 1174958.65,
+        "z_max_escala_log": 2.0320869581320506,
+        "z_max_escala_original": 4.0389516291540435,
+        "p_normal_acima_z_log": 0.021072426726447754
+      },
+      "Phishing": {
+        "n": 384,
+        "media_ln": 9.950972112201349,
+        "dp_ln_ddof1": 0.9783160768109448,
+        "qq_r": 0.998760721912813,
+        "qq_inclinacao": 0.9821018066324009,
+        "qq_intercepto": 9.950972112201349,
+        "shapiro_W": 0.997495965274784,
+        "shapiro_p": 0.8340348445163093,
+        "shapiro_rejeita_5pct": false,
+        "perda_maxima": 332676.83,
+        "z_max_escala_log": 2.8252164822533046,
+        "z_max_escala_original": 7.040737457460555,
+        "p_normal_acima_z_log": 0.0023624340813174416
+      }
+    }
   }
 }
