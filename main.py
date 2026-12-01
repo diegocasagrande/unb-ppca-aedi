@@ -16,6 +16,34 @@ import time
 from src import util
 
 
+def etapa_a(semente: int, **_kw):
+    """Parte A e Q1: comparação inversa × numpy (Q1-b) e gerador das bases."""
+    from src import gerador, inversa
+
+    # Q1-b: inversa do grupo × numpy (fluxo próprio, default_rng(202604))
+    comp = inversa.comparar_com_biblioteca(n=100_000, semente=202604)
+    util.salvar_tabela(comp, "q01b_inversa_vs_numpy")
+    print(comp[["caso", "media_teorica", "media_inversa", "media_numpy", "ks_D", "ks_p_valor"]]
+          .to_string(index=False))
+
+    # Gerador (Etapas A1–A5), fluxo único default_rng(semente)
+    bases = gerador.gerar(semente)
+    gerador.salvar_lambda(bases["lambda_programado"])
+    at = bases["ataques"]
+    resumo = {
+        "semente": semente,
+        "n_unidades": len(bases["unidades"]),
+        "n_unidades_com_soc": int(bases["unidades"]["soc"].sum()),
+        "n_ataques": len(at),
+        "n_materializados": int(at["materializou"].sum()),
+        "perda_total_rs": float(at["perda_rs"].sum()),
+        "lambda_total_programado": float(bases["lambda_programado"]["lambda"].sum()),
+    }
+    print("   Gerador:", resumo)
+    util.registrar("q01", {"q01b_inversa_vs_numpy": comp, "gerador_resumo": resumo})
+    return bases
+
+
 def _pendente(nome: str):
     def _f(**_kw):
         print(f"   (etapa ainda não implementada: {nome})")
@@ -24,7 +52,7 @@ def _pendente(nome: str):
 
 # (identificador, descrição, função(semente=..., grupo=...), faz_parte_do_relatorio)
 ETAPAS = [
-    ("A",   "Parte A — gerador das bases e Q1",                 _pendente("gerador/Q1"),  False),
+    ("A",   "Parte A — gerador das bases e Q1",                 etapa_a,                  False),
     ("Q2",  "Verificação do gerador",                           _pendente("Q2"),          False),
     ("Q3-4", "Descrição, dispersão e associação",               _pendente("Q3–Q4"),       False),
     ("Q5-6", "Probabilidade, Bayes e distribuições",            _pendente("Q5–Q6"),       False),
