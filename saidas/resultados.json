@@ -1096,5 +1096,288 @@
         }
       ]
     }
+  },
+  "q11": {
+    "a": {
+      "tabela": [
+        {
+          "variavel": "Intercept",
+          "coeficiente": 12.7572565343055,
+          "erro_padrao": 2.776381868264801,
+          "t": 4.594921426380948,
+          "p_valor": 6.53604622555616e-06,
+          "ic95_inf": 7.292193424477891,
+          "ic95_sup": 18.22231964413311
+        },
+        {
+          "variavel": "servicos",
+          "coeficiente": 0.5636734023159925,
+          "erro_padrao": 0.04407259473671492,
+          "t": 12.789657738177628,
+          "p_valor": 7.562688491103558e-30,
+          "ic95_inf": 0.47692038235028555,
+          "ic95_sup": 0.6504264222816994
+        },
+        {
+          "variavel": "patch",
+          "coeficiente": -0.14633053158406611,
+          "erro_padrao": 0.03471787087707971,
+          "t": -4.214847509000664,
+          "p_valor": 3.3688697422534105e-05,
+          "ic95_inf": -0.2146696017785666,
+          "ic95_sup": -0.07799146138956564
+        },
+        {
+          "variavel": "treino",
+          "coeficiente": -0.3253891612249924,
+          "erro_padrao": 0.056252806892046356,
+          "t": -5.784407555865439,
+          "p_valor": 1.9305868266311382e-08,
+          "ic95_inf": -0.4361178557478806,
+          "ic95_sup": -0.2146604667021042
+        },
+        {
+          "variavel": "soc",
+          "coeficiente": -1.5337871339614495,
+          "erro_padrao": 0.43261221708116043,
+          "t": -3.545408736512179,
+          "p_valor": 0.00045878973578655205,
+          "ic95_inf": -2.3853461703661236,
+          "ic95_sup": -0.6822280975567754
+        },
+        {
+          "variavel": "trimestre",
+          "coeficiente": 0.26471445221445167,
+          "erro_padrao": 0.05826814472919971,
+          "t": 4.543038970001669,
+          "p_valor": 8.22952543976609e-06,
+          "ic95_inf": 0.1500187427093809,
+          "ic95_sup": 0.37941016171952247
+        }
+      ]
+    },
+    "b": {
+      "n": 288,
+      "F": 39.717315097357044,
+      "F_p_valor": 7.798831442221453e-31,
+      "gl": [
+        5,
+        282
+      ],
+      "r2": 0.41321706767534494,
+      "r2_ajustado": 0.4028131149745532,
+      "erro_padrao_regressao": 3.4135386918428114,
+      "todos_t_significativos_5pct": true,
+      "interpretacao": {
+        "servicos": "cada serviço a mais exposto à internet acrescenta, em média, 0,564 ataques por trimestre na unidade, mantidos os demais fatores",
+        "patch": "cada ponto percentual a mais de cobertura de patches muda o número de ataques em -0,146 por trimestre; +10 p.p. equivalem a -1,46",
+        "treino": "cada hora anual de treinamento muda o número de ataques em -0,325 por trimestre; 12 h equivalem a -3,90",
+        "soc": "ter SOC dedicado está associado a -1,534 ataques por trimestre em relação a uma unidade comparável sem SOC",
+        "trimestre": "a cada trimestre, a unidade típica recebe 0,265 ataques a mais: tendência de alta da ameaça"
+      },
+      "limitacao": "Resposta é contagem (Poisson); MQO usado porque o enunciado pede, com heterocedasticidade esperada."
+    },
+    "c": {
+      "comparacao": [
+        {
+          "variavel": "servicos",
+          "estimado": 0.5636734023159925,
+          "verdadeiro": 0.5,
+          "erro_padrao": 0.04407259473671492,
+          "ic95_inf": 0.47692038235028555,
+          "ic95_sup": 0.6504264222816994,
+          "ic_contem_verdadeiro": true,
+          "z_contra_verdadeiro": 1.44473913315907
+        },
+        {
+          "variavel": "patch",
+          "estimado": -0.14633053158406611,
+          "verdadeiro": -0.08,
+          "erro_padrao": 0.03471787087707971,
+          "ic95_inf": -0.2146696017785666,
+          "ic95_sup": -0.07799146138956564,
+          "ic_contem_verdadeiro": true,
+          "z_contra_verdadeiro": -1.9105587384351
+        },
+        {
+          "variavel": "treino",
+          "estimado": -0.3253891612249924,
+          "verdadeiro": -0.2,
+          "erro_padrao": 0.056252806892046356,
+          "ic95_inf": -0.4361178557478806,
+          "ic95_sup": -0.2146604667021042,
+          "ic_contem_verdadeiro": false,
+          "z_contra_verdadeiro": -2.2290294147565692
+        },
+        {
+          "variavel": "soc",
+          "estimado": -1.5337871339614495,
+          "verdadeiro": -1.4,
+          "erro_padrao": 0.43261221708116043,
+          "ic95_inf": -2.3853461703661236,
+          "ic95_sup": -0.6822280975567754,
+          "ic_contem_verdadeiro": true,
+          "z_contra_verdadeiro": -0.309254174244345
+        },
+        {
+          "variavel": "trimestre",
+          "estimado": 0.26471445221445167,
+          "verdadeiro": 0.15,
+          "erro_padrao": 0.05826814472919971,
+          "ic95_inf": 0.1500187427093809,
+          "ic95_sup": 0.37941016171952247,
+          "ic_contem_verdadeiro": false,
+          "z_contra_verdadeiro": 1.9687335635549286
+        }
+      ],
+      "n_ic_contem_verdadeiro": 3,
+      "de": 5,
+      "p_todos_5_contem_se_independentes": 0.7737809374999998,
+      "p_3_ou_menos_de_5_binomial": 0.02259250000000004
+    },
+    "d": {
+      "r2": 0.4492463630532786,
+      "r2_ajustado": 0.4314162093391761,
+      "r2_ajustado_base": 0.4028131149745532,
+      "F_parcial": 4.5465628563949405,
+      "F_parcial_p": 0.0014256652066084725,
+      "gl_F_parcial": 4.0,
+      "dummies": [
+        {
+          "termo": "Q2",
+          "coeficiente": -0.1746794871794748,
+          "erro_padrao": 0.6242260560673831,
+          "p_valor": 0.7798131917922128,
+          "ic95_inf": -1.4034896864041368,
+          "ic95_sup": 1.0541307120451873,
+          "efeito_implicito_programado_aprox": 0.6863425925925913
+        },
+        {
+          "termo": "Q3",
+          "coeficiente": -0.27564102564102383,
+          "erro_padrao": 0.5709201338409169,
+          "p_valor": 0.629616741442281,
+          "ic95_inf": -1.3995167059133282,
+          "ic95_sup": 0.8482346546312807,
+          "efeito_implicito_programado_aprox": 0.0
+        },
+        {
+          "termo": "Q4",
+          "coeficiente": 0.9684829059829152,
+          "erro_padrao": 0.5900624112516275,
+          "p_valor": 0.1018612131064255,
+          "ic95_inf": -0.19307499772437176,
+          "ic95_sup": 2.130040809690202,
+          "efeito_implicito_programado_aprox": 1.3726851851851838
+        },
+        {
+          "termo": "campanha",
+          "coeficiente": 3.1314102564102564,
+          "erro_padrao": 0.9237942617113006,
+          "p_valor": 0.0008009738014306226,
+          "ic95_inf": 1.3128898666533677,
+          "ic95_sup": 4.949930646167145,
+          "efeito_implicito_programado_aprox": 3.0876337570218273
+        }
+      ],
+      "media_S_m_por_trimestre_do_ano_programado": [
+        0.9500000000000001,
+        1.0166666666666666,
+        0.9500000000000001,
+        1.0833333333333333
+      ],
+      "media_n_ataques_painel": 10.29513888888889,
+      "nota_efeito_implicito": "aproximação: média de n_ataques × (S̄_q − S̄_Q1), com S̄ = média programada dos S_m no trimestre do ano; a campanha implica, por unidade, a média de λ_{u,28} − λ_{u,28}/1,8 (ataques extras em abril/2025, de lambda_programado.csv)",
+      "betas_modelo_sazonal": {
+        "servicos": 0.5636734023159939,
+        "patch": -0.1463305315840655,
+        "treino": -0.32538916122499095,
+        "soc": -1.5337871339614537,
+        "trimestre": 0.15865384615384662
+      },
+      "extra_campanha_programado_por_unidade": 3.0876337570218273
+    },
+    "e": {
+      "vif": [
+        {
+          "variavel": "servicos",
+          "vif": 1.202884987568577
+        },
+        {
+          "variavel": "patch",
+          "vif": 1.197956961208005
+        },
+        {
+          "variavel": "treino",
+          "vif": 1.128367572751771
+        },
+        {
+          "variavel": "soc",
+          "vif": 1.0279402556074004
+        },
+        {
+          "variavel": "trimestre",
+          "vif": 1.0
+        }
+      ],
+      "vif_max": 1.202884987568577,
+      "breusch_pagan_LM": 13.983520213649964,
+      "breusch_pagan_p": 0.015714437434419058,
+      "variancia_por_quartil": [
+        {
+          "quartil_ajustado": "Q1",
+          "ajustado_medio": 6.817487257947903,
+          "variancia_residuos": 5.651876061058996,
+          "razao_var_sobre_media": 0.8290262742288188
+        },
+        {
+          "quartil_ajustado": "Q2",
+          "ajustado_medio": 9.315703009005997,
+          "variancia_residuos": 11.516778721577671,
+          "razao_var_sobre_media": 1.2362758570602534
+        },
+        {
+          "quartil_ajustado": "Q3",
+          "ajustado_medio": 11.135156193291694,
+          "variancia_residuos": 12.691221551223244,
+          "razao_var_sobre_media": 1.1397434693254678
+        },
+        {
+          "quartil_ajustado": "Q4",
+          "ajustado_medio": 13.912209095309928,
+          "variancia_residuos": 15.984324764627816,
+          "razao_var_sobre_media": 1.1489422459885568
+        }
+      ],
+      "fracao_residuos_dentro_envelope": 0.9305555555555556
+    },
+    "f": {
+      "semente": [
+        202604,
+        11
+      ],
+      "tabela": [
+        {
+          "modelo": "sem ruído",
+          "n_treino": 192,
+          "n_teste": 96,
+          "k_regressores": 5,
+          "r2_treino": 0.3975630658728593,
+          "r2_ajustado_treino": 0.3813685246328824,
+          "rmse_treino": 3.177993613336386,
+          "rmse_teste": 3.791288689819185
+        },
+        {
+          "modelo": "com 5 ruídos",
+          "n_treino": 192,
+          "n_teste": 96,
+          "k_regressores": 10,
+          "r2_treino": 0.40691604510996926,
+          "r2_ajustado_treino": 0.3741489757790283,
+          "rmse_treino": 3.1532275524696076,
+          "rmse_teste": 3.844144378485952
+        }
+      ]
+    }
   }
 }
