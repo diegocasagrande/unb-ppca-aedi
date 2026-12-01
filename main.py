@@ -92,6 +92,11 @@ def _q12(**kw):
     q12_series.executar(**kw)
 
 
+def _q13(**kw):
+    from src import q13_classificacao
+    q13_classificacao.executar(**kw)
+
+
 def _pendente(nome: str):
     def _f(**_kw):
         print(f"   (etapa ainda não implementada: {nome})")
@@ -108,7 +113,7 @@ ETAPAS = [
     ("Q9-10", "Regressão simples e inferência",                 _q09_q10,                 False),
     ("Q11", "Regressão múltipla",                               _q11,                     False),
     ("Q12", "Séries temporais",                                 _q12,                     False),
-    ("Q13", "Classificação",                                    _pendente("Q13"),         False),
+    ("Q13", "Classificação",                                    _q13,                     False),
     ("Q14", "SMC de risco e decisão",                           _pendente("Q14"),         False),
     ("REL", "Relatório técnico, parecer (Q15) e planilha Excel", _pendente("relatório"),   True),
 ]

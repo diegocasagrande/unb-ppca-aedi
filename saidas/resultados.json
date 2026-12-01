@@ -1719,5 +1719,255 @@
       ],
       "decisao_do_grupo": "previsão com índices sem abril/2025 e banda ±1,96·σ, com σ sem abril, para lidar com a campanha (não exigido pelo enunciado)"
     }
+  },
+  "q13": {
+    "a": {
+      "n_treino": 1866,
+      "n_teste": 1099,
+      "tabela": [
+        {
+          "termo": "Intercept",
+          "coef": -2.9472656640158874,
+          "ep": 0.2440389052659158,
+          "z": -12.07703198309472,
+          "p_valor": 1.3967080532836947e-33,
+          "ic95_inf": -3.4255731291636646,
+          "ic95_sup": -2.46895819886811,
+          "razao_chances": 0.05248301612960839,
+          "programado": -2.8,
+          "ic_contem_programado": true,
+          "razao_chances_programada": 0.06081006262521797
+        },
+        {
+          "termo": "cvss",
+          "coef": 0.48528555422199837,
+          "ep": 0.03570752149855828,
+          "z": 13.590569545455352,
+          "p_valor": 4.555218264575496e-42,
+          "ic95_inf": 0.41530009810763446,
+          "ic95_sup": 0.5552710103363623,
+          "razao_chances": 1.6246388651001733,
+          "programado": 0.45,
+          "ic_contem_programado": true,
+          "razao_chances_programada": 1.5683121854901687
+        },
+        {
+          "termo": "tempo_deteccao_h",
+          "coef": 0.056386688741219985,
+          "ep": 0.005475644127723075,
+          "z": 10.297727066617664,
+          "p_valor": 7.2145794530839905e-25,
+          "ic95_inf": 0.04565462345872452,
+          "ic95_sup": 0.06711875402371545,
+          "razao_chances": 1.058006723934175,
+          "programado": 0.06,
+          "ic_contem_programado": true,
+          "razao_chances_programada": 1.0618365465453596
+        },
+        {
+          "termo": "soc",
+          "coef": -0.8633144830158306,
+          "ep": 0.12993501787008252,
+          "z": -6.644201826169975,
+          "p_valor": 3.048645954579564e-11,
+          "ic95_inf": -1.1179824383717607,
+          "ic95_sup": -0.6086465276599005,
+          "razao_chances": 0.4217618406035505,
+          "programado": -0.8,
+          "ic_contem_programado": true,
+          "razao_chances_programada": 0.44932896411722156
+        },
+        {
+          "termo": "treino",
+          "coef": -0.0846756194810198,
+          "ep": 0.01346362150131711,
+          "z": -6.289215681882933,
+          "p_valor": 3.190739073595921e-10,
+          "ic95_inf": -0.11106383272508043,
+          "ic95_sup": -0.058287406236959174,
+          "razao_chances": 0.9188102802223677,
+          "programado": -0.08,
+          "ic_contem_programado": true,
+          "razao_chances_programada": 0.9231163463866358
+        },
+        {
+          "termo": "fora_expediente",
+          "coef": 0.35891292442122014,
+          "ep": 0.11415701494388229,
+          "z": 3.1440286398313395,
+          "p_valor": 0.0016663912995313317,
+          "ic95_inf": 0.1351692865486101,
+          "ic95_sup": 0.5826565622938302,
+          "razao_chances": 1.4317721237571839,
+          "programado": 0.5,
+          "ic_contem_programado": true,
+          "razao_chances_programada": 1.6487212707001282
+        }
+      ],
+      "n_ic_contem_programado": 6,
+      "de": 6,
+      "pseudo_r2_mcfadden": 0.1846915811201515,
+      "llf": -1035.0464001908144
+    },
+    "b": {
+      "LR": 4.002269569902637,
+      "gl": 5,
+      "p_valor": 0.5490892343318227,
+      "rejeita_5pct": false,
+      "dummies": [
+        {
+          "tipo": "Força bruta",
+          "coef_com_cvss": -0.1879893079350957,
+          "ep_com_cvss": 0.15449935844988447,
+          "p_valor_com_cvss": 0.22369389623798552,
+          "coef_sem_cvss": -0.5481866252038357,
+          "ep_sem_cvss": 0.14659786304658584,
+          "p_valor_sem_cvss": 0.00018446713590141212,
+          "cvss_moda_programada_tipo": 4.0,
+          "cvss_medio_observado_treino": 4.329002320185615
+        },
+        {
+          "tipo": "Malware",
+          "coef_com_cvss": -0.24585783885176152,
+          "ep_com_cvss": 0.17514990454863466,
+          "p_valor_com_cvss": 0.16040834221631606,
+          "coef_sem_cvss": 0.36002845596941635,
+          "ep_sem_cvss": 0.15997829158546306,
+          "p_valor_sem_cvss": 0.024418289417165007,
+          "cvss_moda_programada_tipo": 6.0,
+          "cvss_medio_observado_treino": 6.297378277153558
+        },
+        {
+          "tipo": "Exploração de vulnerabilidade",
+          "coef_com_cvss": -0.3118034453556259,
+          "ep_com_cvss": 0.20034341067762376,
+          "p_valor_com_cvss": 0.11962610006558996,
+          "coef_sem_cvss": 0.9056452337740005,
+          "ep_sem_cvss": 0.15844763464177025,
+          "p_valor_sem_cvss": 1.0922864979890005e-08,
+          "cvss_moda_programada_tipo": 7.5,
+          "cvss_medio_observado_treino": 7.5375
+        },
+        {
+          "tipo": "DDoS",
+          "coef_com_cvss": -0.17819660528582026,
+          "ep_com_cvss": 0.20247987483229582,
+          "p_valor_com_cvss": 0.37882101029501214,
+          "coef_sem_cvss": -0.06742484084728534,
+          "ep_sem_cvss": 0.19395725331554559,
+          "p_valor_sem_cvss": 0.7281200834307433,
+          "cvss_moda_programada_tipo": 5.0,
+          "cvss_medio_observado_treino": 5.29
+        },
+        {
+          "tipo": "Ransomware",
+          "coef_com_cvss": -0.1325201234987147,
+          "ep_com_cvss": 0.28042564475152815,
+          "p_valor_com_cvss": 0.6365215763450289,
+          "coef_sem_cvss": 1.3289582888357407,
+          "ep_sem_cvss": 0.23733106160986195,
+          "p_valor_sem_cvss": 2.1485074850980108e-08,
+          "cvss_moda_programada_tipo": 8.5,
+          "cvss_medio_observado_treino": 8.077227722772276
+        }
+      ],
+      "aic_base": 2082.092800381629,
+      "aic_com_tipo": 2088.0905308117262,
+      "aic_tipo_sem_cvss": 2194.1945864890813,
+      "pseudo_r2_tipo_sem_cvss": 0.14369097350575455,
+      "coef_cvss_com_tipo": 0.5140109451172235,
+      "coef_cvss_sem_tipo": 0.48528555422199837
+    },
+    "c": {
+      "random_state": 673802,
+      "max_depth": 3,
+      "n_folhas": 8,
+      "importancias": [
+        {
+          "variavel": "cvss",
+          "importancia": 0.5259897577506439
+        },
+        {
+          "variavel": "tempo_deteccao_h",
+          "importancia": 0.40886521221111216
+        },
+        {
+          "variavel": "treino",
+          "importancia": 0.06514503003824398
+        },
+        {
+          "variavel": "soc",
+          "importancia": 0.0
+        },
+        {
+          "variavel": "fora_expediente",
+          "importancia": 0.0
+        }
+      ],
+      "regras_arquivo": "saidas/tabelas/q13c_regras_arvore.txt"
+    },
+    "d": {
+      "metricas": [
+        {
+          "modelo": "logística",
+          "limiar": 0.5,
+          "VN": 522,
+          "FP": 113,
+          "FN": 213,
+          "VP": 251,
+          "acuracia": 0.7033666969972703,
+          "precisao": 0.6895604395604396,
+          "recall": 0.540948275862069,
+          "f1": 0.606280193236715,
+          "auc": 0.7702959543850123
+        },
+        {
+          "modelo": "árvore (prof. 3)",
+          "limiar": 0.5,
+          "VN": 548,
+          "FP": 87,
+          "FN": 267,
+          "VP": 197,
+          "acuracia": 0.6778889899909009,
+          "precisao": 0.6936619718309859,
+          "recall": 0.4245689655172414,
+          "f1": 0.5267379679144385,
+          "auc": 0.72308240564757
+        }
+      ],
+      "prevalencia_teste": 0.4222020018198362
+    },
+    "e": {
+      "custo_FN_mediana_treino": 29246.985,
+      "custo_FP": 3000.0,
+      "limiar_otimo_treino": 0.14,
+      "limiar_teorico": 0.09303195321981264,
+      "teste_limiar_0_5": {
+        "limiar": 0.5,
+        "FN": 213,
+        "FP": 113,
+        "custo_total": 6568607.805
+      },
+      "teste_limiar_otimo": {
+        "limiar": 0.14,
+        "FN": 14,
+        "FP": 495,
+        "custo_total": 1894457.79
+      },
+      "metricas_teste_limiar_otimo": {
+        "limiar": 0.14,
+        "VN": 140,
+        "FP": 495,
+        "FN": 14,
+        "VP": 450,
+        "acuracia": 0.5368516833484986,
+        "precisao": 0.47619047619047616,
+        "recall": 0.9698275862068966,
+        "f1": 0.63875088715401,
+        "auc": 0.7702959543850123
+      },
+      "reducao_custo_teste": 4674150.015,
+      "reducao_custo_teste_pct": 0.7115891454871235
+    }
   }
 }
