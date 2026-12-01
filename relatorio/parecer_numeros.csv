@@ -1,29 +1,16 @@
 texto,chave,formato,valor_bruto
 "R$ 34,93 mi",q14.b.atual.media,mi,34932072.04873354
-"R$ 34,75 mi",q14.b.atual.mediana,mi,34746606.84017135
 "R$ 40,74 mi",q14.b.atual.var95,mi,40740305.50578263
 "R$ 43,50 mi",q14.b.atual.var99,mi,43501142.53153801
 "R$ 42,49 mi",q14.b.atual.cvar95,mi,42489657.530519396
-94%,q14.b.atual.p_maior_30mi,pct0,0.94025
-100.000,q14.b.n,int,100000
-1.192,q14.a.ataques_ano_atual,int,1191.6340326340314
-493,q14.a.perdas_ano_atual,int,493.0857453587359
-"R$ 9,33 mi",q14.d.com_controles.media,mi,9327672.307563117
 "R$ 25,60 mi",q14.e.reducao_media,mi,25604399.74117042
 "R$ 8,00 mi",q14.e.custo_pacote,mi,8000000.0
 220%,q14.e.roi,pct0,2.2005499676463027
 "R$ 12,28 mi",q14.d.com_controles.var95,mi,12284117.293167196
-70%,q14.d.tabela[metrica=VaR 95%].reducao_pct,pct0,0.6984775361730263
 "R$ 29,17 mi",q14.e.reducao_cvar95,mi,29174069.17158457
-0%,q14.e.p_controles_mais_custo_maior_que_atual,pct0,0.0
-"R$ 25,60 mi",q14.e.custo_maximo_que_se_paga,mi,25604399.74117042
 "R$ 13,70 mi",q14.f.beneficio_liquido_min,mi,13704356.166058246
 "R$ 23,33 mi",q14.f.beneficio_liquido_max,mi,23332303.63306118
-R$ 10.618,q14.b.atual.ep_media,rs,10617.537059823408
 "R$ 34,27 mi",q14.g.verdadeiro.media,mi,34267509.30003369
-"11,8%",q14.g.desvio_estimado_abaixo_do_verdadeiro_frac,pct1,0.11781042663055818
 "R$ 44,72 mi",q14.g.verdadeiro.var99,mi,44721024.61591262
-1.192,q14.g.decomposicao.ataques_ano_estimado,int,1191.6340326340314
-1.076,q14.g.decomposicao.ataques_ano_verdadeiro,int,1075.5332
 25,q08.d.kupiec.N_excecoes,int,25
 "14,4",q08.d.kupiec.esperado,n1,14.4
