@@ -76,6 +76,12 @@ def _q07_q08(**kw):
     q08_testes.executar(**kw)
 
 
+def _q09_q10(**kw):
+    from src import q09_regressao_simples, q10_inferencia_regressao
+    q09_regressao_simples.executar(**kw)
+    q10_inferencia_regressao.executar(**kw)
+
+
 def _pendente(nome: str):
     def _f(**_kw):
         print(f"   (etapa ainda não implementada: {nome})")
@@ -89,7 +95,7 @@ ETAPAS = [
     ("Q3-4", "Descrição, dispersão e associação",               _q03_q04,                 False),
     ("Q5-6", "Probabilidade, Bayes e distribuições",            _q05_q06,                 False),
     ("Q7-8", "Estimação, testes e backtesting",                 _q07_q08,                 False),
-    ("Q9-10", "Regressão simples e inferência",                 _pendente("Q9–Q10"),      False),
+    ("Q9-10", "Regressão simples e inferência",                 _q09_q10,                 False),
     ("Q11", "Regressão múltipla",                               _pendente("Q11"),         False),
     ("Q12", "Séries temporais",                                 _pendente("Q12"),         False),
     ("Q13", "Classificação",                                    _pendente("Q13"),         False),

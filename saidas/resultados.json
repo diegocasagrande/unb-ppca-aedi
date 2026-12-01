@@ -859,5 +859,242 @@
       "excecoes_abril_2025": 2,
       "nota": "Kupiec avalia só a cobertura incondicional (proporção de exceções), não a independência nem o agrupamento das exceções no tempo."
     }
+  },
+  "q09": {
+    "a": {
+      "perda_x_tempo": {
+        "n": 1248,
+        "r": 0.21701685622895975,
+        "t": 7.847439677817074,
+        "gl": 1246,
+        "p_valor": 9.085621548043562e-15,
+        "rejeita_rho_zero_5pct": true
+      },
+      "ln_perda_x_tempo": {
+        "n": 1248,
+        "r": 0.22818010089575771,
+        "t": 8.272709516107206,
+        "gl": 1246,
+        "p_valor": 3.3297185023532823e-16,
+        "rejeita_rho_zero_5pct": true
+      }
+    },
+    "b": {
+      "n": 1248,
+      "beta0": 10.136401157871472,
+      "beta1": 0.01661257664523918,
+      "ep_beta1": 0.002008117970647216,
+      "t_beta1": 8.272709516107238,
+      "p_beta1": 3.329718502352451e-16,
+      "variacao_pct_por_hora": 1.675133279748664,
+      "beta1_programado": 0.02,
+      "variacao_pct_por_hora_programada": 2.0201340026755776
+    },
+    "c": {
+      "r2": 0.052066158444798116,
+      "r2_ajustado": 0.05130537687051617,
+      "erro_padrao_regressao": 1.1591039900484563,
+      "sigma_eps_programado": 0.9
+    },
+    "d": {
+      "durbin_watson": 1.9441675930288524,
+      "breusch_pagan_LM": 0.07600928602802881,
+      "breusch_pagan_p": 0.7827801728337463,
+      "jarque_bera": 11.069368290208555,
+      "jarque_bera_p": 0.003947455262170975,
+      "assimetria_residuos": 0.22970627259259357,
+      "curtose_residuos": 2.957425589306913,
+      "selecao_tempo_por_tipo": [
+        {
+          "tipo": "Phishing",
+          "tempo_medio_todos": 11.113626666666667,
+          "tempo_medio_materializados": 17.007178125,
+          "n_todos": 1005,
+          "n_materializados": 384,
+          "diferenca_h": 5.893551458333333,
+          "razao": 1.5302995714270289
+        },
+        {
+          "tipo": "Força bruta",
+          "tempo_medio_todos": 11.428145592705167,
+          "tempo_medio_materializados": 19.144822613065326,
+          "n_todos": 658,
+          "n_materializados": 199,
+          "diferenca_h": 7.716677020360159,
+          "razao": 1.6752343989462193
+        },
+        {
+          "tipo": "Malware",
+          "tempo_medio_todos": 10.774527725118483,
+          "tempo_medio_materializados": 14.176640104166667,
+          "n_todos": 422,
+          "n_materializados": 192,
+          "diferenca_h": 3.4021123790481838,
+          "razao": 1.3157551278203028
+        },
+        {
+          "tipo": "Exploração de vulnerabilidade",
+          "tempo_medio_todos": 10.734770045045046,
+          "tempo_medio_materializados": 13.689428346456692,
+          "n_todos": 444,
+          "n_materializados": 254,
+          "diferenca_h": 2.954658301411646,
+          "razao": 1.27524188119665
+        },
+        {
+          "tipo": "DDoS",
+          "tempo_medio_todos": 11.656721505376344,
+          "tempo_medio_materializados": 16.81856525423729,
+          "n_todos": 279,
+          "n_materializados": 118,
+          "diferenca_h": 5.161843748860944,
+          "razao": 1.4428212294923735
+        },
+        {
+          "tipo": "Ransomware",
+          "tempo_medio_todos": 10.316230573248408,
+          "tempo_medio_materializados": 11.611311881188119,
+          "n_todos": 157,
+          "n_materializados": 101,
+          "diferenca_h": 1.2950813079397108,
+          "razao": 1.1255382282069246
+        }
+      ],
+      "tempo_medio_todos": 11.087310860033726,
+      "tempo_medio_materializados": 15.782803685897434,
+      "tempo_medio_perdas_por_tipo": {
+        "Phishing": 17.007178125,
+        "Força bruta": 19.144822613065326,
+        "Malware": 14.176640104166667,
+        "Exploração de vulnerabilidade": 13.689428346456692,
+        "DDoS": 16.81856525423729,
+        "Ransomware": 11.611311881188119
+      },
+      "ln_perda_media_por_tipo": {
+        "Phishing": 9.950972112201349,
+        "Força bruta": 9.574950475176937,
+        "Malware": 10.511982304304459,
+        "Exploração de vulnerabilidade": 10.969258484424172,
+        "DDoS": 10.35575056261129,
+        "Ransomware": 12.122636577562918
+      }
+    }
+  },
+  "q10": {
+    "a": {
+      "SQReg": 91.94759021715367,
+      "SQRes": 1674.0284864438302,
+      "SQT": 1765.9760766609838,
+      "gl_reg": 1,
+      "gl_res": 1246,
+      "QMReg": 91.94759021715367,
+      "QMRes": 1.343522059746252,
+      "F": 68.4377227378906,
+      "p_valor": 3.32971850235349e-16,
+      "t_beta1": 8.272709516107238,
+      "t_quadrado": 68.43772273789125,
+      "F_menos_t2": -6.536993168992922e-13,
+      "r2_pela_anova": 0.05206615844479809
+    },
+    "b": {
+      "beta1": 0.01661257664523918,
+      "ic95_inf": 0.012672910817747615,
+      "ic95_sup": 0.020552242472730742,
+      "largura_ic": 0.007879331654983127,
+      "beta1_programado": 0.02,
+      "ic_contem_programado": true
+    },
+    "c": {
+      "tempo_h": 24.0,
+      "ln_previsto": 10.535102997357212,
+      "ic_ln_media": [
+        10.463050640468037,
+        10.607155354246387
+      ],
+      "ip_ln_individual": [
+        8.259950776487475,
+        12.81025521822695
+      ],
+      "mediana_rs": 37612.92413669767,
+      "ic_mediana_rs": [
+        34998.15554847874,
+        40423.04629892042
+      ],
+      "ip_perda_individual_rs": [
+        3865.9038024332835,
+        365951.18099485856
+      ],
+      "s2_residual": 1.343522059746252,
+      "fator_lognormal_e_s2_2": 1.9576818229823405,
+      "media_lognormal_rs": 73634.1378916268,
+      "ic_media_lognormal_rs": [
+        68515.25295516539,
+        79135.46296897008
+      ],
+      "ep_media_ln": 0.036726371989973,
+      "ep_previsao_ln": 1.15968568420318,
+      "razao_larguras_ip_sobre_ic_ln": 31.576374723857796
+    },
+    "d": {
+      "beta1_simples": 0.01661257664523918,
+      "beta1_controlado_por_tipo": 0.022537157575457153,
+      "ic95_beta1_controlado": [
+        0.019453023450253126,
+        0.02562129170066118
+      ],
+      "largura_ic_controlado": 0.006168268250408053,
+      "largura_ic_simples": 0.007879331654983127,
+      "ic_controlado_contem_programado": true,
+      "r2_simples": 0.052066158444798116,
+      "r2_com_dummies": 0.43237432831599376,
+      "r2_ajustado_com_dummies": 0.42962996568093814,
+      "erro_padrao_com_dummies": 0.8987471612556506,
+      "intercepto_com_dummies": 9.567678658884363,
+      "mediana_phishing_tempo0_estimada": 14295.19375757216,
+      "mediana_phishing_programada": 15000,
+      "variacao_pct_por_hora_controlado": 2.279303796786225,
+      "razoes_medianas": [
+        {
+          "tipo": "Força bruta",
+          "coef_dummy": -0.42419806769225826,
+          "ep": 0.07857370067124836,
+          "p_valor": 8.034706524016441e-08,
+          "razao_medianas_estimada": 0.6542942745167524,
+          "razao_medianas_programada": 0.6666666666666666
+        },
+        {
+          "tipo": "Malware",
+          "coef_dummy": 0.6248024735019447,
+          "ep": 0.07956330194390797,
+          "p_valor": 8.742534375782823e-15,
+          "razao_medianas_estimada": 1.8678769657947576,
+          "razao_medianas_programada": 2.0
+        },
+        {
+          "tipo": "Exploração de vulnerabilidade",
+          "coef_dummy": 1.0930590217777816,
+          "ep": 0.07287532610742198,
+          "p_valor": 7.322921030616316e-47,
+          "razao_medianas_estimada": 2.983386371979526,
+          "razao_medianas_programada": 3.0
+        },
+        {
+          "tipo": "DDoS",
+          "coef_dummy": 0.4090292483990796,
+          "ep": 0.09459864324240203,
+          "p_valor": 1.6561918683108464e-05,
+          "razao_medianas_estimada": 1.5053557490873797,
+          "razao_medianas_programada": 1.6666666666666667
+        },
+        {
+          "tipo": "Ransomware",
+          "coef_dummy": 2.2932719531544543,
+          "ep": 0.10086103550421974,
+          "p_valor": 5.968702974548456e-96,
+          "razao_medianas_estimada": 9.907300931315795,
+          "razao_medianas_programada": 10.0
+        }
+      ]
+    }
   }
 }
