@@ -47,5 +47,5 @@ O comando único `python main.py --grupo 4` executa, em ordem, o gerador das bas
 3. Relatório técnico de até 30 páginas, organizado pelas Questões 1 a 14 (`relatorio/relatorio_tecnico.pdf`, também em .docx e .md).
 4. Parecer executivo de uma página, a Questão 15 (`relatorio/parecer_executivo.pdf`, também em .docx e .md).
 
-Todo número do relatório e do parecer é lido de `saidas/resultados.json` por marcadores `{{chave|formato}}` (`src/marcadores.py`). As seções "Leitura do grupo" e o parecer ficam em `src/textos_grupo.py` como templates e começam com a marca "[RASCUNHO DA IA — revisar pelo grupo]", que só o grupo remove ao revisar. Os PDFs, DOCX e o XLSX carregam carimbos de data internos, então não são idênticos byte a byte entre execuções; as bases e o `resultados.json` são.
+Todo número do relatório e do parecer é lido de `saidas/resultados.json` por marcadores `{{chave|formato}}` (`src/marcadores.py`). As seções "Leitura do grupo" e o parecer revisados pelo grupo ficam em `src/textos_grupo.py`; o validador reprova marcas de rascunho nesses templates. Os PDFs, DOCX e o XLSX carregam carimbos de data internos, então não são idênticos byte a byte entre execuções; as bases e o `resultados.json` são.
 5. Memorial do Uso de IA (`memorial_ia/`).

@@ -2,7 +2,7 @@
 
 Todo número dos textos vem de saidas/resultados.json, por meio de Valores/renderizar
 (src/marcadores.py). Nenhum valor é digitado. As seções "Leitura do grupo" e o parecer vêm de
-src/textos_grupo.py (rascunhos da IA, a revisar pelo grupo).
+src/textos_grupo.py (textos revisados pelo grupo).
 
 Saídas em relatorio/: relatorio_tecnico.{md,docx,pdf}, parecer_executivo.{md,docx,pdf} e
 parecer_numeros.csv (cada número do parecer com a chave de origem).
@@ -74,10 +74,10 @@ def montar_relatorio(R: dict, rastro: list) -> str:
     s.append("---\ntitle: \"Prova AEDI — ANDI: Risco Cibernético por Simulação de Monte Carlo\"\nlang: pt-BR\n---\n")
     s.append(f"**Relatório técnico · Grupo 4 · semente {V('q01.gerador_resumo.semente')} · entrega em 09/12/2026**  \n"
              "Disciplina Análise Estatística de Dados e Informações (PPCA/UnB) · Prof. João Carlos Félix Souza  \n"
-             "Integrantes: *(preencher pelo grupo)*\n")
+             "Integrantes: Diego Casagrande, Mateus Martins, Silvio Sznifer e Vinícius Chiconato.\n")
     s.append("Todo número deste relatório é lido de `saidas/resultados.json`, gerado por `python main.py --grupo 4`. "
-             "Nível de significância α = 5%. As seções **Leitura do grupo** são rascunhos da IA, marcados para revisão; "
-             "o uso de IA está documentado no Memorial.\n")
+             "Nível de significância α = 5%. As seções **Leitura do grupo** foram revisadas pelo grupo; "
+             "o apoio de IA está documentado no Memorial.\n")
     s.append("**Reprodutibilidade.** As bases têm os hashes SHA-256 "
              f"unidades `{V('bases.sha256.unidades')[:12]}…`, ataques `{V('bases.sha256.ataques')[:12]}…`, "
              f"perdas `{V('bases.sha256.perdas')[:12]}…`, painel `{V('bases.sha256.painel_trimestral')[:12]}…` e "

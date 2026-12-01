@@ -5,9 +5,9 @@ lang: pt-BR
 
 **Relatório técnico · Grupo 4 · semente 202604 · entrega em 09/12/2026**  
 Disciplina Análise Estatística de Dados e Informações (PPCA/UnB) · Prof. João Carlos Félix Souza  
-Integrantes: *(preencher pelo grupo)*
+Integrantes: Diego Casagrande, Mateus Martins, Silvio Sznifer e Vinícius Chiconato.
 
-Todo número deste relatório é lido de `saidas/resultados.json`, gerado por `python main.py --grupo 4`. Nível de significância α = 5%. As seções **Leitura do grupo** são rascunhos da IA, marcados para revisão; o uso de IA está documentado no Memorial.
+Todo número deste relatório é lido de `saidas/resultados.json`, gerado por `python main.py --grupo 4`. Nível de significância α = 5%. As seções **Leitura do grupo** foram revisadas pelo grupo; o apoio de IA está documentado no Memorial.
 
 **Reprodutibilidade.** As bases têm os hashes SHA-256 unidades `d25c28281642…`, ataques `45b72f1808ad…`, perdas `2c73b241bd05…`, painel `2ec36b12821a…` e série `166dda27a19a…` (arquivo `dados/sha256.json`).
 
@@ -29,7 +29,7 @@ Nenhum caso rejeita a igualdade a 5%: as inversas do grupo geram as mesmas distr
 **(c) Escolha das distribuições (Seção 12.4).** Frequência de eventos → Poisson; eventos dicotômicos (SOC, fora do expediente, materialização) → Bernoulli; tipo → categórica; tempo até a detecção → Exponencial; grandezas com faixa plausível e moda de especialista (patch, CVSS) → Triangular; faixa sem moda (serviços, treino, dia) → Uniforme; erro em ln(perda) → Normal; severidade em R$ → **Lognormal** (positiva, assimétrica, cauda pesada). Usar a Normal na severidade seria erro grave: atribuiria probabilidade a perdas negativas e, com cauda leve, subestimaria os incidentes raros e caros que dominam o VaR e o CVaR.
 
 
-> **Leitura do grupo.** [RASCUNHO DA IA — revisar pelo grupo] O gerador reproduz a ANDI que a equipe de risco especificou: com a semente 202604, as 24 unidades (das quais 8 com SOC) sofreram 2.965 ataques em três anos, contra 2.956,2 esperados pelo λ programado, e 1.248 viraram perda. As inversas que programamos para a Exponencial e a Triangular são indistinguíveis das funções do numpy (menor p-valor do KS: 0,363), o que dá confiança no sorteio. A escolha da Lognormal para a severidade é a decisão mais importante da Parte A: uma Normal daria probabilidade a perdas negativas e esconderia justamente os incidentes caros que dominam o risco.
+> **Leitura do grupo.** Na base simulada da ANDI, ocorreram 2.965 ataques, contra 2.956,2 esperados pelo mecanismo programado. Desses ataques, 1.248 geraram perda. A diferença entre o total observado e o esperado não é por si só sinal de erro: o total observado é uma realização do gerador. Os testes KS não indicaram diferença entre as amostras das inversas implementadas e as de referência. A Lognormal permite modelar perdas positivas e assimétricas, inclusive incidentes raros de grande impacto.
 
 ## Questão 2 — Verificação do gerador
 
@@ -42,7 +42,7 @@ Nenhum caso rejeita a igualdade a 5%: as inversas do grupo geram as mesmas distr
 **(c)** Tipos: o qui-quadrado de aderência dá 10,87 (5 gl, p = 0,054); o maior desvio padronizado é z = 2,98 (Força bruta). Materialização: taxa observada 42,09% contra média dos p_i de 43,11%, EP = √Σp(1 − p)/n = 0,80%, z = -1,28. As diferenças estão dentro do erro de simulação σ/√n (Seção 12.3).
 
 
-> **Leitura do grupo.** [RASCUNHO DA IA — revisar pelo grupo] As médias observadas acompanham o λ programado (correlação de 0,922 entre unidades), com 3 unidades fora do IC de 95% contra 1,2 esperadas ao acaso — um pouco acima, mas compatível com a flutuação de uma amostra de três anos. Dentro de uma unidade, a contagem é praticamente Poisson; juntar unidades diferentes cria superdispersão aparente (índice var/média de 1,47): a heterogeneidade entre unidades responde por 18% da variância. Para a gestão, isso significa que a ANDI não tem um risco "médio": tem unidades com exposições muito diferentes.
+> **Leitura do grupo.** As médias observadas acompanham as taxas programadas: a correlação entre elas é 0,922. A comparação por unidade aponta 3 desvios além do limite de referência, contra 1,2 esperados ao acaso. No agregado, diferenças entre unidades respondem por 18% da variância. Para comparar a exposição das unidades da ANDI, a taxa de cada unidade é mais informativa que uma taxa única para toda a organização.
 
 ## Questão 3 — Dos dados à decisão
 
@@ -78,7 +78,7 @@ Pela regra de Sturges, k = 11 classes de largura R$ 131.012 entre R$ 944 e R$ 1.
 A **mediana** representa a perda típica: não é arrastada pela cauda. A **média** continua necessária para o orçamento, porque o custo anual esperado é frequência × perda média. A moda por classe é instável com assimetria tão forte.
 
 
-> **Leitura do grupo.** [RASCUNHO DA IA — revisar pelo grupo] A perda típica de um incidente é a mediana, R$ 29.734: metade das perdas fica abaixo desse valor. A média, R$ 70.051, é bem maior porque poucos incidentes muito caros a puxam para cima — e é ela que deve entrar no orçamento, já que o custo anual é a soma de todos os incidentes, inclusive os caros. A moda pela classe modal não serve aqui: com perdas tão assimétricas, a primeira classe concentra 87% dos casos e seu ponto médio não representa nenhum incidente real.
+> **Leitura do grupo.** Para descrever um incidente típico, use a mediana de R$ 29.734. Para estimar a perda total esperada, use a média por incidente, R$ 70.051, em conjunto com a frequência. A diferença entre essas medidas mostra quanto as perdas altas pesam no orçamento. A primeira classe já reúne 87% dos casos, mas isso não torna seu ponto médio uma boa medida da perda típica.
 
 ## Questão 4 — Dispersão, formato e associação
 
@@ -109,7 +109,7 @@ O tipo mais arriscado em termos relativos é **DDoS** (CV = 2,27).
 **(e)** VaR histórico de 95% da perda mensal = **R$ 4,48 mi**, na posição 34,25 dos 36 meses ordenados (entre R$ 4,27 mi e R$ 5,10 mi); só 2 meses ficam acima. Retirando o maior mês (2024-09), o VaR passa a R$ 4,27 mi (-4,8%): com 36 observações, o quantil depende de dois ou três pontos da cauda.
 
 
-> **Leitura do grupo.** [RASCUNHO DA IA — revisar pelo grupo] Os 140 outliers concentram 53% de toda a perda: removê-los apagaria mais da metade do prejuízo. Eles são a essência do risco cibernético, não erro de registro. O DDoS é o tipo mais imprevisível em termos relativos (CV de 2,27), e o efeito protetor do patch só fica visível quando se controla a exposição (correlação simples de 0,003 com o número de ataques). O VaR histórico mensal de R$ 4,48 mi se apoia em poucos meses da cauda e muda -4,8% ao retirar um único mês.
+> **Leitura do grupo.** Os 140 casos extremos somam 53% da perda observada. Excluí-los sem evidência de erro esconderia parte do risco relevante para a ANDI. DDoS apresenta a maior dispersão relativa (CV de 2,27). A correlação de 0,003 entre patches e ataques não isola a exposição das unidades. O VaR histórico mensal de R$ 4,48 mi também merece cautela: a variação ao retirar o mês de maior perda é de -4,8%.
 
 ## Questão 5 — Probabilidade e Bayes
 
@@ -124,7 +124,7 @@ O tipo mais arriscado em termos relativos é **DDoS** (CV = 2,27).
 **(d)** Com a prevalência pela metade (0,210), o VPP cai para 0,380 e o VPN sobe para 0,827: a maioria dos alarmes passaria a ser falsa.
 
 
-> **Leitura do grupo.** [RASCUNHO DA IA — revisar pelo grupo] Um ransomware vira perda em 64% das vezes, mas é só 8% das perdas, porque é raro. Ter SOC está fortemente associado a menos materialização (24% contra 50%). A regra de triagem por CVSS é seletiva demais: pega 33% dos ataques que viram perda e, quando dispara, acerta 63% das vezes; se a prevalência cair pela metade, o acerto cai para 38%. Uma regra fixa por CVSS não acompanha mudanças no cenário de ameaça.
+> **Leitura do grupo.** Ransomware gera perda em 64% dos ataques desse tipo, mas representa 8% dos incidentes com perda. As duas probabilidades respondem a perguntas distintas. A materialização é menos frequente com SOC (24%) do que sem SOC (50%). A triagem por CVSS detecta 33% dos casos com perda, e a proporção de alertas que realmente correspondem a perdas cai de 63% para 38% se a prevalência cair pela metade.
 
 ## Questão 6 — Distribuições
 
@@ -139,7 +139,7 @@ O tipo mais arriscado em termos relativos é **DDoS** (CV = 2,27).
 ![Q-Q de ln(perda) contra a Normal](../saidas/figuras/q06c_qq_lnperda.png)
 
 
-> **Leitura do grupo.** [RASCUNHO DA IA — revisar pelo grupo] As três distribuições se sustentam nos dados: a Poisson descreve a unidade 23 (P(N ≥ seis) de 0,121 contra 0,139 observado), a Exponencial descreve o tempo de detecção no expediente e a Lognormal descreve a severidade de ransomware e phishing (Shapiro p de 0,162 e 0,834). As maiores perdas parecem extremas em reais, mas são esperáveis na escala log — por isso a ANDI deve tratar perdas de centenas de milhares de reais como parte do cenário normal, não como exceção.
+> **Leitura do grupo.** Na unidade 23, a probabilidade mensal de seis ou mais ataques é 0,121 pela Poisson, ante 0,139 pela frequência observada. O ajuste Exponencial para o tempo de detecção se refere ao expediente; não deve ser extrapolado sem verificar o desempenho fora dele. Os testes na escala log para ransomware e phishing não rejeitam a normalidade, o que sustenta o uso da Lognormal sem garantir a precisão das estimativas na cauda.
 
 ## Questão 7 — Amostragem e estimação
 
@@ -169,7 +169,7 @@ O desvio segue σ/√m, mas a forma converge devagar (assimetria da perda = 5,03
 ![Distribuição das médias amostrais e a Normal do TCL](../saidas/figuras/q07c_tcl.png)
 
 
-> **Leitura do grupo.** [RASCUNHO DA IA — revisar pelo grupo] O SOC cumpre o tempo de detecção contratado no expediente, mas fora dele o tempo é maior, e a média geral fica em 4,70 h nas unidades com SOC. A amostra já basta para estimar a taxa de materialização com margem de 1,8 p.p.. O TCL funciona para o desvio das médias, mas, com trinta incidentes, as médias ainda são assimétricas (assimetria de 1,00): intervalos "normais" para a perda média de poucos incidentes subestimam o risco.
+> **Leitura do grupo.** Ao incluir os ataques fora do expediente, o tempo médio nas unidades com SOC fica em 4,70 h. Para avaliar o contrato, a ANDI deve definir o horário a que a meta se aplica. A margem de erro atual para a taxa de materialização é de 1,8 p.p.. Na simulação com trinta incidentes, a distribuição da média ainda tem assimetria de 1,00: acertar o erro-padrão não garante que um intervalo simétrico represente bem a distribuição.
 
 ## Questão 8 — Testes de hipóteses e backtesting
 
@@ -188,7 +188,7 @@ O resultado de (a) não surpreende: θ = 4 h vale no expediente; a média de tod
 ![Exceções ao VaR por mês em 2025 (abril em destaque)](../saidas/figuras/q08d_excecoes_2025.png)
 
 
-> **Leitura do grupo.** [RASCUNHO DA IA — revisar pelo grupo] O teste rejeita o "no máximo quatro horas" quando se usam todos os ataques (t = 4,45), mas não no expediente (t = -0,59): a cláusula do contrato precisa dizer se vale fora do horário. A ANDI está acima da meta de materialização (p-valor 0,010). O VaR por unidade-mês calibrado em 2023–2024 foi excedido 25 vezes em 2025, contra 14,4 esperadas, e o teste de Kupiec o rejeita: com a ameaça em alta, um VaR histórico envelhece rápido e precisa ser recalibrado.
+> **Leitura do grupo.** Para todos os ataques, há evidência de atraso médio acima da meta contratual; no expediente, o teste não indica violação. Isso não prova que o contrato seja cumprido em cada incidente. O teste de materialização indica taxa acima da meta (p-valor 0,010). Em 2025, ocorreram 25 violações do VaR por unidade-mês, ante 14,4 esperadas. A rejeição no teste de Kupiec é motivo para recalibrar o limite e repetir o teste fora da amostra.
 
 ## Questão 9 — Correlação e regressão simples
 
@@ -214,7 +214,7 @@ O resultado de (a) não surpreende: θ = 4 h vale no expediente; a média de tod
 Os tipos baratos só viram perda quando a detecção demora; os graves viram perda mesmo com detecção rápida. Entre as perdas, tempos longos concentram-se nos tipos baratos, o que **atenua β₁**.
 
 
-> **Leitura do grupo.** [RASCUNHO DA IA — revisar pelo grupo] Cada hora a mais até a detecção está associada a uma perda mediana 1,68% maior. O R² baixo (0,052) não enfraquece essa conclusão: o tempo explica pouco da variação total porque o tipo de ataque pesa muito mais, mas o efeito marginal do tempo é estimado com precisão. Como só vemos perdas de ataques que se materializaram, e os tipos baratos só viram perda quando a detecção demora, a regressão simples subestima o efeito do tempo.
+> **Leitura do grupo.** Na regressão simples, uma hora adicional até a detecção está associada a uma perda mediana 1,68% maior, abaixo dos 2,02% programados. O ajuste explica pouco da dispersão das perdas. A associação é calculada entre incidentes que geraram perda e não separa o efeito do tempo das diferenças entre tipos de ataque.
 
 ## Questão 10 — Inferência na regressão
 
@@ -243,7 +243,7 @@ t(β₁)² = 8,273² = 68,44 = F.
 | Ransomware | 9,907 | 10,000 | 6,0×10⁻⁹⁶ |
 
 
-> **Leitura do grupo.** [RASCUNHO DA IA — revisar pelo grupo] Controlando o tipo de ataque, o efeito do tempo sobe para 2,28% por hora e o IC passa a ser 0,0195 a 0,0256, contendo o valor programado. Para um ataque detectado em vinte e quatro horas, a perda típica fica entre R$ 34.998 e R$ 40.423, mas uma perda individual pode ir de R$ 3.866 a R$ 365.951: a ANDI consegue prever a perda média, não a de um incidente específico.
+> **Leitura do grupo.** Ao controlar o tipo de ataque, a variação estimada da mediana passa a 2,28% por hora e o intervalo do coeficiente passa a incluir o valor programado. Para detecção em vinte e quatro horas, o intervalo de confiança da mediana é de R$ 34.998 a R$ 40.423; o intervalo de previsão individual vai de R$ 3.866 a R$ 365.951. A ANDI não deve usar o intervalo mais estreito para provisionar a perda de um incidente específico.
 
 ## Questão 11 — Regressão múltipla
 
@@ -288,7 +288,7 @@ t(β₁)² = 8,273² = 68,44 = F.
 O ruído sobe o R² de treino e piora a previsão de 2025.
 
 
-> **Leitura do grupo.** [RASCUNHO DA IA — revisar pelo grupo] O modelo explica 41% da variação dos ataques por unidade-trimestre e todos os fatores têm o sinal esperado: serviços expostos aumentam os ataques; patch, treino e SOC os reduzem. Só 3 dos 5 ICs contêm o valor verdadeiro, principalmente porque a tendência absorve a campanha de abril/2025; com o indicador de campanha, o coeficiente do trimestre cai para 0,159. Para 2026, isso alerta que a projeção de frequência pode estar inflada.
+> **Leitura do grupo.** O modelo explica 41% da variação dos ataques por unidade-trimestre. Mais serviços expostos se associam a mais ataques; patches, treinamento e SOC se associam a menos. Apenas 3 dos 5 intervalos contêm o valor programado. Quando a campanha de abril/2025 entra como indicador, o coeficiente do trimestre cai para 0,159. Extrapolar a tendência sem distinguir esse episódio pode inflar a projeção para 2026.
 
 ## Questão 12 — Séries temporais
 
@@ -324,7 +324,7 @@ Erro absoluto médio contra S_m: 0,062 (todos) e 0,048 (sem t = 28); a campanha 
 ![Modelo de tendência com sazonalidade e previsão de 2026](../saidas/figuras/q12d_previsao.png)
 
 
-> **Leitura do grupo.** [RASCUNHO DA IA — revisar pelo grupo] Os ataques sobem ano a ano (902, 964 e 1.099). A campanha de abril/2025 aparece como um pico de 165 ataques e é detectada pela regra dos três sigmas. Excluímos abril/2025 do cálculo dos índices sazonais para que a campanha não contamine a sazonalidade; com isso, a previsão de 2026 é de 1.153 ataques, acima de 2025 mesmo sem campanha.
+> **Leitura do grupo.** A série registra crescimento anual dos ataques, além do pico de 165 em abril/2025. O pico foi retirado da estimação dos índices sazonais: uma campanha isolada não deve ser tratada como efeito recorrente de abril. A previsão de 1.153 ataques em 2026 é uma referência para planejar capacidade, não uma previsão de quando haverá nova campanha.
 
 ## Questão 13 — Classificação
 
@@ -382,7 +382,7 @@ Erro absoluto médio contra S_m: 0,062 (todos) e 0,048 (sem t = 28); a campanha 
 ![Custo esperado por limiar](../saidas/figuras/q13e_custo_limiar.png)
 
 
-> **Leitura do grupo.** [RASCUNHO DA IA — revisar pelo grupo] A regressão logística recupera o mecanismo de materialização (todos os 6 ICs contêm o valor programado) e prevê melhor que a árvore em 2025 (AUC 0,770 contra 0,723). Como um falso negativo custa R$ 29.247 e um falso positivo custa R$ 3.000, o limiar ótimo é 0,14, e o custo esperado em 2025 cai de R$ 6,57 mi para R$ 1,89 mi. A ANDI deve aceitar muito mais alarmes falsos em troca de deixar escapar menos perdas.
+> **Leitura do grupo.** Os 6 intervalos da logística contêm os coeficientes programados. No teste de 2025, a logística separa melhor os casos com e sem perda do que a árvore (AUC de 0,770 contra 0,723). Com o limiar de 0,14 escolhido no treino, o custo calculado no teste cai de R$ 6,57 mi para R$ 1,89 mi. A troca para a ANDI é investigar mais alarmes falsos para deixar menos incidentes com perda passarem sem alerta.
 
 ## Questão 14 — SMC de risco e decisão
 
@@ -457,4 +457,4 @@ O desvio estimado fica 11,8% abaixo do verdadeiro. Decomposição: ataques/ano 1
 ![Distribuição verdadeira × estimada](../saidas/figuras/q14g_erro_modelo.png)
 
 
-> **Leitura do grupo.** [RASCUNHO DA IA — revisar pelo grupo] A perda esperada para 2026 é de R$ 34,93 mi, e só é superada em um a cada vinte anos acima de R$ 40,74 mi. O pacote de controles reduz a perda média em R$ 25,60 mi por ano, a um custo de R$ 8,00 mi, e se paga em todas as réplicas e em todos os cenários de sensibilidade. A comparação com o gerador verdadeiro mostra que a SMC acerta a média, mas subestima a dispersão e a cauda extrema: o VaR e o CVaR devem ser lidos como piso.
+> **Leitura do grupo.** Sem novos controles, a perda anual esperada é de R$ 34,93 mi e R$ 40,74 mi é o limite superado em cerca de 5% dos anos simulados. A redução esperada de R$ 25,60 mi supera o custo anual de R$ 8,00 mi nos cenários avaliados. O gerador programado produz média de R$ 34,27 mi, próxima da estimada, mas maior dispersão e cauda mais pesada. A decisão sobre o pacote e o dimensionamento da reserva devem ser avaliados separadamente: um benefício esperado não elimina o risco de perdas extremas.

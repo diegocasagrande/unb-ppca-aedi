@@ -14,7 +14,7 @@ from pathlib import Path
 
 from src import util
 from src.marcadores import PADRAO, ChaveInexistente, carregar_resultados, chaves, formatar, resolver
-from src.textos_grupo import LEITURA, MARCA, PARECER
+from src.textos_grupo import LEITURA, PARECER
 
 PDF_PARECER = util.RAIZ / "relatorio" / "parecer_executivo.pdf"
 PDF_RELATORIO = util.RAIZ / "relatorio" / "relatorio_tecnico.pdf"
@@ -60,9 +60,12 @@ def verificar_algarismos() -> list[str]:
         achados = re.findall(r"[^\s]*\d[^\s]*", limpo)
         if achados:
             erros.append(f"{nome}: algarismos fora de marcadores: {achados}")
-        if MARCA not in t:
-            erros.append(f"{nome}: sem a marca de rascunho (só o grupo pode removê-la ao revisar)")
     return erros
+
+
+def verificar_rascunhos() -> list[str]:
+    return [f"{nome}: marca de rascunho na versão final"
+            for nome, t in textos().items() if "[rascunho" in t.casefold()]
 
 
 def verificar_paginas(exigir_pdf: bool = True) -> tuple[list[str], dict]:
@@ -82,7 +85,7 @@ def verificar_paginas(exigir_pdf: bool = True) -> tuple[list[str], dict]:
 
 def executar(exigir_pdf: bool = True, **_kw) -> dict:
     R = carregar_resultados()
-    erros = verificar_chaves(R) + verificar_algarismos()
+    erros = verificar_chaves(R) + verificar_algarismos() + verificar_rascunhos()
     e_pag, info = verificar_paginas(exigir_pdf)
     erros += e_pag
     n_marc = sum(len(chaves(t)) for t in textos().values())
