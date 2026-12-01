@@ -102,10 +102,11 @@ def _q14(**kw):
     q14_smc_risco.executar(**kw)
 
 
-def _pendente(nome: str):
-    def _f(**_kw):
-        print(f"   (etapa ainda não implementada: {nome})")
-    return _f
+def _relatorio(**kw):
+    from src import checar_textos, planilha, relatorio
+    planilha.executar(**kw)
+    relatorio.executar(**kw)
+    checar_textos.executar(exigir_pdf=True)
 
 
 # (identificador, descrição, função(semente=..., grupo=...), faz_parte_do_relatorio)
@@ -120,7 +121,7 @@ ETAPAS = [
     ("Q12", "Séries temporais",                                 _q12,                     False),
     ("Q13", "Classificação",                                    _q13,                     False),
     ("Q14", "SMC de risco e decisão",                           _q14,                     False),
-    ("REL", "Relatório técnico, parecer (Q15) e planilha Excel", _pendente("relatório"),   True),
+    ("REL", "Relatório técnico, parecer (Q15) e planilha Excel", _relatorio,               True),
 ]
 
 
@@ -142,6 +143,9 @@ def main(argv=None) -> int:
             continue
         print(f"[{ident}] {descricao}")
         funcao(semente=semente, grupo=args.grupo)
+    if args.sem_relatorio:   # sem relatório, ainda confere as chaves dos templates
+        from src import checar_textos
+        checar_textos.executar(exigir_pdf=False)
     print(f"Concluído em {time.time() - t0:.1f} s")
     return 0
 

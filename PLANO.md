@@ -18,7 +18,7 @@ As etapas de preparação (regras do projeto em `CLAUDE.md` e este plano) não t
 | Q12 — séries temporais | #9 | parte-B | Etapa 09 | `etapa-09-q12` | `src/q12_series.py`, `saidas/tabelas/q12*.csv`, `saidas/figuras/q12*.png` |
 | Q13 — classificação | #10 | parte-B | Etapa 10 | `etapa-10-q13` | `src/q13_classificacao.py` (API `ajustar` para a Q14), `saidas/tabelas/q13*.csv`, `saidas/tabelas/q13c_regras_arvore.txt`, `saidas/figuras/q13d_roc.png`, `saidas/figuras/q13e_custo_limiar.png` |
 | Q14 — SMC de risco e decisão | #11 | parte-C | Etapa 11 | `etapa-11-q14` | `src/q14_smc_risco.py`, `saidas/tabelas/q14*.csv`, `saidas/figuras/q14*.png` |
-| Relatório técnico, parecer (Q15) e planilha Excel | #12 | relatorio | Etapa 12 | `etapa-12-relatorio` | `relatorio/relatorio_tecnico.md`, `relatorio/relatorio_tecnico.pdf`, `relatorio/parecer_executivo.pdf`, `relatorio/AEDI_Grupo4.xlsx` |
+| Relatório técnico, parecer (Q15) e planilha Excel | #12 | relatorio | Etapa 12 | `etapa-12-relatorio` | `src/relatorio.py`, `src/textos_grupo.py`, `src/marcadores.py`, `src/checar_textos.py`, `src/planilha.py`, `relatorio/relatorio_tecnico.{md,docx,pdf}`, `relatorio/parecer_executivo.{md,docx,pdf}`, `relatorio/parecer_numeros.csv`, `saidas/resultados.xlsx` |
 | Validação por outra IA | #13 | revisao-externa | Etapa 13 | `etapa-13-revisao-externa` | `revisao_externa/prompts_e_respostas.md`, `revisao_externa/apontamentos.md` |
 | Memorial do Uso de IA | #14 | memorial | Etapa 14 | `etapa-14-memorial` | `memorial_ia/memorial_uso_ia.md`, `memorial_ia/memorial_uso_ia.pdf`, `memorial_ia/anexos/` |
 | Auditoria final e entrega | #15 | auditoria | Etapa 15 | `etapa-15-auditoria` | `auditoria/checklist_entrega.md`, pacote `Grupo4_AEDI.zip` |
