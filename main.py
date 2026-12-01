@@ -64,6 +64,12 @@ def _q03_q04(**kw):
     q04_dispersao.executar(**kw)
 
 
+def _q05_q06(**kw):
+    from src import q05_probabilidade, q06_distribuicoes
+    q05_probabilidade.executar(**kw)
+    q06_distribuicoes.executar(**kw)
+
+
 def _pendente(nome: str):
     def _f(**_kw):
         print(f"   (etapa ainda não implementada: {nome})")
@@ -75,7 +81,7 @@ ETAPAS = [
     ("A",   "Parte A — gerador das bases e Q1",                 etapa_a,                  False),
     ("Q2",  "Verificação do gerador",                           _q02,                     False),
     ("Q3-4", "Descrição, dispersão e associação",               _q03_q04,                 False),
-    ("Q5-6", "Probabilidade, Bayes e distribuições",            _pendente("Q5–Q6"),       False),
+    ("Q5-6", "Probabilidade, Bayes e distribuições",            _q05_q06,                 False),
     ("Q7-8", "Estimação, testes e backtesting",                 _pendente("Q7–Q8"),       False),
     ("Q9-10", "Regressão simples e inferência",                 _pendente("Q9–Q10"),      False),
     ("Q11", "Regressão múltipla",                               _pendente("Q11"),         False),
