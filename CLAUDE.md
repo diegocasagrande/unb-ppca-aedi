@@ -9,6 +9,11 @@
 - Mudanças cirúrgicas; preserve as decisões já registradas. Se código, README e relatório entrarem em conflito, pare e mostre o conflito com evidência.
 - Cada análise que sorteia números usa o fluxo determinístico especificado no prompt correspondente. Preserve exatamente a inicialização definida para cada etapa (por exemplo, Q1-b usa a semente 202604; Q7, Q11, Q13 e Q14 usam os fluxos compostos indicados nos prompts). Não imponha `default_rng([202604, k])` a uma etapa que especifica outra semente e nunca reaproveite o fluxo do gerador das bases.
 
+## Ambiente (versões fixadas em requirements.txt)
+- Python 3.13 (validado com 3.13.18), em ambiente virtual `.venv`.
+- numpy==2.5.5, pandas==3.1.2, scipy==1.18.1, matplotlib==3.11.2, statsmodels==0.15.0, scikit-learn==1.9.1, openpyxl==3.1.5.
+- matplotlib com backend Agg (sem janela). Para mudar uma versão, atualize requirements.txt e esta seção no mesmo commit.
+
 ## Fluxo de trabalho por etapa (issues, commits e PR)
 Cada prompt de etapa diz qual issue atende. Ao fim de cada etapa, faça SEMPRE este fechamento:
 1. Comece de main atualizada (git pull) e crie a branch etapa-NN-<assunto>.
