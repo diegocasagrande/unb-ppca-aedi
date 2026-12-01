@@ -1379,5 +1379,345 @@
         }
       ]
     }
+  },
+  "q12": {
+    "a": {
+      "alpha_ses": 0.10698325191452276,
+      "nivel_final_ses": 88.18969524781602,
+      "total_por_ano": {
+        "2023": 902.0,
+        "2024": 964.0,
+        "2025": 1099.0
+      },
+      "mm12_primeiro": 75.16666666666667,
+      "mm12_ultimo": 91.58333333333333,
+      "abril_2025": 165.0,
+      "media_marco_maio_2025": 92.0,
+      "media_abril_2023_2024": 84.5,
+      "mes_maximo": "2025-04",
+      "valor_maximo": 165.0
+    },
+    "b": {
+      "modelo": "multiplicativo",
+      "indices": [
+        {
+          "mes": "Jan",
+          "S_m_programado": 0.9,
+          "indice_todos_meses": 0.9021487753372606,
+          "indice_sem_t28": 0.9321784999366093,
+          "erro_todos": 0.0021487753372605445,
+          "erro_sem_t28": 0.03217849993660926
+        },
+        {
+          "mes": "Fev",
+          "S_m_programado": 0.85,
+          "indice_todos_meses": 0.8395174743121411,
+          "indice_sem_t28": 0.8674623978537263,
+          "erro_todos": -0.010482525687858901,
+          "erro_sem_t28": 0.017462397853726275
+        },
+        {
+          "mes": "Mar",
+          "S_m_programado": 1.1,
+          "indice_todos_meses": 1.1368893111853082,
+          "indice_sem_t28": 1.1747328175427547,
+          "erro_todos": 0.03688931118530814,
+          "erro_sem_t28": 0.07473281754275463
+        },
+        {
+          "mes": "Abr",
+          "S_m_programado": 1.1,
+          "indice_todos_meses": 1.380770565486832,
+          "indice_sem_t28": 1.027289472241972,
+          "erro_todos": 0.280770565486832,
+          "erro_sem_t28": -0.072710527758028
+        },
+        {
+          "mes": "Mai",
+          "S_m_programado": 1.0,
+          "indice_todos_meses": 0.891718945744778,
+          "indice_sem_t28": 0.9214014937820754,
+          "erro_todos": -0.10828105425522205,
+          "erro_sem_t28": -0.07859850621792464
+        },
+        {
+          "mes": "Jun",
+          "S_m_programado": 0.95,
+          "indice_todos_meses": 0.8400045058898258,
+          "indice_sem_t28": 0.8679656411966418,
+          "erro_todos": -0.10999549411017417,
+          "erro_sem_t28": -0.08203435880335819
+        },
+        {
+          "mes": "Jul",
+          "S_m_programado": 0.9,
+          "indice_todos_meses": 0.9168520253304384,
+          "indice_sem_t28": 0.9473711753550398,
+          "erro_todos": 0.01685202533043839,
+          "erro_sem_t28": 0.04737117535503976
+        },
+        {
+          "mes": "Ago",
+          "S_m_programado": 0.95,
+          "indice_todos_meses": 0.9638439273582413,
+          "indice_sem_t28": 0.9959272915289705,
+          "erro_todos": 0.013843927358241359,
+          "erro_sem_t28": 0.04592729152897057
+        },
+        {
+          "mes": "Set",
+          "S_m_programado": 1.0,
+          "indice_todos_meses": 1.022600794332934,
+          "indice_sem_t28": 1.0566399917118954,
+          "erro_todos": 0.02260079433293405,
+          "erro_sem_t28": 0.05663999171189538
+        },
+        {
+          "mes": "Out",
+          "S_m_programado": 1.05,
+          "indice_todos_meses": 0.9638720744051423,
+          "indice_sem_t28": 0.9959563755034491,
+          "erro_todos": -0.08612792559485771,
+          "erro_sem_t28": -0.05404362449655098
+        },
+        {
+          "mes": "Nov",
+          "S_m_programado": 1.15,
+          "indice_todos_meses": 1.1189112465313282,
+          "indice_sem_t28": 1.1561563190770272,
+          "erro_todos": -0.03108875346867168,
+          "erro_sem_t28": 0.006156319077027295
+        },
+        {
+          "mes": "Dez",
+          "S_m_programado": 1.05,
+          "indice_todos_meses": 1.0228703540857693,
+          "indice_sem_t28": 1.05691852426984,
+          "erro_todos": -0.027129645914230727,
+          "erro_sem_t28": 0.006918524269839965
+        }
+      ],
+      "eam_todos": 0.06218423317183581,
+      "eam_sem_t28": 0.04789783621264374,
+      "abril_todos": 1.380770565486832,
+      "abril_sem_t28": 1.027289472241972,
+      "corr_todos_programado": 0.7678040296027622,
+      "corr_sem_t28_programado": 0.8289119572248596,
+      "decisao_do_grupo": "índices também calculados sem t = 28 (campanha), não exigido pelo enunciado"
+    },
+    "c": {
+      "acf": [
+        {
+          "defasagem": 0,
+          "acf": 1.0,
+          "faixa_95": 0.32666666666666666,
+          "fora_da_faixa": true
+        },
+        {
+          "defasagem": 1,
+          "acf": 0.20996185956444488,
+          "faixa_95": 0.32666666666666666,
+          "fora_da_faixa": false
+        },
+        {
+          "defasagem": 2,
+          "acf": -0.09281407322247698,
+          "faixa_95": 0.32666666666666666,
+          "fora_da_faixa": false
+        },
+        {
+          "defasagem": 3,
+          "acf": -0.11299747634672686,
+          "faixa_95": 0.32666666666666666,
+          "fora_da_faixa": false
+        },
+        {
+          "defasagem": 4,
+          "acf": 0.0927563329770846,
+          "faixa_95": 0.32666666666666666,
+          "fora_da_faixa": false
+        },
+        {
+          "defasagem": 5,
+          "acf": 0.2453236530769911,
+          "faixa_95": 0.32666666666666666,
+          "fora_da_faixa": false
+        },
+        {
+          "defasagem": 6,
+          "acf": 0.16990159149769368,
+          "faixa_95": 0.32666666666666666,
+          "fora_da_faixa": false
+        },
+        {
+          "defasagem": 7,
+          "acf": 0.2671795005701696,
+          "faixa_95": 0.32666666666666666,
+          "fora_da_faixa": false
+        },
+        {
+          "defasagem": 8,
+          "acf": -0.13340546573330972,
+          "faixa_95": 0.32666666666666666,
+          "fora_da_faixa": false
+        },
+        {
+          "defasagem": 9,
+          "acf": -0.09490344874762509,
+          "faixa_95": 0.32666666666666666,
+          "fora_da_faixa": false
+        },
+        {
+          "defasagem": 10,
+          "acf": -0.058497733664720684,
+          "faixa_95": 0.32666666666666666,
+          "fora_da_faixa": false
+        },
+        {
+          "defasagem": 11,
+          "acf": 0.043884118882629414,
+          "faixa_95": 0.32666666666666666,
+          "fora_da_faixa": false
+        },
+        {
+          "defasagem": 12,
+          "acf": 0.11468242497261938,
+          "faixa_95": 0.32666666666666666,
+          "fora_da_faixa": false
+        }
+      ],
+      "faixa_95": 0.32666666666666666,
+      "defasagens_significativas": []
+    },
+    "d": {
+      "indices_todos": {
+        "b0": 71.44902728146845,
+        "b1_tendencia_por_mes": 0.5899863994332384,
+        "sigma_ddof2": 12.53794163430183,
+        "z_t28_sigma_global": 3.472299006040774,
+        "z_t28_sigma_sem_o_mes": 4.29373987961337,
+        "alarmes_sigma_global": [
+          28
+        ],
+        "alarmes_sigma_sem_o_mes": [
+          16,
+          28
+        ],
+        "encontra_abril_2025": true,
+        "falsos_alarmes_sigma_global": [],
+        "falsos_alarmes_sigma_sem_o_mes": [
+          16
+        ]
+      },
+      "indices_sem_t28": {
+        "b0": 71.62262009068186,
+        "b1_tendencia_por_mes": 0.5738563974223965,
+        "sigma_ddof2": 15.596414305954564,
+        "z_t28_sigma_global": 4.80343552938532,
+        "z_t28_sigma_sem_o_mes": 8.59904641951628,
+        "alarmes_sigma_global": [
+          28
+        ],
+        "alarmes_sigma_sem_o_mes": [
+          28
+        ],
+        "encontra_abril_2025": true,
+        "falsos_alarmes_sigma_global": [],
+        "falsos_alarmes_sigma_sem_o_mes": []
+      },
+      "sigma_sem_abril": 8.712171902945709,
+      "previsao_2026": [
+        {
+          "mes_ref": "2026-01",
+          "t": 37,
+          "previsao": 86.55772059960621,
+          "banda_inf": 69.48186366983262,
+          "banda_sup": 103.6335775293798
+        },
+        {
+          "mes_ref": "2026-02",
+          "t": 38,
+          "previsao": 81.04628593263521,
+          "banda_inf": 63.97042900286162,
+          "banda_sup": 98.12214286240881
+        },
+        {
+          "mes_ref": "2026-03",
+          "t": 39,
+          "previsao": 110.42843206066995,
+          "banda_inf": 93.35257513089635,
+          "banda_sup": 127.50428899044354
+        },
+        {
+          "mes_ref": "2026-04",
+          "t": 40,
+          "previsao": 97.15782901957316,
+          "banda_inf": 80.08197208979956,
+          "banda_sup": 114.23368594934675
+        },
+        {
+          "mes_ref": "2026-05",
+          "t": 41,
+          "previsao": 87.6720269539976,
+          "banda_inf": 70.59617002422401,
+          "banda_sup": 104.7478838837712
+        },
+        {
+          "mes_ref": "2026-06",
+          "t": 42,
+          "previsao": 83.08565408082022,
+          "banda_inf": 66.00979715104663,
+          "banda_sup": 100.16151101059381
+        },
+        {
+          "mes_ref": "2026-07",
+          "t": 43,
+          "previsao": 91.23037119489254,
+          "banda_inf": 74.15451426511895,
+          "banda_sup": 108.30622812466613
+        },
+        {
+          "mes_ref": "2026-08",
+          "t": 44,
+          "previsao": 96.47776893402545,
+          "banda_inf": 79.40191200425186,
+          "banda_sup": 113.55362586379904
+        },
+        {
+          "mes_ref": "2026-09",
+          "t": 45,
+          "previsao": 102.96550755473217,
+          "banda_inf": 85.88965062495858,
+          "banda_sup": 120.04136448450576
+        },
+        {
+          "mes_ref": "2026-10",
+          "t": 46,
+          "previsao": 97.62365824084475,
+          "banda_inf": 80.54780131107115,
+          "banda_sup": 114.69951517061834
+        },
+        {
+          "mes_ref": "2026-11",
+          "t": 47,
+          "previsao": 113.98992671246113,
+          "banda_inf": 96.91406978268753,
+          "banda_sup": 131.06578364223472
+        },
+        {
+          "mes_ref": "2026-12",
+          "t": 48,
+          "previsao": 104.8122078524942,
+          "banda_inf": 87.7363509227206,
+          "banda_sup": 121.88806478226779
+        }
+      ],
+      "previsao_total_2026": 1153.0473891367526,
+      "banda_total_2026_aprox_independente": [
+        1093.8948855664628,
+        1212.1998927070424
+      ],
+      "decisao_do_grupo": "previsão com índices sem abril/2025 e banda ±1,96·σ, com σ sem abril, para lidar com a campanha (não exigido pelo enunciado)"
+    }
   }
 }
