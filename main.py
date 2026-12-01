@@ -41,7 +41,21 @@ def etapa_a(semente: int, **_kw):
     }
     print("   Gerador:", resumo)
     util.registrar("q01", {"q01b_inversa_vs_numpy": comp, "gerador_resumo": resumo})
-    return bases
+
+    # Exportação das cinco bases (PASSO 3 — CALCULAR) e sha256
+    finais = gerador.montar_bases(bases)
+    hashes = gerador.salvar(finais)
+    util.registrar("bases", {
+        "linhas": {k: len(v) for k, v in finais.items()},
+        "sha256": hashes,
+    })
+    print("   Bases:", {k: f"{len(v)} linhas, sha256 {hashes[k][:8]}" for k, v in finais.items()})
+    return finais
+
+
+def _q02(**kw):
+    from src import q02_verificacao
+    return q02_verificacao.executar(**kw)
 
 
 def _pendente(nome: str):
@@ -53,7 +67,7 @@ def _pendente(nome: str):
 # (identificador, descrição, função(semente=..., grupo=...), faz_parte_do_relatorio)
 ETAPAS = [
     ("A",   "Parte A — gerador das bases e Q1",                 etapa_a,                  False),
-    ("Q2",  "Verificação do gerador",                           _pendente("Q2"),          False),
+    ("Q2",  "Verificação do gerador",                           _q02,                     False),
     ("Q3-4", "Descrição, dispersão e associação",               _pendente("Q3–Q4"),       False),
     ("Q5-6", "Probabilidade, Bayes e distribuições",            _pendente("Q5–Q6"),       False),
     ("Q7-8", "Estimação, testes e backtesting",                 _pendente("Q7–Q8"),       False),
