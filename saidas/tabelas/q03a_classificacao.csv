@@ -1,0 +1,19 @@
+base,coluna,tipo_variavel,estrutura_papel
+ataques,id_ataque,Qualitativa nominal (código),Identificador da observação; não é medida
+ataques,unidade,Qualitativa nominal,Identificador do grupo (unidade de negócio); chave para unidades.csv
+ataques,data,Quantitativa (tempo) — registrada como data,Carimbo temporal; base da série mensal
+ataques,ano,Qualitativa ordinal (calendário),Dimensão temporal derivada de data
+ataques,mes,Qualitativa ordinal (calendário),Dimensão temporal; captura sazonalidade
+ataques,trimestre,Qualitativa ordinal (1 a 12),Dimensão temporal; chave do painel trimestral
+ataques,tipo,Qualitativa nominal (6 categorias),Atributo do ataque; explicativa
+ataques,fora_expediente,Qualitativa nominal dicotômica (0/1),Atributo do ataque; explicativa
+ataques,cvss,"Quantitativa contínua (0 a 10, 1 casa)",Atributo do ataque (gravidade técnica); explicativa
+ataques,tempo_deteccao_h,Quantitativa contínua (horas),Atributo do ataque; explicativa da perda
+ataques,materializou,Qualitativa nominal dicotômica (0/1),Resposta da classificação (Q13)
+perdas,id_perda,Qualitativa nominal (código),Identificador da observação
+perdas,id_ataque,Qualitativa nominal (código),Chave estrangeira para ataques.csv
+perdas,unidade,Qualitativa nominal,Identificador do grupo
+perdas,data,Quantitativa (tempo) — registrada como data,Carimbo temporal
+perdas,tipo,Qualitativa nominal (6 categorias),Explicativa da severidade
+perdas,tempo_deteccao_h,Quantitativa contínua (horas),Explicativa da severidade (Q9–Q10)
+perdas,perda_rs,Quantitativa contínua (R$),Resposta: severidade da perda
