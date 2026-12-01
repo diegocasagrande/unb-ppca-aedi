@@ -640,5 +640,224 @@
         "p_normal_acima_z_log": 0.0023624340813174416
       }
     }
+  },
+  "q07": {
+    "a": {
+      "tabela": [
+        {
+          "recorte": "todos",
+          "soc": 1,
+          "n": 904,
+          "media": 4.699597345132744,
+          "dp": 4.732155503096421,
+          "ep": 0.15738915085530278,
+          "t_crit": 1.9625945493877857,
+          "ic_inf": 4.390706255531355,
+          "ic_sup": 5.008488434734134,
+          "theta_programado": 4.0,
+          "media_programada_incondicional": 4.699999999999999,
+          "media_programada_do_recorte": 4.699999999999999,
+          "ic_contem_theta": false,
+          "ic_contem_media_do_recorte": true,
+          "prop_fora_expediente": 0.34623893805309736
+        },
+        {
+          "recorte": "todos",
+          "soc": 0,
+          "n": 2061,
+          "media": 13.889102717127608,
+          "dp": 14.39186636119909,
+          "ep": 0.317013766224809,
+          "t_crit": 1.961116237927298,
+          "ic_inf": 13.267401872537647,
+          "ic_sup": 14.51080356171757,
+          "theta_programado": 12.0,
+          "media_programada_incondicional": 14.099999999999998,
+          "media_programada_do_recorte": 14.099999999999998,
+          "ic_contem_theta": false,
+          "ic_contem_media_do_recorte": true,
+          "prop_fora_expediente": 0.34934497816593885
+        },
+        {
+          "recorte": "expediente (fora=0)",
+          "soc": 1,
+          "n": 591,
+          "media": 3.905482741116751,
+          "dp": 3.8751647348524423,
+          "ep": 0.15940297730812225,
+          "t_crit": 1.9639929039913906,
+          "ic_inf": 3.5924164248084987,
+          "ic_sup": 4.218549057425004,
+          "theta_programado": 4.0,
+          "media_programada_incondicional": 4.699999999999999,
+          "media_programada_do_recorte": 4.0,
+          "ic_contem_theta": true,
+          "ic_contem_media_do_recorte": true,
+          "prop_fora_expediente": 0.0
+        },
+        {
+          "recorte": "expediente (fora=0)",
+          "soc": 0,
+          "n": 1341,
+          "media": 11.531245115585385,
+          "dp": 11.681929612547867,
+          "ep": 0.319006987728528,
+          "t_crit": 1.9617359091643864,
+          "ic_inf": 10.905437652483968,
+          "ic_sup": 12.157052578686802,
+          "theta_programado": 12.0,
+          "media_programada_incondicional": 14.099999999999998,
+          "media_programada_do_recorte": 12.0,
+          "ic_contem_theta": true,
+          "ic_contem_media_do_recorte": true,
+          "prop_fora_expediente": 0.0
+        }
+      ],
+      "fator_incondicional_programado": 1.1749999999999998
+    },
+    "b": {
+      "n": 2965,
+      "p_hat": 0.4209106239460371,
+      "ep": 0.009066828345941629,
+      "ic_inf": 0.4031399669339847,
+      "ic_sup": 0.43868128095808956,
+      "margem_atual": 0.017770657012052462,
+      "margem_desejada": 0.02,
+      "n_necessario_p_hat": 2341,
+      "n_necessario_pior_caso": 2401
+    },
+    "c": {
+      "semente": [
+        202604,
+        7
+      ],
+      "replicas": 2000,
+      "mu_populacao_base": 70050.93001602564,
+      "sigma_ddof0": 123572.95685716103,
+      "assimetria_perda": 5.033486568370584,
+      "tabela": [
+        {
+          "m": 5,
+          "media_das_medias": 69623.595038,
+          "dp_das_medias": 54542.579055133785,
+          "sigma_raiz_m": 55263.50634265217,
+          "razao_dp_sobre_sigma_raiz_m": 0.9869547313366548,
+          "assimetria_das_medias": 2.2235365054429828,
+          "assimetria_teorica_g1_raiz_m": 2.2510436261417537
+        },
+        {
+          "m": 30,
+          "media_das_medias": 69485.42628933335,
+          "dp_das_medias": 22932.01696124898,
+          "sigma_raiz_m": 22561.231989426597,
+          "razao_dp_sobre_sigma_raiz_m": 1.0164346065851437,
+          "assimetria_das_medias": 0.9955897709468107,
+          "assimetria_teorica_g1_raiz_m": 0.9189847121319462
+        },
+        {
+          "m": 100,
+          "media_das_medias": 70083.6243594,
+          "dp_das_medias": 12249.860180494792,
+          "sigma_raiz_m": 12357.295685716103,
+          "razao_dp_sobre_sigma_raiz_m": 0.991305904790682,
+          "assimetria_das_medias": 0.4618308761350517,
+          "assimetria_teorica_g1_raiz_m": 0.5033486568370584
+        }
+      ]
+    }
+  },
+  "q08": {
+    "a": {
+      "todos": {
+        "recorte": "todos os ataques em unidades com SOC",
+        "n": 904,
+        "media": 4.699597345132744,
+        "dp": 4.732155503096421,
+        "t": 4.445016326290024,
+        "gl": 903,
+        "t_critico": 1.6465428219841118,
+        "p_valor": 4.940440902835508e-06,
+        "rejeita_h0": true,
+        "seis_passos": {
+          "passo1_hipoteses": "H0: μ ≤ 4.0 h; Ha: μ > 4.0 h (o SOC descumpre o contrato)",
+          "passo2_estatistica": "t de Student para uma média, σ desconhecido: t = (x̄ − μ0)/(s/√n)",
+          "passo3_alfa_e_tipo": "α = 5%, unilateral à direita",
+          "passo4_regra_decisao": "rejeitar H0 se t > t(0,05; 903) = 1,647",
+          "passo5_calculo": "x̄ = 4,700 h, s = 4,732, n = 904: t = 4,445, p = 0,0000",
+          "passo6_decisao_conclusao": "Rejeita-se H0. Há evidência de que o tempo médio de detecção excede 4 h."
+        }
+      },
+      "expediente": {
+        "recorte": "só ataques no expediente (fora=0)",
+        "n": 591,
+        "media": 3.905482741116751,
+        "dp": 3.8751647348524423,
+        "t": -0.5929453795618205,
+        "gl": 590,
+        "t_critico": 1.647440371184172,
+        "p_valor": 0.7232775446664987,
+        "rejeita_h0": false,
+        "seis_passos": {
+          "passo1_hipoteses": "H0: μ ≤ 4.0 h; Ha: μ > 4.0 h (o SOC descumpre o contrato)",
+          "passo2_estatistica": "t de Student para uma média, σ desconhecido: t = (x̄ − μ0)/(s/√n)",
+          "passo3_alfa_e_tipo": "α = 5%, unilateral à direita",
+          "passo4_regra_decisao": "rejeitar H0 se t > t(0,05; 590) = 1,647",
+          "passo5_calculo": "x̄ = 3,905 h, s = 3,875, n = 591: t = -0,593, p = 0,7233",
+          "passo6_decisao_conclusao": "Não se rejeita H0. Não há evidência de que o tempo médio de detecção exceda 4 h."
+        }
+      },
+      "media_programada_incondicional_soc": 4.7,
+      "prop_fora_expediente_soc": 0.34623893805309736
+    },
+    "b": {
+      "n": 2965,
+      "p_hat": 0.4209106239460371,
+      "ep_sob_h0": 0.008996907844301467,
+      "z": 2.3242011931112128,
+      "z_critico": 1.6448536269514722,
+      "p_valor": 0.010057356699776584,
+      "rejeita_h0": true,
+      "seis_passos": {
+        "passo1_hipoteses": "H0: p ≤ 0,40; Ha: p > 0,40 (a meta é descumprida)",
+        "passo2_estatistica": "Z para proporção com erro padrão sob H0: Z = (p̂ − p0)/√(p0(1−p0)/n)",
+        "passo3_alfa_e_tipo": "α = 5%, unilateral à direita",
+        "passo4_regra_decisao": "rejeitar H0 se Z > 1,645",
+        "passo5_calculo": "p̂ = 0,4209, n = 2965: Z = 2,324, p = 0,0101",
+        "passo6_decisao_conclusao": "Rejeita-se H0. A taxa de materialização excede a meta de 40%."
+      }
+    },
+    "c": {
+      "erro_tipo_I": "Concluir que o SOC descumpre o contrato (μ > 4 h) quando, na verdade, cumpre. Consequência: glosa, renegociação ou troca de fornecedor sem motivo, com custo administrativo e desgaste contratual.",
+      "erro_tipo_II": "Não detectar que o SOC descumpre o contrato (μ > 4 h) quando, de fato, descumpre. Consequência: detecção mais lenta tolerada, mais ataques viram perda (logística da A4) e cada perda fica maior (cerca de 2% por hora, A5).",
+      "mais_caro": "Para a ANDI, o erro Tipo II tende a ser mais caro: horas a mais de detecção se convertem em perdas recorrentes e na cauda (ransomware), enquanto o Tipo I custa uma renegociação. Isso justificaria aceitar α maior para ganhar poder."
+    },
+    "d": {
+      "escolha_do_grupo": "VaR 95% único e agrupado para as 24 unidades, estimado com np.percentile (interpolação linear) nas 576 unidades-mês de 2023–2024, em vez de um VaR por unidade.",
+      "var95_unidade_mes": 346554.69999999995,
+      "n_treino": 576,
+      "n_teste": 288,
+      "unidades_mes_com_perda_zero_treino": 182,
+      "taxa_excecoes_treino": 0.050347222222222224,
+      "kupiec": {
+        "T": 288,
+        "N_excecoes": 25,
+        "esperado": 14.4,
+        "taxa_observada": 0.08680555555555555,
+        "LR_POF": 6.7984621361604525,
+        "chi2_critico_5pct": 3.841458820694124,
+        "p_valor": 0.00912364257100391,
+        "rejeita_h0": true,
+        "seis_passos": {
+          "passo1_hipoteses": "H0: a proporção de exceções é 5% (VaR 95% bem calibrado); Ha: a proporção difere de 5%",
+          "passo2_estatistica": "razão de verossimilhança de Kupiec (POF), χ² com 1 gl sob H0",
+          "passo3_alfa_e_tipo": "α = 5% (teste da cobertura incondicional)",
+          "passo4_regra_decisao": "rejeitar H0 se LR > χ²(0,05; 1) = 3,84",
+          "passo5_calculo": "T = 288, N = 25 (esperado 14,4): LR = 6,798, p = 0,0091",
+          "passo6_decisao_conclusao": "Rejeita-se H0. O VaR estimado em 2023–2024 subestima o risco de 2025."
+        }
+      },
+      "excecoes_abril_2025": 2,
+      "nota": "Kupiec avalia só a cobertura incondicional (proporção de exceções), não a independência nem o agrupamento das exceções no tempo."
+    }
   }
 }
