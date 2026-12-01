@@ -1969,5 +1969,573 @@
       "reducao_custo_teste": 4674150.015,
       "reducao_custo_teste_pct": 0.7115891454871235
     }
+  },
+  "q14": {
+    "a": {
+      "beta_tempo": 0.022537157575457153,
+      "theta_soc_hat": 4.699597345132744,
+      "theta_sem_soc_hat": 13.889102717127608,
+      "fator_tempo_soc": 0.3383657994938253,
+      "ataques_ano_atual": 1191.6340326340314,
+      "perdas_ano_atual": 493.0857453587359,
+      "ataques_ano_controles": 773.7118783990975,
+      "perdas_ano_controles": 140.4677130019565,
+      "perda_esperada_analitica_atual": 34931133.80335893,
+      "perda_esperada_analitica_controles": 9327558.94215463,
+      "por_tipo": [
+        {
+          "tipo": "Phishing",
+          "mu_k": 9.950972112201349,
+          "sigma_k": 0.9783160768109449,
+          "mu_k_controles": 9.705188379922678,
+          "tempo_pond_p_atual": 17.176982574362853,
+          "tempo_pond_p_controles": 6.2712713525392285,
+          "Lambda_k_atual": 141.68710342600176,
+          "Lambda_k_controles": 36.20541464891007,
+          "media_lognormal_atual": 33844.21237956187,
+          "media_lognormal_controles": 26469.265673487844
+        },
+        {
+          "tipo": "Força bruta",
+          "mu_k": 9.574950475176937,
+          "sigma_k": 0.9519931917403356,
+          "mu_k_controles": 9.301226135649722,
+          "tempo_pond_p_atual": 18.475659063878503,
+          "tempo_pond_p_controles": 6.330190470035115,
+          "Lambda_k_atual": 80.09844515436671,
+          "Lambda_k_controles": 17.53542621286247,
+          "media_lognormal_atual": 22654.09691348137,
+          "media_lognormal_controles": 17229.385325333897
+        },
+        {
+          "tipo": "Malware",
+          "mu_k": 10.511982304304459,
+          "sigma_k": 0.926467597876355,
+          "mu_k_controles": 10.316876705863425,
+          "tempo_pond_p_atual": 14.458535129033391,
+          "tempo_pond_p_controles": 5.801471886350928,
+          "Lambda_k_atual": 81.35932622617725,
+          "Lambda_k_controles": 24.07913467810213,
+          "media_lognormal_atual": 56452.41835196457,
+          "media_lognormal_controles": 46446.101456198136
+        },
+        {
+          "tipo": "Exploração de vulnerabilidade",
+          "mu_k": 10.969258484424172,
+          "sigma_k": 0.9837224521580609,
+          "mu_k_controles": 10.789373921764403,
+          "tempo_pond_p_atual": 13.603871943842481,
+          "tempo_pond_p_controles": 5.622183833552004,
+          "Lambda_k_atual": 104.8535015982515,
+          "Lambda_k_controles": 36.96016973289751,
+          "media_lognormal_atual": 94194.15557053698,
+          "media_lognormal_controles": 78686.65509102373
+        },
+        {
+          "tipo": "DDoS",
+          "mu_k": 10.35575056261129,
+          "sigma_k": 1.0556711679306932,
+          "mu_k_controles": 10.092585573308739,
+          "tempo_pond_p_atual": 17.928995082259004,
+          "tempo_pond_p_controles": 6.252057188851555,
+          "Lambda_k_atual": 44.11412100945632,
+          "Lambda_k_controles": 10.343485620155324,
+          "media_lognormal_atual": 54883.682989301495,
+          "media_lognormal_controles": 42184.42603939652
+        },
+        {
+          "tipo": "Ransomware",
+          "mu_k": 12.122636577562918,
+          "sigma_k": 0.9124151545134791,
+          "mu_k_controles": 11.950606375058271,
+          "tempo_pond_p_atual": 12.60633807079776,
+          "tempo_pond_p_controles": 4.973157092732125,
+          "Lambda_k_atual": 40.973247944482324,
+          "Lambda_k_controles": 15.344082109028982,
+          "media_lognormal_atual": 278977.74334259087,
+          "media_lognormal_controles": 234886.35540863613
+        }
+      ],
+      "por_unidade": [
+        {
+          "unidade": 1,
+          "soc": 0,
+          "lambda_u_atual": 55.609322009863554,
+          "p_u_atual": 0.4496901583239257,
+          "lambda_u_controles": 36.37159988361301,
+          "p_u_controles": 0.18301925603787655
+        },
+        {
+          "unidade": 2,
+          "soc": 0,
+          "lambda_u_atual": 49.81029102622446,
+          "p_u_atual": 0.42733387182509075,
+          "lambda_u_controles": 29.607519055821097,
+          "p_u_controles": 0.17796405394256398
+        },
+        {
+          "unidade": 3,
+          "soc": 0,
+          "lambda_u_atual": 36.19331105309781,
+          "p_u_atual": 0.5463092040237231,
+          "lambda_u_controles": 11.569970181709339,
+          "p_u_controles": 0.19739486109105228
+        },
+        {
+          "unidade": 4,
+          "soc": 1,
+          "lambda_u_atual": 53.5103285901459,
+          "p_u_atual": 0.20037223885155764,
+          "lambda_u_controles": 43.135680711404916,
+          "p_u_controles": 0.18500847940646717
+        },
+        {
+          "unidade": 5,
+          "soc": 1,
+          "lambda_u_atual": 58.71427851506977,
+          "p_u_atual": 0.31943707389658554,
+          "lambda_u_controles": 36.37159988361301,
+          "p_u_controles": 0.1814956834598946
+        },
+        {
+          "unidade": 6,
+          "soc": 0,
+          "lambda_u_atual": 57.99987358589858,
+          "p_u_atual": 0.4970273325401638,
+          "lambda_u_controles": 43.135680711404916,
+          "p_u_controles": 0.1817708484418628
+        },
+        {
+          "unidade": 7,
+          "soc": 1,
+          "lambda_u_atual": 28.208881387375794,
+          "p_u_atual": 0.24297749626404536,
+          "lambda_u_controles": 13.824663790973311,
+          "p_u_controles": 0.20739510893145208
+        },
+        {
+          "unidade": 8,
+          "soc": 1,
+          "lambda_u_atual": 44.5068610733039,
+          "p_u_atual": 0.2372956319487087,
+          "lambda_u_controles": 31.862212665085064,
+          "p_u_controles": 0.18624825565404066
+        },
+        {
+          "unidade": 9,
+          "soc": 1,
+          "lambda_u_atual": 46.58026334241728,
+          "p_u_atual": 0.19967372488795496,
+          "lambda_u_controles": 38.62629349287698,
+          "p_u_controles": 0.18807456702830758
+        },
+        {
+          "unidade": 10,
+          "soc": 1,
+          "lambda_u_atual": 45.21701547140242,
+          "p_u_atual": 0.32650013869270883,
+          "lambda_u_controles": 25.09813183729316,
+          "p_u_controles": 0.17701328599896857
+        },
+        {
+          "unidade": 11,
+          "soc": 0,
+          "lambda_u_atual": 58.277890408949254,
+          "p_u_atual": 0.4238194228489542,
+          "lambda_u_controles": 34.11690627434904,
+          "p_u_controles": 0.18656946890488074
+        },
+        {
+          "unidade": 12,
+          "soc": 0,
+          "lambda_u_atual": 47.611996284646835,
+          "p_u_atual": 0.49586740238155413,
+          "lambda_u_controles": 27.352825446557127,
+          "p_u_controles": 0.1768673920852991
+        },
+        {
+          "unidade": 13,
+          "soc": 0,
+          "lambda_u_atual": 44.36681920675554,
+          "p_u_atual": 0.3834378137390641,
+          "lambda_u_controles": 34.11690627434904,
+          "p_u_controles": 0.16091516112291335
+        },
+        {
+          "unidade": 14,
+          "soc": 0,
+          "lambda_u_atual": 63.10285596067362,
+          "p_u_atual": 0.42879616363747264,
+          "lambda_u_controles": 47.64506792993286,
+          "p_u_controles": 0.18126619124245436
+        },
+        {
+          "unidade": 15,
+          "soc": 0,
+          "lambda_u_atual": 60.66983219231726,
+          "p_u_atual": 0.4812364882108954,
+          "lambda_u_controles": 43.135680711404916,
+          "p_u_controles": 0.1926355607841439
+        },
+        {
+          "unidade": 16,
+          "soc": 0,
+          "lambda_u_atual": 41.38129401148411,
+          "p_u_atual": 0.4328558945935935,
+          "lambda_u_controles": 27.352825446557127,
+          "p_u_controles": 0.1807102060318546
+        },
+        {
+          "unidade": 17,
+          "soc": 0,
+          "lambda_u_atual": 51.50279288284861,
+          "p_u_atual": 0.604436235981669,
+          "lambda_u_controles": 22.843438228029193,
+          "p_u_controles": 0.20007637309227594
+        },
+        {
+          "unidade": 18,
+          "soc": 0,
+          "lambda_u_atual": 78.30881832754604,
+          "p_u_atual": 0.585678846448757,
+          "lambda_u_controles": 56.663842366988746,
+          "p_u_controles": 0.1694691239067361
+        },
+        {
+          "unidade": 19,
+          "soc": 0,
+          "lambda_u_atual": 42.9044477831498,
+          "p_u_atual": 0.4460629124888922,
+          "lambda_u_controles": 22.843438228029193,
+          "p_u_controles": 0.16342108969836508
+        },
+        {
+          "unidade": 20,
+          "soc": 1,
+          "lambda_u_atual": 32.85955375321715,
+          "p_u_atual": 0.2277752920065349,
+          "lambda_u_controles": 25.09813183729316,
+          "p_u_controles": 0.1806857218794898
+        },
+        {
+          "unidade": 21,
+          "soc": 0,
+          "lambda_u_atual": 45.51183751378049,
+          "p_u_atual": 0.6074674683066119,
+          "lambda_u_controles": 18.33405100950125,
+          "p_u_controles": 0.17248030272168585
+        },
+        {
+          "unidade": 22,
+          "soc": 0,
+          "lambda_u_atual": 38.63551513695968,
+          "p_u_atual": 0.45975614307028134,
+          "lambda_u_controles": 29.607519055821097,
+          "p_u_controles": 0.19780626543687763
+        },
+        {
+          "unidade": 23,
+          "soc": 0,
+          "lambda_u_atual": 50.64690214960306,
+          "p_u_atual": 0.5588480260328469,
+          "lambda_u_controles": 22.843438228029193,
+          "p_u_controles": 0.19384419054166183
+        },
+        {
+          "unidade": 24,
+          "soc": 1,
+          "lambda_u_atual": 59.50305096730051,
+          "p_u_atual": 0.17508228843868426,
+          "lambda_u_controles": 52.1544551484608,
+          "p_u_controles": 0.16982093312924199
+        }
+      ],
+      "nota": "thinning λ·p da Poisson; aproximação por unidade e tipo (médias de p e pesos por p), não amostragem conjunta exata dos atributos de cada ataque"
+    },
+    "b": {
+      "semente": [
+        202604,
+        14
+      ],
+      "n": 100000,
+      "lote": 5000,
+      "atual": {
+        "n": 100000,
+        "media": 34932072.04873354,
+        "mediana": 34746606.84017135,
+        "desvio": 3357560.025028942,
+        "var95": 40740305.50578263,
+        "var99": 43501142.53153801,
+        "cvar95": 42489657.530519396,
+        "p_maior_30mi": 0.94025,
+        "ep_media": 10617.537059823408
+      }
+    },
+    "c": {
+      "tabela": [
+        {
+          "n": 1000,
+          "media": 34867055.099097855,
+          "var95": 40890684.17896054,
+          "ep_media": 107873.52990564723,
+          "razao_ep_anterior": null,
+          "razao_teorica_raiz_n": null
+        },
+        {
+          "n": 4000,
+          "media": 34905984.687269196,
+          "var95": 40695778.75857856,
+          "ep_media": 52515.53081550515,
+          "razao_ep_anterior": 2.0541262409518994,
+          "razao_teorica_raiz_n": 2.0
+        },
+        {
+          "n": 16000,
+          "media": 34952005.904607624,
+          "var95": 40727067.483976394,
+          "ep_media": 26528.619760107464,
+          "razao_ep_anterior": 1.979580215269082,
+          "razao_teorica_raiz_n": 2.0
+        },
+        {
+          "n": 64000,
+          "media": 34929767.92368882,
+          "var95": 40729968.8525288,
+          "ep_media": 13275.960127990791,
+          "razao_ep_anterior": 1.9982449106769316,
+          "razao_teorica_raiz_n": 2.0
+        },
+        {
+          "n": 100000,
+          "media": 34932072.04873354,
+          "var95": 40740305.50578263,
+          "ep_media": 10617.537059823408,
+          "razao_ep_anterior": 1.250380389838884,
+          "razao_teorica_raiz_n": 1.25
+        }
+      ]
+    },
+    "d": {
+      "tabela": [
+        {
+          "metrica": "Perda média anual",
+          "atual": 34932072.04873354,
+          "com_controles": 9327672.307563117,
+          "reducao": 25604399.74117042,
+          "reducao_pct": 0.7329768387472082
+        },
+        {
+          "metrica": "Mediana",
+          "atual": 34746606.84017135,
+          "com_controles": 9181141.754154138,
+          "reducao": 25565465.086017214,
+          "reducao_pct": 0.7357686810575239
+        },
+        {
+          "metrica": "VaR 95%",
+          "atual": 40740305.50578263,
+          "com_controles": 12284117.293167196,
+          "reducao": 28456188.21261543,
+          "reducao_pct": 0.6984775361730263
+        },
+        {
+          "metrica": "VaR 99%",
+          "atual": 43501142.53153801,
+          "com_controles": 13939496.544470642,
+          "reducao": 29561645.987067368,
+          "reducao_pct": 0.6795602199559562
+        },
+        {
+          "metrica": "CVaR 95%",
+          "atual": 42489657.530519396,
+          "com_controles": 13315588.358934827,
+          "reducao": 29174069.17158457,
+          "reducao_pct": 0.6866157758656791
+        },
+        {
+          "metrica": "P(perda > R$ 30 mi)",
+          "atual": 0.94025,
+          "com_controles": 0.0,
+          "reducao": 0.94025,
+          "reducao_pct": 1.0
+        }
+      ],
+      "com_controles": {
+        "n": 100000,
+        "media": 9327672.307563117,
+        "mediana": 9181141.754154138,
+        "desvio": 1675492.2888728713,
+        "var95": 12284117.293167196,
+        "var99": 13939496.544470642,
+        "cvar95": 13315588.358934827,
+        "p_maior_30mi": 0.0,
+        "ep_media": 5298.371834887065
+      },
+      "incorporacao_soc": "SOC = 1 entra na regressão (frequência) e na logística (materialização); o tempo dos ataques das unidades sem SOC é multiplicado por θ̂_SOC/θ̂_semSOC, o que reduz p (logística) e, via β_tempo, desloca μ_k em β_tempo·(t1_k − t0_k)"
+    },
+    "e": {
+      "custo_pacote": 8000000.0,
+      "reducao_media": 25604399.74117042,
+      "roi": 2.2005499676463027,
+      "p_controles_mais_custo_maior_que_atual": 0.0,
+      "custo_maximo_que_se_paga": 25604399.74117042,
+      "beneficio_medio_5pct_piores_anos": 30270970.460118946,
+      "reducao_cvar95": 29174069.17158457,
+      "reducao_minima_replica": 17395674.179801993,
+      "reducao_p01": 20790034.63778241
+    },
+    "f": {
+      "semente": [
+        202604,
+        141
+      ],
+      "n": 50000,
+      "tabela": [
+        {
+          "parametro": "Base",
+          "variacao": "base",
+          "media_atual": 34924200.15661117,
+          "media_controles": 9324331.798625516,
+          "reducao_media": 25599868.357985646,
+          "beneficio_liquido": 17599868.357985646,
+          "roi": 2.1999835447482057,
+          "decisao_investir": true
+        },
+        {
+          "parametro": "σ da Lognormal (±20%)",
+          "variacao": "σ × 0,8",
+          "media_atual": 29626575.069953643,
+          "media_controles": 7922218.903895394,
+          "reducao_media": 21704356.166058246,
+          "beneficio_liquido": 13704356.166058246,
+          "roi": 1.7130445207572809,
+          "decisao_investir": true
+        },
+        {
+          "parametro": "σ da Lognormal (±20%)",
+          "variacao": "σ × 1,2",
+          "media_atual": 42714218.19334649,
+          "media_controles": 11381914.560285315,
+          "reducao_media": 31332303.63306118,
+          "beneficio_liquido": 23332303.63306118,
+          "roi": 2.916537954132648,
+          "decisao_investir": true
+        },
+        {
+          "parametro": "Frequência Λ (±10%)",
+          "variacao": "Λ × 0,9",
+          "media_atual": 31431350.043781612,
+          "media_controles": 8394794.224360863,
+          "reducao_media": 23036555.81942075,
+          "beneficio_liquido": 15036555.819420751,
+          "roi": 1.879569477427594,
+          "decisao_investir": true
+        },
+        {
+          "parametro": "Frequência Λ (±10%)",
+          "variacao": "Λ × 1,1",
+          "media_atual": 38402757.761916436,
+          "media_controles": 10253259.78976583,
+          "reducao_media": 28149497.97215061,
+          "beneficio_liquido": 20149497.97215061,
+          "roi": 2.518687246518826,
+          "decisao_investir": true
+        }
+      ],
+      "beneficio_liquido_min": 13704356.166058246,
+      "beneficio_liquido_max": 23332303.63306118,
+      "decisao_muda": false
+    },
+    "g": {
+      "semente": [
+        202604,
+        142
+      ],
+      "n_anos": 10000,
+      "verdadeiro": {
+        "n": 10000,
+        "media": 34267509.30003369,
+        "mediana": 33945864.85942092,
+        "desvio": 3805939.3653963185,
+        "var95": 40967820.938679084,
+        "var99": 44721024.61591262,
+        "cvar95": 43365665.38019113,
+        "p_maior_30mi": 0.8812,
+        "ep_media": 38059.39365396318
+      },
+      "comparacao": [
+        {
+          "metrica": "media",
+          "verdadeiro_gerador": 34267509.30003369,
+          "smc_estimada_100k": 34932072.04873354,
+          "razao_verdadeiro_sobre_estimado": 0.9809755703076324
+        },
+        {
+          "metrica": "mediana",
+          "verdadeiro_gerador": 33945864.85942092,
+          "smc_estimada_100k": 34746606.84017135,
+          "razao_verdadeiro_sobre_estimado": 0.9769548150576626
+        },
+        {
+          "metrica": "desvio",
+          "verdadeiro_gerador": 3805939.3653963185,
+          "smc_estimada_100k": 3357560.025028942,
+          "razao_verdadeiro_sobre_estimado": 1.133543209064002
+        },
+        {
+          "metrica": "var95",
+          "verdadeiro_gerador": 40967820.938679084,
+          "smc_estimada_100k": 40740305.50578263,
+          "razao_verdadeiro_sobre_estimado": 1.0055845293762995
+        },
+        {
+          "metrica": "var99",
+          "verdadeiro_gerador": 44721024.61591262,
+          "smc_estimada_100k": 43501142.53153801,
+          "razao_verdadeiro_sobre_estimado": 1.0280425297678148
+        },
+        {
+          "metrica": "cvar95",
+          "verdadeiro_gerador": 43365665.38019113,
+          "smc_estimada_100k": 42489657.530519396,
+          "razao_verdadeiro_sobre_estimado": 1.0206169665886933
+        },
+        {
+          "metrica": "p_maior_30mi",
+          "verdadeiro_gerador": 0.8812,
+          "smc_estimada_100k": 0.94025,
+          "razao_verdadeiro_sobre_estimado": 0.9371975538420633
+        }
+      ],
+      "decomposicao": {
+        "ataques_ano_verdadeiro": 1075.5332,
+        "ataques_ano_estimado": 1191.6340326340314,
+        "p_materializacao_verdadeira": 0.4307128780403989,
+        "p_materializacao_estimada": 0.413789579564794,
+        "perdas_ano_verdadeiro": 463.246,
+        "perdas_ano_estimado": 493.0857453587359,
+        "severidade_media_verdadeira": 73972.59620165893,
+        "severidade_media_estimada": 70841.90555528105,
+        "desvio_n_perdas_ano_verdadeiro": 21.39781462315871,
+        "desvio_n_perdas_ano_poisson_estimado": 22.205534115592354,
+        "razao_ataques_ano": 0.9025700597209382,
+        "razao_perdas_ano": 0.9394836584922435,
+        "razao_severidade_media": 1.0441926374204442,
+        "razao_p_materializacao": 1.0408983196082513
+      },
+      "desvio_verdadeiro_sobre_estimado_menos_1": 0.13354320906400208,
+      "desvio_estimado_abaixo_do_verdadeiro_frac": 0.11781042663055818,
+      "smc_estimada_primeiros_10k": {
+        "n": 10000,
+        "media": 34952169.3140237,
+        "mediana": 34817154.354928695,
+        "desvio": 3352084.215166107,
+        "var95": 40730773.567975454,
+        "var99": 43449257.0329985,
+        "cvar95": 42436674.304068506,
+        "p_maior_30mi": 0.9367,
+        "ep_media": 33520.84215166107
+      }
+    }
   }
 }
