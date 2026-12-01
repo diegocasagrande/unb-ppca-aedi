@@ -20,7 +20,7 @@ As etapas de preparação (regras do projeto em `CLAUDE.md` e este plano) não t
 | Q14 — SMC de risco e decisão | #11 | parte-C | Etapa 11 | `etapa-11-q14` | `src/q14_smc_decisao.py`, `saidas/tabelas/q14_*.csv`, `saidas/figuras/q14_histograma.png`, `saidas/figuras/q14_convergencia.png`, `saidas/figuras/q14_tornado.png` |
 | Relatório técnico, parecer (Q15) e planilha Excel | #12 | relatorio | Etapa 12 | `etapa-12-relatorio` | `relatorio/relatorio_tecnico.md`, `relatorio/relatorio_tecnico.pdf`, `relatorio/parecer_executivo.pdf`, `relatorio/AEDI_Grupo4.xlsx` |
 | Validação por outra IA | #13 | revisao-externa | Etapa 13 | `etapa-13-revisao-externa` | `revisao_externa/prompts_e_respostas.md`, `revisao_externa/apontamentos.md` |
-| Memorial do Uso de IA | #14 | memorial | Etapa 14 | `etapa-14-memorial` | `memorial/memorial_uso_ia.md`, `memorial/memorial_uso_ia.pdf`, `memorial/anexos/` |
+| Memorial do Uso de IA | #14 | memorial | Etapa 14 | `etapa-14-memorial` | `memorial_ia/memorial_uso_ia.md`, `memorial_ia/memorial_uso_ia.pdf`, `memorial_ia/anexos/` |
 | Auditoria final e entrega | #15 | auditoria | Etapa 15 | `etapa-15-auditoria` | `auditoria/checklist_entrega.md`, pacote `Grupo4_AEDI.zip` |
 
 A coluna "Prompt do roteiro" mostra a ordem prevista. O prompt efetivamente usado em cada etapa fica no registro da interação comentado na issue correspondente. Os nomes de arquivos são uma previsão e podem mudar na implementação. Se mudarem, a tabela será atualizada.

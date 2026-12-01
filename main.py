@@ -1,0 +1,64 @@
+"""Prova AEDI — ANDI: Risco Cibernético por Simulação de Monte Carlo.
+
+Executa o trabalho do início ao fim com um único comando:
+
+    python main.py --grupo 4
+
+A semente do gerador das bases é 202600 + grupo (Grupo 4 -> 202604).
+Cada etapa é ligada em ETAPAS quando o respectivo módulo existir.
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+import time
+
+from src import util
+
+
+def _pendente(nome: str):
+    def _f(**_kw):
+        print(f"   (etapa ainda não implementada: {nome})")
+    return _f
+
+
+# (identificador, descrição, função(semente=..., grupo=...), faz_parte_do_relatorio)
+ETAPAS = [
+    ("A",   "Parte A — gerador das bases e Q1",                 _pendente("gerador/Q1"),  False),
+    ("Q2",  "Verificação do gerador",                           _pendente("Q2"),          False),
+    ("Q3-4", "Descrição, dispersão e associação",               _pendente("Q3–Q4"),       False),
+    ("Q5-6", "Probabilidade, Bayes e distribuições",            _pendente("Q5–Q6"),       False),
+    ("Q7-8", "Estimação, testes e backtesting",                 _pendente("Q7–Q8"),       False),
+    ("Q9-10", "Regressão simples e inferência",                 _pendente("Q9–Q10"),      False),
+    ("Q11", "Regressão múltipla",                               _pendente("Q11"),         False),
+    ("Q12", "Séries temporais",                                 _pendente("Q12"),         False),
+    ("Q13", "Classificação",                                    _pendente("Q13"),         False),
+    ("Q14", "SMC de risco e decisão",                           _pendente("Q14"),         False),
+    ("REL", "Relatório técnico, parecer (Q15) e planilha Excel", _pendente("relatório"),   True),
+]
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="Prova AEDI — pipeline completo do grupo")
+    ap.add_argument("--grupo", type=int, default=4, help="número do grupo (padrão: 4)")
+    ap.add_argument("--sem-relatorio", action="store_true",
+                    help="não gera relatório, parecer e planilha")
+    args = ap.parse_args(argv)
+
+    semente = 202600 + args.grupo
+    print(f"Prova AEDI — Grupo {args.grupo} — semente {semente}")
+    util._garantir_pastas()
+
+    t0 = time.time()
+    for ident, descricao, funcao, relatorio in ETAPAS:
+        if relatorio and args.sem_relatorio:
+            print(f"[{ident}] {descricao}: pulada (--sem-relatorio)")
+            continue
+        print(f"[{ident}] {descricao}")
+        funcao(semente=semente, grupo=args.grupo)
+    print(f"Concluído em {time.time() - t0:.1f} s")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
