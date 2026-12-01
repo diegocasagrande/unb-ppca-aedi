@@ -1,0 +1,79 @@
+{
+  "q01": {
+    "q01b_inversa_vs_numpy": [
+      {
+        "caso": "Exponencial(θ=4)",
+        "n": 100000,
+        "media_teorica": 4.0,
+        "media_inversa": 4.011143150438095,
+        "media_numpy": 3.984482895876556,
+        "q05_inversa": 0.20832278894802922,
+        "q05_numpy": 0.20529170811933298,
+        "q50_inversa": 2.7680099205668225,
+        "q50_numpy": 2.7535104297355657,
+        "q95_inversa": 12.074655887302775,
+        "q95_numpy": 11.952734883346668,
+        "ks_D": 0.0041200000000000125,
+        "ks_p_valor": 0.36307396882130893,
+        "rejeita_igualdade_5pct": false
+      },
+      {
+        "caso": "Exponencial(θ=12)",
+        "n": 100000,
+        "media_teorica": 12.0,
+        "media_inversa": 11.939398120291175,
+        "media_numpy": 11.953750616194323,
+        "q05_inversa": 0.6141501941287968,
+        "q05_numpy": 0.623596230719782,
+        "q50_inversa": 8.326219133801505,
+        "q50_numpy": 8.305585134456136,
+        "q95_inversa": 35.673459214342635,
+        "q95_numpy": 35.656901166375455,
+        "ks_D": 0.0020900000000000085,
+        "ks_p_valor": 0.9807976589639584,
+        "rejeita_igualdade_5pct": false
+      },
+      {
+        "caso": "Triangular(60;80;95)",
+        "n": 100000,
+        "media_teorica": 78.33333333333333,
+        "media_inversa": 78.35501521188628,
+        "media_numpy": 78.3295032284334,
+        "q05_inversa": 65.99853955340502,
+        "q05_numpy": 65.88506592779386,
+        "q50_inversa": 78.7333047117109,
+        "q50_numpy": 78.67456115628579,
+        "q95_inversa": 89.87288203190727,
+        "q95_numpy": 89.9005784144899,
+        "ks_D": 0.003689999999999999,
+        "ks_p_valor": 0.5027083566391745,
+        "rejeita_igualdade_5pct": false
+      },
+      {
+        "caso": "Triangular(5;7,5;10)",
+        "n": 100000,
+        "media_teorica": 7.5,
+        "media_inversa": 7.500763700661332,
+        "media_numpy": 7.501598008340594,
+        "q05_inversa": 5.7896767809400185,
+        "q05_numpy": 5.795322337697268,
+        "q50_inversa": 7.502520123130242,
+        "q50_numpy": 7.497878810716357,
+        "q95_inversa": 9.207439749794494,
+        "q95_numpy": 9.211221232502316,
+        "ks_D": 0.003920000000000035,
+        "ks_p_valor": 0.4248481252553059,
+        "rejeita_igualdade_5pct": false
+      }
+    ],
+    "gerador_resumo": {
+      "semente": 202604,
+      "n_unidades": 24,
+      "n_unidades_com_soc": 8,
+      "n_ataques": 2965,
+      "n_materializados": 1248,
+      "perda_total_rs": 87423560.54094617,
+      "lambda_total_programado": 2956.1981716081364
+    }
+  }
+}
