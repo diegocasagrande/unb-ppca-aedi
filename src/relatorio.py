@@ -140,7 +140,10 @@ def montar_relatorio(R: dict, rastro: list) -> str:
 
     # ----------------------------------------------------------- Q3
     s.append("## Questão 3 — Dos dados à decisão\n")
-    s.append("**(a)** Classificação completa em `saidas/tabelas/q03a_classificacao.csv`. Qualitativas nominais: id_ataque, id_perda, "
+    s.append(f"**(a)** Classificação completa das {V('q03.a.n_colunas_classificadas', 'int')} variáveis observadas em "
+             "`saidas/tabelas/q03a_classificacao.csv` (a 12ª coluna `p_programado` de `dados/ataques.csv` é um artefato "
+             "auxiliar exclusivo da verificação da Parte A na Q2-c e, tratando as bases como dados reais, fica fora das "
+             "Partes B e C). Qualitativas nominais: id_ataque, id_perda, "
              "unidade, tipo, fora_expediente, materializou; ordinais: ano, mes, trimestre; quantitativas contínuas: cvss, "
              "tempo_deteccao_h, perda_rs; data é a dimensão temporal. Estrutura: microdados por evento, empilhados em 36 meses "
              "e 24 unidades; o painel é balanceado e a série é mensal. "
