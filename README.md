@@ -37,7 +37,7 @@ O comando único `python main.py --grupo 4` executa, em ordem, o gerador das bas
 | `saidas/figuras/` | Gráficos em PNG |
 | `relatorio/` | `relatorio_tecnico.{md,docx,pdf}`, `parecer_executivo.{md,docx,pdf}` (Q15) e `parecer_numeros.csv` (cada número do parecer com a chave de origem) |
 | `saidas/resultados.xlsx` | Planilha Excel com as 5 bases e todas as tabelas de `saidas/tabelas/`, uma aba por arquivo |
-| `memorial_ia/` | Memorial do Uso de IA; `memorial_ia/anexos/` guarda os anexos |
+| `memorial_ia/` | Memorial do Uso de IA: `registro.json` (fonte única), `memorial.{md,docx,pdf}`, `registro.xlsx` e `anexos/` |
 | `prova/` | Enunciado da prova |
 
 ## Entregáveis
@@ -48,4 +48,13 @@ O comando único `python main.py --grupo 4` executa, em ordem, o gerador das bas
 4. Parecer executivo de uma página, a Questão 15 (`relatorio/parecer_executivo.pdf`, também em .docx e .md).
 
 Todo número do relatório e do parecer é lido de `saidas/resultados.json` por marcadores `{{chave|formato}}` (`src/marcadores.py`). As seções "Leitura do grupo" e o parecer revisados pelo grupo ficam em `src/textos_grupo.py`; o validador reprova marcas de rascunho nesses templates. Os PDFs, DOCX e o XLSX carregam carimbos de data internos, então não são idênticos byte a byte entre execuções; as cinco bases CSV em `dados/` são idênticas byte a byte (`dados/sha256.json`), enquanto `saidas/resultados.json` e tabelas derivadas são reprodutíveis até a última casa de ponto flutuante IEEE-754 (~10⁻¹⁶, 1 ULP em rotinas matriciais/iterativas), sem alterar nenhum valor formatado nos documentos.
-5. Memorial do Uso de IA (`memorial_ia/`).
+5. Memorial do Uso de IA (`memorial_ia/memorial.{md,docx,pdf}` e `memorial_ia/registro.xlsx`, com os anexos em `memorial_ia/anexos/`).
+
+O memorial não roda pelo `main.py`, porque lê os registros no GitHub. Ele é gerado por `src/memorial.py`, com `gh` autenticado:
+
+```bash
+.venv/bin/python -m src.memorial coletar   # memorial_ia/registro.json, fonte única, copiada dos registros das issues e PRs
+.venv/bin/python -m src.memorial anexos    # memorial_ia/anexos/: patches dos commits de cada interação e LEIA-ME.md
+.venv/bin/python -m src.memorial gerar     # memorial.md → memorial.docx e memorial.pdf; registro.xlsx
+.venv/bin/python -m src.memorial validar   # confere se os 4 formatos têm o mesmo conteúdo e lista as pendências
+```

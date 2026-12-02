@@ -1,0 +1,395 @@
+From 53d4156a10913afab1c8b12f8ff1ee9f71211f66 Mon Sep 17 00:00:00 2001
+From: Diego Casagrande <diegocasagrande@hotmail.com>
+Date: Mon, 30 Nov 2026 21:08:06 -0300
+Subject: [PATCH] chore(infra): estrutura de pastas, requirements e .gitignore
+ (#1)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_018pMPeEsQJqwwbLFMPVBuyM
+---
+ .gitignore                  | 4 ++++
+ dados/.gitkeep              | 0
+ memorial_ia/anexos/.gitkeep | 0
+ relatorio/.gitkeep          | 0
+ requirements.txt            | 7 +++++++
+ saidas/figuras/.gitkeep     | 0
+ saidas/tabelas/.gitkeep     | 0
+ 7 files changed, 11 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 dados/.gitkeep
+ create mode 100644 memorial_ia/anexos/.gitkeep
+ create mode 100644 relatorio/.gitkeep
+ create mode 100644 requirements.txt
+ create mode 100644 saidas/figuras/.gitkeep
+ create mode 100644 saidas/tabelas/.gitkeep
+
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+index 0000000..118b596
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1,4 @@
++__pycache__/
++.venv/
++.ipynb_checkpoints/
++.DS_Store
+diff --git a/dados/.gitkeep b/dados/.gitkeep
+new file mode 100644
+index 0000000..e69de29
+diff --git a/memorial_ia/anexos/.gitkeep b/memorial_ia/anexos/.gitkeep
+new file mode 100644
+index 0000000..e69de29
+diff --git a/relatorio/.gitkeep b/relatorio/.gitkeep
+new file mode 100644
+index 0000000..e69de29
+diff --git a/requirements.txt b/requirements.txt
+new file mode 100644
+index 0000000..de50169
+--- /dev/null
++++ b/requirements.txt
+@@ -0,0 +1,7 @@
++numpy==2.5.5
++pandas==3.1.2
++scipy==1.18.1
++matplotlib==3.11.2
++statsmodels==0.15.0
++scikit-learn==1.9.1
++openpyxl==3.1.5
+diff --git a/saidas/figuras/.gitkeep b/saidas/figuras/.gitkeep
+new file mode 100644
+index 0000000..e69de29
+diff --git a/saidas/tabelas/.gitkeep b/saidas/tabelas/.gitkeep
+new file mode 100644
+index 0000000..e69de29
+-- 
+2.43.0
+
+From 29be20974926219f2770e8b5d8b66a56748df4ba Mon Sep 17 00:00:00 2001
+From: Diego Casagrande <diegocasagrande@hotmail.com>
+Date: Mon, 30 Nov 2026 21:08:06 -0300
+Subject: [PATCH] feat(infra): util.py e esqueleto do main.py (#1)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_018pMPeEsQJqwwbLFMPVBuyM
+---
+ main.py         |  64 +++++++++++++++++++++++
+ src/__init__.py |   0
+ src/util.py     | 131 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 195 insertions(+)
+ create mode 100644 main.py
+ create mode 100644 src/__init__.py
+ create mode 100644 src/util.py
+
+diff --git a/main.py b/main.py
+new file mode 100644
+index 0000000..3509bfe
+--- /dev/null
++++ b/main.py
+@@ -0,0 +1,64 @@
++"""Prova AEDI — ANDI: Risco Cibernético por Simulação de Monte Carlo.
++
++Executa o trabalho do início ao fim com um único comando:
++
++    python main.py --grupo 4
++
++A semente do gerador das bases é 202600 + grupo (Grupo 4 -> 202604).
++Cada etapa é ligada em ETAPAS quando o respectivo módulo existir.
++"""
++from __future__ import annotations
++
++import argparse
++import sys
++import time
++
++from src import util
++
++
++def _pendente(nome: str):
++    def _f(**_kw):
++        print(f"   (etapa ainda não implementada: {nome})")
++    return _f
++
++
++# (identificador, descrição, função(semente=..., grupo=...), faz_parte_do_relatorio)
++ETAPAS = [
++    ("A",   "Parte A — gerador das bases e Q1",                 _pendente("gerador/Q1"),  False),
++    ("Q2",  "Verificação do gerador",                           _pendente("Q2"),          False),
++    ("Q3-4", "Descrição, dispersão e associação",               _pendente("Q3–Q4"),       False),
++    ("Q5-6", "Probabilidade, Bayes e distribuições",            _pendente("Q5–Q6"),       False),
++    ("Q7-8", "Estimação, testes e backtesting",                 _pendente("Q7–Q8"),       False),
++    ("Q9-10", "Regressão simples e inferência",                 _pendente("Q9–Q10"),      False),
++    ("Q11", "Regressão múltipla",                               _pendente("Q11"),         False),
++    ("Q12", "Séries temporais",                                 _pendente("Q12"),         False),
++    ("Q13", "Classificação",                                    _pendente("Q13"),         False),
++    ("Q14", "SMC de risco e decisão",                           _pendente("Q14"),         False),
++    ("REL", "Relatório técnico, parecer (Q15) e planilha Excel", _pendente("relatório"),   True),
++]
++
++
++def main(argv=None) -> int:
++    ap = argparse.ArgumentParser(description="Prova AEDI — pipeline completo do grupo")
++    ap.add_argument("--grupo", type=int, default=4, help="número do grupo (padrão: 4)")
++    ap.add_argument("--sem-relatorio", action="store_true",
++                    help="não gera relatório, parecer e planilha")
++    args = ap.parse_args(argv)
++
++    semente = 202600 + args.grupo
++    print(f"Prova AEDI — Grupo {args.grupo} — semente {semente}")
++    util._garantir_pastas()
++
++    t0 = time.time()
++    for ident, descricao, funcao, relatorio in ETAPAS:
++        if relatorio and args.sem_relatorio:
++            print(f"[{ident}] {descricao}: pulada (--sem-relatorio)")
++            continue
++        print(f"[{ident}] {descricao}")
++        funcao(semente=semente, grupo=args.grupo)
++    print(f"Concluído em {time.time() - t0:.1f} s")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/src/__init__.py b/src/__init__.py
+new file mode 100644
+index 0000000..e69de29
+diff --git a/src/util.py b/src/util.py
+new file mode 100644
+index 0000000..165f5ea
+--- /dev/null
++++ b/src/util.py
+@@ -0,0 +1,131 @@
++"""Utilidades comuns: caminhos, constantes, leitura das bases e registro de resultados.
++
++Todo número citado no relatório deve sair de `saidas/resultados.json` (via `registrar`)
++ou das tabelas salvas com `salvar_tabela`.
++"""
++from __future__ import annotations
++
++import json
++import math
++from pathlib import Path
++
++import matplotlib
++
++matplotlib.use("Agg")  # backend sem janela: o pipeline roda em terminal/servidor
++
++import numpy as np
++import pandas as pd
++
++# ---------------------------------------------------------------- caminhos
++RAIZ = Path(__file__).resolve().parent.parent
++DADOS = RAIZ / "dados"
++SAIDAS = RAIZ / "saidas"
++TABELAS = SAIDAS / "tabelas"
++FIGURAS = SAIDAS / "figuras"
++ARQ_RESULTADOS = SAIDAS / "resultados.json"
++
++# ---------------------------------------------------------------- constantes
++ALFA = 0.05
++TIPOS = [
++    "Phishing",
++    "Força bruta",
++    "Malware",
++    "Exploração de vulnerabilidade",
++    "DDoS",
++    "Ransomware",
++]
++
++BASES = ["unidades", "ataques", "perdas", "painel_trimestral", "serie_mensal"]
++
++
++# ---------------------------------------------------------------- leitura
++def carregar() -> dict[str, pd.DataFrame]:
++    """Lê as 5 bases e `dados/lambda_programado.csv`.
++
++    Retorna um dicionário {nome: DataFrame}, com as chaves
++    unidades, ataques, perdas, painel_trimestral, serie_mensal e lambda_programado.
++    """
++    nomes = BASES + ["lambda_programado"]
++    faltando = [n for n in nomes if not (DADOS / f"{n}.csv").exists()]
++    if faltando:
++        raise FileNotFoundError(
++            f"Bases ausentes em {DADOS}: {', '.join(faltando)}. Rode o gerador antes."
++        )
++    return {n: pd.read_csv(DADOS / f"{n}.csv") for n in nomes}
++
++
++# ---------------------------------------------------------------- gravação
++def _garantir_pastas() -> None:
++    for p in (DADOS, TABELAS, FIGURAS):
++        p.mkdir(parents=True, exist_ok=True)
++
++
++def salvar_tabela(df: pd.DataFrame, nome: str, index: bool = False) -> Path:
++    """Salva `df` em saidas/tabelas/<nome>.csv (UTF-8) e devolve o caminho."""
++    _garantir_pastas()
++    nome = nome if nome.endswith(".csv") else f"{nome}.csv"
++    caminho = TABELAS / nome
++    df.to_csv(caminho, index=index, encoding="utf-8")
++    return caminho
++
++
++def salvar_figura(fig, nome: str) -> Path:
++    """Salva a figura em saidas/figuras/<nome>.png (150 dpi) e a fecha."""
++    import matplotlib.pyplot as plt
++
++    _garantir_pastas()
++    nome = nome if nome.endswith(".png") else f"{nome}.png"
++    caminho = FIGURAS / nome
++    fig.savefig(caminho, dpi=150, bbox_inches="tight")
++    plt.close(fig)
++    return caminho
++
++
++def _converter(obj):
++    """Converte tipos numpy/pandas em tipos nativos serializáveis em JSON."""
++    if isinstance(obj, pd.DataFrame):
++        return [_converter(r) for r in obj.to_dict(orient="records")]
++    if isinstance(obj, pd.Series):
++        return {str(k): _converter(v) for k, v in obj.to_dict().items()}
++    if isinstance(obj, dict):
++        return {str(k): _converter(v) for k, v in obj.items()}
++    if isinstance(obj, (list, tuple, set)):
++        return [_converter(v) for v in obj]
++    if isinstance(obj, np.ndarray):
++        return [_converter(v) for v in obj.tolist()]
++    if isinstance(obj, (np.bool_,)):
++        return bool(obj)
++    if isinstance(obj, np.integer):
++        return int(obj)
++    if isinstance(obj, (np.floating, float)):
++        v = float(obj)
++        return None if math.isnan(v) or math.isinf(v) else v
++    if isinstance(obj, (pd.Timestamp, np.datetime64)):
++        return str(pd.Timestamp(obj).date())
++    if obj is pd.NA or obj is pd.NaT:
++        return None
++    return obj
++
++
++def registrar(questao: str, resultados: dict) -> None:
++    """Acrescenta (ou atualiza) `resultados` sob a chave `questao` em saidas/resultados.json."""
++    _garantir_pastas()
++    atual = {}
++    if ARQ_RESULTADOS.exists():
++        atual = json.loads(ARQ_RESULTADOS.read_text(encoding="utf-8"))
++    bloco = atual.get(questao, {})
++    bloco.update(_converter(resultados))
++    atual[questao] = bloco
++    ARQ_RESULTADOS.write_text(
++        json.dumps(atual, ensure_ascii=False, indent=2, sort_keys=False) + "\n",
++        encoding="utf-8",
++    )
++
++
++# ---------------------------------------------------------------- formatação
++def fmt(x, casas: int = 2) -> str:
++    """Formata número no padrão brasileiro: 1234.567 -> '1.234,57'."""
++    if x is None or (isinstance(x, float) and math.isnan(x)):
++        return "—"
++    s = f"{float(x):,.{casas}f}"
++    return s.replace(",", "§").replace(".", ",").replace("§", ".")
+-- 
+2.43.0
+
+From c5737adf18f7c130e8f39a0d70494c978cbc2dbf Mon Sep 17 00:00:00 2001
+From: Diego Casagrande <diegocasagrande@hotmail.com>
+Date: Mon, 30 Nov 2026 21:08:06 -0300
+Subject: [PATCH] =?UTF-8?q?docs(infra):=20README,=20vers=C3=B5es=20no=20CL?=
+ =?UTF-8?q?AUDE.md=20e=20pasta=20memorial=5Fia=20no=20PLANO=20(#1)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_018pMPeEsQJqwwbLFMPVBuyM
+---
+ CLAUDE.md |  5 +++++
+ PLANO.md  |  2 +-
+ README.md | 44 ++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 50 insertions(+), 1 deletion(-)
+ create mode 100644 README.md
+
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 077f464..89c2992 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -9,6 +9,11 @@
+ - Mudanças cirúrgicas; preserve as decisões já registradas. Se código, README e relatório entrarem em conflito, pare e mostre o conflito com evidência.
+ - Cada análise que sorteia números usa o fluxo determinístico especificado no prompt correspondente. Preserve exatamente a inicialização definida para cada etapa (por exemplo, Q1-b usa a semente 202604; Q7, Q11, Q13 e Q14 usam os fluxos compostos indicados nos prompts). Não imponha `default_rng([202604, k])` a uma etapa que especifica outra semente e nunca reaproveite o fluxo do gerador das bases.
+ 
++## Ambiente (versões fixadas em requirements.txt)
++- Python 3.13 (validado com 3.13.18), em ambiente virtual `.venv`.
++- numpy==2.5.5, pandas==3.1.2, scipy==1.18.1, matplotlib==3.11.2, statsmodels==0.15.0, scikit-learn==1.9.1, openpyxl==3.1.5.
++- matplotlib com backend Agg (sem janela). Para mudar uma versão, atualize requirements.txt e esta seção no mesmo commit.
++
+ ## Fluxo de trabalho por etapa (issues, commits e PR)
+ Cada prompt de etapa diz qual issue atende. Ao fim de cada etapa, faça SEMPRE este fechamento:
+ 1. Comece de main atualizada (git pull) e crie a branch etapa-NN-<assunto>.
+diff --git a/PLANO.md b/PLANO.md
+index 914861b..806ad5e 100644
+--- a/PLANO.md
++++ b/PLANO.md
+@@ -20,7 +20,7 @@ As etapas de preparação (regras do projeto em `CLAUDE.md` e este plano) não t
+ | Q14 — SMC de risco e decisão | #11 | parte-C | Etapa 11 | `etapa-11-q14` | `src/q14_smc_decisao.py`, `saidas/tabelas/q14_*.csv`, `saidas/figuras/q14_histograma.png`, `saidas/figuras/q14_convergencia.png`, `saidas/figuras/q14_tornado.png` |
+ | Relatório técnico, parecer (Q15) e planilha Excel | #12 | relatorio | Etapa 12 | `etapa-12-relatorio` | `relatorio/relatorio_tecnico.md`, `relatorio/relatorio_tecnico.pdf`, `relatorio/parecer_executivo.pdf`, `relatorio/AEDI_Grupo4.xlsx` |
+ | Validação por outra IA | #13 | revisao-externa | Etapa 13 | `etapa-13-revisao-externa` | `revisao_externa/prompts_e_respostas.md`, `revisao_externa/apontamentos.md` |
+-| Memorial do Uso de IA | #14 | memorial | Etapa 14 | `etapa-14-memorial` | `memorial/memorial_uso_ia.md`, `memorial/memorial_uso_ia.pdf`, `memorial/anexos/` |
++| Memorial do Uso de IA | #14 | memorial | Etapa 14 | `etapa-14-memorial` | `memorial_ia/memorial_uso_ia.md`, `memorial_ia/memorial_uso_ia.pdf`, `memorial_ia/anexos/` |
+ | Auditoria final e entrega | #15 | auditoria | Etapa 15 | `etapa-15-auditoria` | `auditoria/checklist_entrega.md`, pacote `Grupo4_AEDI.zip` |
+ 
+ A coluna "Prompt do roteiro" mostra a ordem prevista. O prompt efetivamente usado em cada etapa fica no registro da interação comentado na issue correspondente. Os nomes de arquivos são uma previsão e podem mudar na implementação. Se mudarem, a tabela será atualizada.
+diff --git a/README.md b/README.md
+new file mode 100644
+index 0000000..d26d258
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,44 @@
++# Prova AEDI — ANDI: Risco Cibernético por Simulação de Monte Carlo (Grupo 4)
++
++Trabalho da disciplina Análise Estatística de Dados e Informações (PPCA/UnB), Prof. João Carlos Félix Souza.
++Entrega: 09/12/2026. O enunciado está em `prova/AEDI_Enunciado_Prova.pdf`, as regras de execução em `CLAUDE.md` e o plano (issues e etapas) em `PLANO.md`.
++
++## Como rodar
++
++```bash
++python -m venv .venv
++.venv/bin/pip install -r requirements.txt
++.venv/bin/python main.py --grupo 4            # pipeline completo
++.venv/bin/python main.py --grupo 4 --sem-relatorio   # sem relatório, parecer e planilha
++```
++
++O comando único `python main.py --grupo 4` executa, em ordem, o gerador das bases (Parte A), as análises das Questões 2 a 13 (Parte B), a SMC de decisão da Questão 14 (Parte C) e a geração do relatório.
++
++## Semente e reprodutibilidade
++
++- A semente do gerador das bases é `202600 + grupo`. Para o **Grupo 4**, é **202604**.
++- Rodar o código com essa semente recria exatamente as bases entregues.
++- O fluxo aleatório do gerador das bases não é reaproveitado pelas análises. Cada análise que sorteia números usa a inicialização definida para a sua etapa (ver `CLAUDE.md`).
++- Nível de significância padrão: α = 5%.
++
++## Estrutura de pastas
++
++| Pasta / arquivo | Conteúdo |
++|---|---|
++| `main.py` | Ponto de entrada; chama as etapas em ordem |
++| `src/` | Código: `util.py` (caminhos, constantes, leitura e registro) e um módulo por etapa |
++| `dados/` | Bases geradas pelo código |
++| `saidas/resultados.json` | Todos os números citados no relatório |
++| `saidas/tabelas/` | Tabelas em CSV |
++| `saidas/figuras/` | Gráficos em PNG |
++| `relatorio/` | Relatório técnico, parecer executivo (Q15) e planilha Excel |
++| `memorial_ia/` | Memorial do Uso de IA; `memorial_ia/anexos/` guarda os anexos |
++| `prova/` | Enunciado da prova |
++
++## Entregáveis
++
++1. Código do gerador (Parte A) e das análises (Partes B e C), executável com um único comando e a semente do grupo.
++2. Bases geradas em `dados/`: `unidades.csv`, `ataques.csv`, `perdas.csv`, `painel_trimestral.csv` e `serie_mensal.csv`. O arquivo auxiliar `lambda_programado.csv` traz as taxas teóricas λ_{u,t} usadas na verificação.
++3. Relatório técnico de até 30 páginas, organizado pelas Questões 1 a 14 (`relatorio/`).
++4. Parecer executivo de uma página, a Questão 15 (`relatorio/`).
++5. Memorial do Uso de IA (`memorial_ia/`).
+-- 
+2.43.0
+

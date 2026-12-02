@@ -1,0 +1,52 @@
+From b98b18e79a3903e70d8cd73e247bfd489188bef3 Mon Sep 17 00:00:00 2001
+From: Diego Casagrande <diegocasagrande@hotmail.com>
+Date: Mon, 30 Nov 2026 21:02:06 -0300
+Subject: [PATCH] docs: plano e issues
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_018pMPeEsQJqwwbLFMPVBuyM
+---
+ PLANO.md | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 PLANO.md
+
+diff --git a/PLANO.md b/PLANO.md
+new file mode 100644
+index 0000000..914861b
+--- /dev/null
++++ b/PLANO.md
+@@ -0,0 +1,31 @@
++# Plano do trabalho — Prova AEDI, Grupo 4 (semente 202604)
++
++Fonte dos requisitos: `prova/AEDI_Enunciado_Prova.pdf`. Regras de execução: `CLAUDE.md`.
++Milestone: **Entrega 09/12/2026**. Comando único: `python main.py --grupo 4`.
++
++As etapas de preparação (regras do projeto em `CLAUDE.md` e este plano) não têm PR próprio. O registro das interações delas fica comentado na issue #1.
++
++| Issue | Nº | Rótulo | Prompt do roteiro (previsto) | Branch | Arquivos previstos |
++|---|---|---|---|---|---|
++| Infraestrutura e reprodutibilidade | #1 | infra | Etapa 01 | `etapa-01-infra` | `main.py`, `requirements.txt`, `README.md`, `src/`, `saidas/resultados.json`, `.gitignore` |
++| Parte A — gerador e Q1 | #2 | parte-A | Etapa 02 | `etapa-02-gerador` | `src/gerador.py`, `src/q01_inversas.py`, `saidas/tabelas/q01_*.csv`, `saidas/figuras/q01_*.png` |
++| Bases e Q2 — verificação do gerador | #3 | parte-A | Etapa 03 | `etapa-03-bases-q2` | `dados/unidades.csv`, `dados/ataques.csv`, `dados/perdas.csv`, `dados/painel_trimestral.csv`, `dados/serie_mensal.csv`, `src/q02_verificacao.py` |
++| Q3 e Q4 — descrição, dispersão e associação | #4 | parte-B | Etapa 04 | `etapa-04-q3-q4` | `src/q03_q04_descritiva.py`, `saidas/tabelas/q03_*.csv`, `saidas/tabelas/q04_*.csv`, `saidas/figuras/q04_boxplot_perda_tipo.png` |
++| Q5 e Q6 — probabilidade, Bayes e distribuições | #5 | parte-B | Etapa 05 | `etapa-05-q5-q6` | `src/q05_q06_probabilidade.py`, `saidas/tabelas/q05_*.csv`, `saidas/figuras/q05_arvore_triagem.png`, `saidas/figuras/q06_qq_*.png` |
++| Q7 e Q8 — estimação, testes e backtesting | #6 | parte-B | Etapa 06 | `etapa-06-q7-q8` | `src/q07_q08_inferencia.py`, `saidas/tabelas/q07_*.csv`, `saidas/tabelas/q08_*.csv`, `saidas/figuras/q07_tcl.png` |
++| Q9 e Q10 — regressão simples e inferência | #7 | parte-B | Etapa 07 | `etapa-07-q9-q10` | `src/q09_q10_regressao_simples.py`, `saidas/tabelas/q09_*.csv`, `saidas/tabelas/q10_*.csv`, `saidas/figuras/q09_dispersao_*.png` |
++| Q11 — regressão múltipla | #8 | parte-B | Etapa 08 | `etapa-08-q11` | `src/q11_regressao_multipla.py`, `saidas/tabelas/q11_*.csv`, `saidas/figuras/q11_residuos.png` |
++| Q12 — séries temporais | #9 | parte-B | Etapa 09 | `etapa-09-q12` | `src/q12_series.py`, `saidas/tabelas/q12_*.csv`, `saidas/figuras/q12_*.png` |
++| Q13 — classificação | #10 | parte-B | Etapa 10 | `etapa-10-q13` | `src/q13_classificacao.py`, `saidas/tabelas/q13_*.csv`, `saidas/figuras/q13_roc.png`, `saidas/figuras/q13_arvore.png` |
++| Q14 — SMC de risco e decisão | #11 | parte-C | Etapa 11 | `etapa-11-q14` | `src/q14_smc_decisao.py`, `saidas/tabelas/q14_*.csv`, `saidas/figuras/q14_histograma.png`, `saidas/figuras/q14_convergencia.png`, `saidas/figuras/q14_tornado.png` |
++| Relatório técnico, parecer (Q15) e planilha Excel | #12 | relatorio | Etapa 12 | `etapa-12-relatorio` | `relatorio/relatorio_tecnico.md`, `relatorio/relatorio_tecnico.pdf`, `relatorio/parecer_executivo.pdf`, `relatorio/AEDI_Grupo4.xlsx` |
++| Validação por outra IA | #13 | revisao-externa | Etapa 13 | `etapa-13-revisao-externa` | `revisao_externa/prompts_e_respostas.md`, `revisao_externa/apontamentos.md` |
++| Memorial do Uso de IA | #14 | memorial | Etapa 14 | `etapa-14-memorial` | `memorial/memorial_uso_ia.md`, `memorial/memorial_uso_ia.pdf`, `memorial/anexos/` |
++| Auditoria final e entrega | #15 | auditoria | Etapa 15 | `etapa-15-auditoria` | `auditoria/checklist_entrega.md`, pacote `Grupo4_AEDI.zip` |
++
++A coluna "Prompt do roteiro" mostra a ordem prevista. O prompt efetivamente usado em cada etapa fica no registro da interação comentado na issue correspondente. Os nomes de arquivos são uma previsão e podem mudar na implementação. Se mudarem, a tabela será atualizada.
++
++## Dependências entre etapas
++- #2 → #3 → (#4 … #10): as análises da Parte B leem as bases geradas.
++- #8 (Q11) e #10 (Q13) alimentam #11 (Q14), junto com os parâmetros de severidade estimados em `perdas.csv`.
++- #11 → #12 (o parecer usa os resultados da Q14) → #13 → #14 → #15.
+-- 
+2.43.0
+
