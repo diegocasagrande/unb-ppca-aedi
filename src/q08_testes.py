@@ -117,6 +117,8 @@ def q8d(b: dict) -> tuple[pd.DataFrame, dict]:
     k = kupiec(len(teste), int(teste["excecao"].sum()), P_VAR)
     por_mes = teste.groupby("mes").agg(excecoes=("excecao", "sum"), unidades=("excecao", "size")).reset_index()
     por_mes["esperado"] = por_mes["unidades"] * P_VAR
+    exc_u = teste.groupby("unidade")["excecao"].sum()
+    max_exc_u = int(exc_u.max())
     taxa_treino = float((treino["perda_mensal"] > var95).mean())
     k["seis_passos"] = _seis_passos(
         "a proporção de exceções é 5% (VaR 95% bem calibrado)", "a proporção difere de 5%",
@@ -134,7 +136,13 @@ def q8d(b: dict) -> tuple[pd.DataFrame, dict]:
            "unidades_mes_com_perda_zero_treino": int((treino["perda_mensal"] == 0).sum()),
            "taxa_excecoes_treino": taxa_treino, "kupiec": k,
            "excecoes_abril_2025": int(por_mes.loc[por_mes["mes"] == 4, "excecoes"].iloc[0]),
-           "nota": "Kupiec avalia só a cobertura incondicional (proporção de exceções), não a independência nem o agrupamento das exceções no tempo."}
+           "n_unidades_zero_excecoes_2025": int((exc_u == 0).sum()),
+           "max_excecoes_unidade_2025": max_exc_u,
+           "n_unidades_max_excecoes_2025": int((exc_u == max_exc_u).sum()),
+           "nota": ("Kupiec avalia só a cobertura incondicional (proporção agregada de exceções), não a independência "
+                    "nem o agrupamento no tempo; além disso, o VaR único agrupado induz probabilidades de exceção "
+                    "heterogêneas entre unidades (unidades mais expostas ou sem SOC violam o limite comum com mais frequência "
+                    "que os 5% homogêneos supostos na binomial de Kupiec).")}
     return por_mes, res
 
 

@@ -273,8 +273,12 @@ def montar_relatorio(R: dict, rastro: list) -> str:
     s.append(f"**(d) Backtesting.** {V('q08.d.escolha_do_grupo')} VaR = {V('q08.d.var95_unidade_mes', 'rs')}; taxa de exceções no próprio "
              f"treino = {V('q08.d.taxa_excecoes_treino', 'pct2')}. " +
              " · ".join(V(f"q08.d.kupiec.seis_passos.{p}") for p in
-                        ["passo1_hipoteses", "passo2_estatistica", "passo4_regra_decisao", "passo5_calculo", "passo6_decisao_conclusao"]) +
-             f" Abril/2025 teve {V('q08.d.excecoes_abril_2025', 'int')} exceções. {V('q08.d.nota')} Causas: a **tendência** de alta "
+                        ["passo1_hipoteses", "passo2_estatistica", "passo3_alfa_e_tipo", "passo4_regra_decisao",
+                         "passo5_calculo", "passo6_decisao_conclusao"]) +
+             f" Abril/2025 teve {V('q08.d.excecoes_abril_2025', 'int')} exceções, e em 2025 as violações concentraram-se nas "
+             f"unidades mais expostas ({V('q08.d.n_unidades_zero_excecoes_2025', 'int')} unidades tiveram zero exceções, enquanto "
+             f"{V('q08.d.n_unidades_max_excecoes_2025', 'int')} tiveram {V('q08.d.max_excecoes_unidade_2025', 'int')} cada). "
+             f"{V('q08.d.nota')} Causas: a **tendência** de alta "
              "eleva a frequência de 2025 acima do período de calibração e espalha o excesso pelo ano; a **campanha** de abril "
              "aumenta o número de ataques naquele mês, mas contribui pouco contra um VaR agrupado.\n")
     s.append(figura("q08d_excecoes_2025", "Exceções ao VaR por mês em 2025 (abril em destaque)"))
