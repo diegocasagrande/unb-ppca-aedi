@@ -122,9 +122,13 @@ def q2c(b: dict) -> tuple[pd.DataFrame, dict]:
     p = at["p_programado"].to_numpy()
     taxa = at["materializou"].mean()
     ep_mat = np.sqrt(np.sum(p * (1 - p))) / n
+    idx_max_z = int(tab["z"].abs().idxmax())
     res = {
         "n_ataques": int(n),
+        "tabela_tipos": tab,
+        "tipo_max_abs_z": str(tab.loc[idx_max_z, "tipo"]),
         "tipos_max_abs_z": float(tab["z"].abs().max()),
+        "p_valor_max_abs_z": float(2 * stats.norm.sf(abs(tab.loc[idx_max_z, "z"]))),
         "qui_quadrado": float(qui.statistic),
         "qui_quadrado_gl": len(tab) - 1,
         "qui_quadrado_p_valor": float(qui.pvalue),

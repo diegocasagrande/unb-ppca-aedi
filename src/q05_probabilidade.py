@@ -26,8 +26,12 @@ def q5a(at: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     cont.loc["Total"] = cont.sum()
     conj = cont / n                                  # conjuntas e marginais (linha/coluna Total)
     nr1 = cont.loc["Ransomware", "materializou"]
+    cont_df = cont.reset_index()
+    conj_df = conj.reset_index()
     res = {
         "n_ataques": n,
+        "contingencia": cont_df,
+        "probabilidades": conj_df,
         "p_materializou_dado_ransomware": nr1 / cont.loc["Ransomware", "total"],
         "p_ransomware_dado_materializou": nr1 / cont.loc["Total", "materializou"],
         "n_ransomware": int(cont.loc["Ransomware", "total"]),
@@ -37,7 +41,7 @@ def q5a(at: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
         "p_ransomware_marginal": cont.loc["Ransomware", "total"] / n,
         "p_materializou_dado_tipo": (cont["materializou"] / cont["total"]).drop("Total"),
     }
-    return cont.reset_index(), conj.reset_index(), res
+    return cont_df, conj_df, res
 
 
 def q5b(at: pd.DataFrame) -> dict:
