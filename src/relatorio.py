@@ -366,8 +366,12 @@ def montar_relatorio(R: dict, rastro: list) -> str:
                      ("z_contra_verdadeiro", "z", "n2"), ("ic_contem_verdadeiro", "IC contém?", "simnao")]))
     s.append(f"{V('q11.c.n_ic_contem_verdadeiro', 'int')} de {V('q11.c.de', 'int')} ICs contêm o verdadeiro. Se independentes, P(todos) = "
              f"0,95⁵ = {V('q11.c.p_todos_5_contem_se_independentes', 'n3')} e P(≤ 3) = {V('q11.c.p_3_ou_menos_de_5_binomial', 'n3')}. "
-             "\"95% de confiança\" descreve o procedimento em amostras repetidas, não uma amostra; aqui a tendência absorve a "
-             "campanha e o treino tem só 24 valores distintos.\n")
+             "\"95% de confiança\" descreve o procedimento em amostras repetidas, não uma amostra; além de a tendência absorver a "
+             "campanha e o treino ter só 24 valores distintos, a heterocedasticidade Poisson (item e) e a repetição das 24 unidades "
+             f"nos 12 trimestres estreitam os erros-padrão MQO clássicos (com EP robusto HC3, o EP de trimestre sobe a "
+             f"{V('q11.c.ep_hc3_trimestre', 'n3')} e cobre 0,15; com EP agrupado por unidade, o EP de treino sobe a "
+             f"{V('q11.c.ep_cluster_unidade_treino', 'n3')} e cobre −0,20, elevando a cobertura para "
+             f"{V('q11.c.n_ic_contem_cluster_unidade', 'int')}/{V('q11.c.de', 'int')}).\n")
     s.append(f"**(d)** Com Q2–Q4 e campanha (trimestre 10): R² ajustado {V('q11.d.r2_ajustado_base', 'n3')} → {V('q11.d.r2_ajustado', 'n3')}, "
              f"F parcial = {V('q11.d.F_parcial', 'n2')} (p = {V('q11.d.F_parcial_p', 'n4')}). Campanha = "
              f"{V('q11.d.dummies[termo=campanha].coeficiente', 'n2')} ataques por unidade (programado ≈ "
