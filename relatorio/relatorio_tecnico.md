@@ -39,14 +39,25 @@ Nenhum caso rejeita a igualdade a 5%: as inversas do grupo geram as mesmas distr
 
 **(b)** Na unidade sem SOC de média mediana (nº 23), a variância mensal é 3,771 para média 3,333 (índice var/média 1,131; média de (N − λ)²/λ = 1,235): compatível com Poisson. Juntando as 864 unidades-mês, o índice var/média vai a 1,474, enquanto a dispersão em torno do próprio λ é 1,065. A variância total (5,051) = média das variâncias (4,139) + variância das médias (0,912): a superdispersão agregada é **heterogeneidade entre unidades**.
 
-**(c)** Tipos: o qui-quadrado de aderência dá 10,87 (5 gl, p = 0,054); o maior desvio padronizado é z = 2,98 (Força bruta). Materialização: taxa observada 42,09% contra média dos p_i de 43,11%, EP = √Σp(1 − p)/n = 0,80%, z = -1,28. As diferenças estão dentro do erro de simulação σ/√n (Seção 12.3).
+**(c)** Frequências relativas dos tipos × probabilidades programadas (`n = 2.965`):
+
+| Tipo | n obs. | Freq. rel. | p prog. | EP (σ/√n) | z |
+|---|---|---|---|---|---|
+| Phishing | 1.005 | 33,90% | 35,00% | 0,88% | -1,26 |
+| Força bruta | 658 | 22,19% | 20,00% | 0,73% | 2,98 |
+| Malware | 422 | 14,23% | 15,00% | 0,66% | -1,17 |
+| Exploração de vulnerabilidade | 444 | 14,97% | 15,00% | 0,66% | -0,04 |
+| DDoS | 279 | 9,41% | 10,00% | 0,55% | -1,07 |
+| Ransomware | 157 | 5,30% | 5,00% | 0,40% | 0,74 |
+
+O qui-quadrado de aderência dá 10,87 (5 gl, p = 0,054), próximo da fronteira mas sem rejeitar a igualdade a 5%; isoladamente, **Força bruta** apresenta o maior desvio padronizado (|z| = 2,98, p bilateral = 0,0028), flutuação amostral pontual entre seis categorias testadas. Materialização: taxa observada 42,09% contra média dos p_i de 43,11%, EP = √Σp(1 − p)/n = 0,80%, z = -1,28, compatível com o erro de simulação σ/√n (Seção 12.3).
 
 
 > **Leitura do grupo.** As médias observadas acompanham as taxas programadas: a correlação entre elas é 0,922. A comparação por unidade aponta 3 desvios além do limite de referência, contra 1,2 esperados ao acaso. No agregado, diferenças entre unidades respondem por 18% da variância. Para comparar a exposição das unidades da ANDI, a taxa de cada unidade é mais informativa que uma taxa única para toda a organização.
 
 ## Questão 3 — Dos dados à decisão
 
-**(a)** Classificação completa em `saidas/tabelas/q03a_classificacao.csv`. Qualitativas nominais: id_ataque, id_perda, unidade, tipo, fora_expediente, materializou; ordinais: ano, mes, trimestre; quantitativas contínuas: cvss, tempo_deteccao_h, perda_rs; data é a dimensão temporal. Estrutura: microdados por evento, empilhados em 36 meses e 24 unidades; o painel é balanceado e a série é mensal. **População:** Todos os ataques cibernéticos (e as perdas decorrentes) a que as 24 unidades da ANDI estão e estarão expostas sob o mesmo processo gerador — inclusive 2026. **Amostra:** Os ataques registrados pelo SOC de jan/2023 a dez/2025 (ataques.csv) e as perdas materializadas (perdas.csv). **Unidade de observação:** O ataque (ataques.csv) e o ataque materializado em perda (perdas.csv); no painel, a unidade-trimestre. **Parâmetro:** Medidas desconhecidas da população: por exemplo, a perda média e a mediana por incidente, a probabilidade de materialização e a taxa média de ataques por unidade-mês. As estatísticas calculadas nas bases são suas estimativas.
+**(a)** Classificação completa das 18 variáveis observadas em `saidas/tabelas/q03a_classificacao.csv` (a 12ª coluna `p_programado` de `dados/ataques.csv` é um artefato auxiliar exclusivo da verificação da Parte A na Q2-c e, tratando as bases como dados reais, fica fora das Partes B e C). Qualitativas nominais: id_ataque, id_perda, unidade, tipo, fora_expediente, materializou; ordinais: ano, mes, trimestre; quantitativas contínuas: cvss, tempo_deteccao_h, perda_rs; data é a dimensão temporal. Estrutura: microdados por evento, empilhados em 36 meses e 24 unidades; o painel é balanceado e a série é mensal. **População:** Todos os ataques cibernéticos (e as perdas decorrentes) a que as 24 unidades da ANDI estão e estarão expostas sob o mesmo processo gerador — inclusive 2026. **Amostra:** Os ataques registrados pelo SOC de jan/2023 a dez/2025 (ataques.csv) e as perdas materializadas (perdas.csv). **Unidade de observação:** O ataque (ataques.csv) e o ataque materializado em perda (perdas.csv); no painel, a unidade-trimestre. **Parâmetro:** Medidas desconhecidas da população: por exemplo, a perda média e a mediana por incidente, a probabilidade de materialização e a taxa média de ataques por unidade-mês. As estatísticas calculadas nas bases são suas estimativas.
 
 **(b)** Frequência dos tipos de ataque:
 
@@ -98,11 +109,20 @@ O tipo mais arriscado em termos relativos é **DDoS** (CV = 2,27).
 
 ![Box-plots da perda por tipo, escalas linear e log](../saidas/figuras/q04b_boxplot_perda_tipo.png)
 
-**(b)** Pela regra de 1,5·AIQ, 140 perdas (11,2%) são outliers e somam 52,8% da perda total: **são a essência do risco**, não erros.
+**(b)** Nos 6 box-plots por tipo (regra de 1,5·AIQ aplicada dentro de cada tipo), **97 perdas** (7,8%) são outliers e somam **31,9%** da perda total da ANDI (uma cerca única sobre o conjunto agregado, em R$ 154.323, marcaria 140 perdas, ou 11,2% e 52,8% da perda total, por misturar severidades distintas — p. ex., 61 das 101 perdas de Ransomware contra apenas 9 no próprio box-plot): **são a essência do risco**, não erros a remover.
 
 **(c)** Assimetria e curtose (Pearson): perda 5,03 e 38,33; ln(perda) 0,24 e 3,00. O logaritmo torna a distribuição quase simétrica e com curtose de Normal, coerente com a Lognormal.
 
-**(d)** No painel, n_ataques se correlaciona com servicos (0,503) e com perda_total (0,409); soc se correlaciona negativamente com perda_total (-0,319). **Efeito mascarado:** patch quase não se correlaciona com n_ataques (0,003) porque se correlaciona com servicos (0,300): o efeito redutor de patch só aparece na regressão múltipla (Q11). Covariâncias em `q04d_covariancias.csv`.
+**(d)** No painel, n_ataques se correlaciona positivamente com servicos (0,503) e com perda_total (0,409); soc (-0,141 e -0,319) e treino (-0,092 e -0,140) correlacionam-se negativamente com ataques e perdas, embora treino também tenha seu efeito bivariado atenuado pela correlação amostral com servicos (0,224). **Efeito mascarado:** patch quase não se correlaciona com n_ataques (0,003) porque se correlaciona positivamente com servicos (0,300): o efeito redutor de patch e treino só aparece líquido na regressão múltipla (Q11). Matriz de covariâncias amostrais no painel (288 obs.):
+
+| Variável | n_ataques | perda_total | servicos | patch | treino | soc |
+|---|---|---|---|---|---|---|
+| n_ataques | 19,51 | 605.568 | 11,15 | 0,09 | -1,55 | -0,29 |
+| perda_total | 605.568 | 112.299.301.279 | 124.894 | -317.122 | -178.117 | -50.458 |
+| servicos | 11,15 | 124.894 | 25,14 | 9,55 | 4,27 | 0,15 |
+| patch | 0,09 | -317.122 | 9,55 | 40,35 | -4,14 | 0,48 |
+| treino | -1,55 | -178.117 | 4,27 | -4,14 | 14,48 | -0,10 |
+| soc | -0,29 | -50.458 | 0,15 | 0,48 | -0,10 | 0,22 |
 
 ![Matriz de correlações no painel trimestral](../saidas/figuras/q04d_correlacoes_painel.png)
 
@@ -113,7 +133,29 @@ O tipo mais arriscado em termos relativos é **DDoS** (CV = 2,27).
 
 ## Questão 5 — Probabilidade e Bayes
 
-**(a)** P(materializou | ransomware) = 101/157 = 0,643; P(ransomware | materializou) = 101/1.248 = 0,081. O numerador é o mesmo; o denominador muda (ransomwares × todas as perdas). Contingência completa em `q05a_contingencia_tipo_materializou.csv`.
+**(a)** Tabela de contingência `tipo × materializou` e probabilidades conjuntas e marginais:
+
+| Tipo | Não mat. (n) | Mat. (n) | Total (n) |
+|---|---|---|---|
+| Phishing | 621 | 384 | 1.005 |
+| Força bruta | 459 | 199 | 658 |
+| Malware | 230 | 192 | 422 |
+| Exploração de vulnerabilidade | 190 | 254 | 444 |
+| DDoS | 161 | 118 | 279 |
+| Ransomware | 56 | 101 | 157 |
+| Total | 1.717 | 1.248 | 2.965 |
+
+| Tipo | P(tipo ∩ não mat.) | P(tipo ∩ mat.) | P(tipo) marginal |
+|---|---|---|---|
+| Phishing | 0,2094 | 0,1295 | 0,3390 |
+| Força bruta | 0,1548 | 0,0671 | 0,2219 |
+| Malware | 0,0776 | 0,0648 | 0,1423 |
+| Exploração de vulnerabilidade | 0,0641 | 0,0857 | 0,1497 |
+| DDoS | 0,0543 | 0,0398 | 0,0941 |
+| Ransomware | 0,0189 | 0,0341 | 0,0530 |
+| Total | 0,5791 | 0,4209 | 1,0000 |
+
+P(materializou | ransomware) = 101/157 = 0,643; P(ransomware | materializou) = 101/1.248 = 0,081. O numerador conjunto é o mesmo, mas o espaço condicionado muda (ransomwares raros × todas as perdas).
 
 **(b)** P(SOC ∩ materializou) = 0,0728 ≠ P(SOC)·P(materializou) = 0,1283; χ² sem Yates = 176,68 (p = 2,6×10⁻⁴⁰): os eventos **não são independentes**. P(materializou | SOC) = 0,239 contra 0,501 sem SOC.
 
@@ -183,7 +225,7 @@ O resultado de (a) não surpreende: θ = 4 h vale no expediente; a média de tod
 
 **(c)** Erro Tipo I: Concluir que o SOC descumpre o contrato (μ > 4 h) quando, na verdade, cumpre. Consequência: glosa, renegociação ou troca de fornecedor sem motivo, com custo administrativo e desgaste contratual. Erro Tipo II: Não detectar que o SOC descumpre o contrato (μ > 4 h) quando, de fato, descumpre. Consequência: detecção mais lenta tolerada, mais ataques viram perda (logística da A4) e cada perda fica maior (cerca de 2% por hora, A5). Para a ANDI, o erro Tipo II tende a ser mais caro: horas a mais de detecção se convertem em perdas recorrentes e na cauda (ransomware), enquanto o Tipo I custa uma renegociação. Isso justificaria aceitar α maior para ganhar poder.
 
-**(d) Backtesting.** VaR 95% único e agrupado para as 24 unidades, estimado com np.percentile (interpolação linear) nas 576 unidades-mês de 2023–2024, em vez de um VaR por unidade. VaR = R$ 346.555; taxa de exceções no próprio treino = 5,03%. H0: a proporção de exceções é 5% (VaR 95% bem calibrado); Ha: a proporção difere de 5% · razão de verossimilhança de Kupiec (POF), χ² com 1 gl sob H0 · rejeitar H0 se LR > χ²(0,05; 1) = 3,84 · T = 288, N = 25 (esperado 14,4): LR = 6,798, p = 0,0091 · Rejeita-se H0. O VaR estimado em 2023–2024 subestima o risco de 2025. Abril/2025 teve 2 exceções. Kupiec avalia só a cobertura incondicional (proporção de exceções), não a independência nem o agrupamento das exceções no tempo. Causas: a **tendência** de alta eleva a frequência de 2025 acima do período de calibração e espalha o excesso pelo ano; a **campanha** de abril aumenta o número de ataques naquele mês, mas contribui pouco contra um VaR agrupado.
+**(d) Backtesting.** VaR 95% único e agrupado para as 24 unidades, estimado com np.percentile (interpolação linear) nas 576 unidades-mês de 2023–2024, em vez de um VaR por unidade. VaR = R$ 346.555; taxa de exceções no próprio treino = 5,03%. H0: a proporção de exceções é 5% (VaR 95% bem calibrado); Ha: a proporção difere de 5% · razão de verossimilhança de Kupiec (POF), χ² com 1 gl sob H0 · α = 5% (teste da cobertura incondicional) · rejeitar H0 se LR > χ²(0,05; 1) = 3,84 · T = 288, N = 25 (esperado 14,4): LR = 6,798, p = 0,0091 · Rejeita-se H0. O VaR estimado em 2023–2024 subestima o risco de 2025. Abril/2025 teve 2 exceções, e em 2025 as violações concentraram-se nas unidades mais expostas (9 unidades tiveram zero exceções, enquanto 3 tiveram 3 cada). Kupiec avalia só a cobertura incondicional (proporção agregada de exceções), não a independência nem o agrupamento no tempo; além disso, o VaR único agrupado induz probabilidades de exceção heterogêneas entre unidades (unidades mais expostas ou sem SOC violam o limite comum com mais frequência que os 5% homogêneos supostos na binomial de Kupiec). Causas: a **tendência** de alta eleva a frequência de 2025 acima do período de calibração e espalha o excesso pelo ano; a **campanha** de abril aumenta o número de ataques naquele mês, mas contribui pouco contra um VaR agrupado.
 
 ![Exceções ao VaR por mês em 2025 (abril em destaque)](../saidas/figuras/q08d_excecoes_2025.png)
 
@@ -270,7 +312,7 @@ t(β₁)² = 8,273² = 68,44 = F.
 | soc | -1,534 | -1,40 | -0,31 | sim |
 | trimestre | 0,265 | 0,15 | 1,97 | não |
 
-3 de 5 ICs contêm o verdadeiro. Se independentes, P(todos) = 0,95⁵ = 0,774 e P(≤ 3) = 0,023. "95% de confiança" descreve o procedimento em amostras repetidas, não uma amostra; aqui a tendência absorve a campanha e o treino tem só 24 valores distintos.
+3 de 5 ICs contêm o verdadeiro. Se independentes, P(todos) = 0,95⁵ = 0,774 e P(≤ 3) = 0,023. "95% de confiança" descreve o procedimento em amostras repetidas, não uma amostra; além de a tendência absorver a campanha e o treino ter só 24 valores distintos, a heterocedasticidade Poisson (item e) e a repetição das 24 unidades nos 12 trimestres estreitam os erros-padrão MQO clássicos (com EP robusto HC3, o EP de trimestre sobe a 0,060 e cobre 0,15; com EP agrupado por unidade, o EP de treino sobe a 0,067 e cobre −0,20, elevando a cobertura para 4/5).
 
 **(d)** Com Q2–Q4 e campanha (trimestre 10): R² ajustado 0,403 → 0,431, F parcial = 4,55 (p = 0,0014). Campanha = 3,13 ataques por unidade (programado ≈ 3,09); Q4 = 0,97 (p = 0,102; implícito pelos S_m ≈ 1,37); Q2 e Q3 não significativos. O coeficiente do trimestre cai para 0,159.
 
@@ -446,13 +488,15 @@ A decisão muda? **não**.
 
 | Métrica | Verdadeiro | SMC estimada | Razão |
 |---|---|---|---|
-| media | R$ 34,27 mi | R$ 34,93 mi | 0,981 |
-| desvio | R$ 3,81 mi | R$ 3,36 mi | 1,134 |
-| var95 | R$ 40,97 mi | R$ 40,74 mi | 1,006 |
-| var99 | R$ 44,72 mi | R$ 43,50 mi | 1,028 |
-| cvar95 | R$ 43,37 mi | R$ 42,49 mi | 1,021 |
+| Média | R$ 34,27 mi | R$ 34,93 mi | 0,981 |
+| Mediana | R$ 33,95 mi | R$ 34,75 mi | 0,977 |
+| Desvio-padrão | R$ 3,81 mi | R$ 3,36 mi | 1,134 |
+| VaR 95% | R$ 40,97 mi | R$ 40,74 mi | 1,006 |
+| VaR 99% | R$ 44,72 mi | R$ 43,50 mi | 1,028 |
+| CVaR 95% | R$ 43,37 mi | R$ 42,49 mi | 1,021 |
+| P(perda > R$ 30 mi) | 88,1% | 94,0% | 0,937 |
 
-O desvio estimado fica 11,8% abaixo do verdadeiro. Decomposição: ataques/ano 1.075,5 (verdadeiro) × 1.191,6 (estimado); materialização 0,431 × 0,414; severidade média R$ 73.973 × R$ 70.842. A frequência é superestimada (a tendência da Q11 carrega a campanha) e compensa, na média, a subestimação de materialização e severidade. A **cauda é subestimada**: a severidade verdadeira é uma mistura de Lognormais (mediana deslocada por e^(0,02·tempo), tempo Exponencial), mais pesada que uma Lognormal única por tipo; e a SMC ignora a incerteza dos parâmetros.
+O desvio estimado fica 11,8% abaixo do verdadeiro. Decomposição: ataques/ano 1.075,5 (verdadeiro) × 1.191,6 (estimado); materialização 0,431 × 0,414; severidade média R$ 73.973 × R$ 70.842. A frequência é superestimada (a tendência da Q11 carrega a campanha), o que desloca o centro-alto e explica P(> R$ 30 mi) maior na SMC estimada, compensando na média a subestimação de materialização e severidade. Já a **cauda extrema é subestimada** (VaR 99% e CVaR 95% menores que no gerador verdadeiro): a severidade verdadeira é uma mistura de Lognormais (mediana deslocada por e^(0,02·tempo), tempo Exponencial), mais pesada que uma Lognormal única por tipo; e a SMC ignora a incerteza dos parâmetros.
 
 ![Distribuição verdadeira × estimada](../saidas/figuras/q14g_erro_modelo.png)
 

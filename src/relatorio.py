@@ -125,17 +125,25 @@ def montar_relatorio(R: dict, rastro: list) -> str:
              f"A variância total ({V('q02.b.decomposicao_variancia.variancia_total_ddof0', 'n3')}) = média das variâncias "
              f"({V('q02.b.decomposicao_variancia.media_das_variancias_ddof0', 'n3')}) + variância das médias "
              f"({V('q02.b.decomposicao_variancia.variancia_das_medias_ddof0', 'n3')}): a superdispersão agregada é **heterogeneidade entre unidades**.\n")
-    s.append(f"**(c)** Tipos: o qui-quadrado de aderência dá {V('q02.c.qui_quadrado', 'n2')} ({V('q02.c.qui_quadrado_gl')} gl, "
-             f"p = {V('q02.c.qui_quadrado_p_valor', 'n3')}); o maior desvio padronizado é z = {V('q02.c.tipos_max_abs_z', 'n2')} "
-             "(Força bruta). Materialização: taxa observada "
-             f"{V('q02.c.taxa_materializacao_obs', 'pct2')} contra média dos p_i de {V('q02.c.media_p_programado', 'pct2')}, "
-             f"EP = √Σp(1 − p)/n = {V('q02.c.ep_materializacao', 'pct2')}, z = {V('q02.c.z_materializacao', 'n2')}. As diferenças estão dentro "
-             "do erro de simulação σ/√n (Seção 12.3).\n")
+    s.append(f"**(c)** Frequências relativas dos tipos × probabilidades programadas (`n = {V('q02.c.n_ataques', 'int')}`):\n")
+    s.append(tabela(V, "q02.c.tabela_tipos", "tipo", TIPOS,
+                    [("tipo", "Tipo", None), ("n_obs", "n obs.", "int"), ("freq_rel", "Freq. rel.", "pct2"),
+                     ("p_programada", "p prog.", "pct2"), ("ep_sigma_raiz_n", "EP (σ/√n)", "pct2"), ("z", "z", "n2")]))
+    s.append(f"O qui-quadrado de aderência dá {V('q02.c.qui_quadrado', 'n2')} ({V('q02.c.qui_quadrado_gl')} gl, "
+             f"p = {V('q02.c.qui_quadrado_p_valor', 'n3')}), próximo da fronteira mas sem rejeitar a igualdade a 5%; "
+             f"isoladamente, **{V('q02.c.tipo_max_abs_z')}** apresenta o maior desvio padronizado (|z| = {V('q02.c.tipos_max_abs_z', 'n2')}, "
+             f"p bilateral = {V('q02.c.p_valor_max_abs_z', 'n4')}), flutuação amostral pontual entre seis categorias testadas. "
+             f"Materialização: taxa observada {V('q02.c.taxa_materializacao_obs', 'pct2')} contra média dos p_i de "
+             f"{V('q02.c.media_p_programado', 'pct2')}, EP = √Σp(1 − p)/n = {V('q02.c.ep_materializacao', 'pct2')}, "
+             f"z = {V('q02.c.z_materializacao', 'n2')}, compatível com o erro de simulação σ/√n (Seção 12.3).\n")
     s.append(leitura("q02", R, rastro))
 
     # ----------------------------------------------------------- Q3
     s.append("## Questão 3 — Dos dados à decisão\n")
-    s.append("**(a)** Classificação completa em `saidas/tabelas/q03a_classificacao.csv`. Qualitativas nominais: id_ataque, id_perda, "
+    s.append(f"**(a)** Classificação completa das {V('q03.a.n_colunas_classificadas', 'int')} variáveis observadas em "
+             "`saidas/tabelas/q03a_classificacao.csv` (a 12ª coluna `p_programado` de `dados/ataques.csv` é um artefato "
+             "auxiliar exclusivo da verificação da Parte A na Q2-c e, tratando as bases como dados reais, fica fora das "
+             "Partes B e C). Qualitativas nominais: id_ataque, id_perda, "
              "unidade, tipo, fora_expediente, materializou; ordinais: ano, mes, trimestre; quantitativas contínuas: cvss, "
              "tempo_deteccao_h, perda_rs; data é a dimensão temporal. Estrutura: microdados por evento, empilhados em 36 meses "
              "e 24 unidades; o painel é balanceado e a série é mensal. "
@@ -166,17 +174,34 @@ def montar_relatorio(R: dict, rastro: list) -> str:
                      ("n_outliers", "Outliers", "int"), ("fatia_perda_outliers", "Fatia da perda", "pct1")]))
     s.append(f"O tipo mais arriscado em termos relativos é **{V('q04.a.tipo_maior_cv')}** (CV = {V('q04.a.maior_cv', 'n2')}).\n")
     s.append(figura("q04b_boxplot_perda_tipo", "Box-plots da perda por tipo, escalas linear e log"))
-    s.append(f"**(b)** Pela regra de 1,5·AIQ, {V('q04.b.n_outliers_geral', 'int')} perdas ({V('q04.b.pct_outliers_geral', 'pct1')}) "
-             f"são outliers e somam {V('q04.b.fatia_perda_outliers_geral', 'pct1')} da perda total: **são a essência do risco**, não erros.\n")
+    s.append(f"**(b)** Nos 6 box-plots por tipo (regra de 1,5·AIQ aplicada dentro de cada tipo), "
+             f"**{V('q04.b.n_outliers_por_tipo', 'int')} perdas** ({V('q04.b.pct_outliers_por_tipo', 'pct1')}) "
+             f"são outliers e somam **{V('q04.b.fatia_perda_outliers_por_tipo', 'pct1')}** da perda total da ANDI "
+             f"(uma cerca única sobre o conjunto agregado, em {V('q04.b.lim_sup_geral', 'rs')}, marcaria "
+             f"{V('q04.b.n_outliers_geral', 'int')} perdas, ou {V('q04.b.pct_outliers_geral', 'pct1')} e "
+             f"{V('q04.b.fatia_perda_outliers_geral', 'pct1')} da perda total, por misturar severidades distintas — "
+             f"p. ex., {V('q04.b.n_ransomware_acima_cerca_geral', 'int')} das {V('q03.c.posicao[tipo=Ransomware].n', 'int')} "
+             f"perdas de Ransomware contra apenas {V('q04.a.tabela[tipo=Ransomware].n_outliers', 'int')} no próprio box-plot): "
+             "**são a essência do risco**, não erros a remover.\n")
     s.append(f"**(c)** Assimetria e curtose (Pearson): perda {V('q04.c.forma[variavel=perda_rs].assimetria', 'n2')} e "
              f"{V('q04.c.forma[variavel=perda_rs].curtose_pearson', 'n2')}; ln(perda) {V('q04.c.forma[variavel=ln(perda_rs)].assimetria', 'n2')} e "
              f"{V('q04.c.forma[variavel=ln(perda_rs)].curtose_pearson', 'n2')}. O logaritmo torna a distribuição quase simétrica e "
              "com curtose de Normal, coerente com a Lognormal.\n")
-    s.append(f"**(d)** No painel, n_ataques se correlaciona com servicos ({V('q04.d.correlacoes.n_ataques.servicos', 'n3')}) e com "
-             f"perda_total ({V('q04.d.correlacoes.n_ataques.perda_total', 'n3')}); soc se correlaciona negativamente com perda_total "
-             f"({V('q04.d.correlacoes.soc.perda_total', 'n3')}). **Efeito mascarado:** patch quase não se correlaciona com n_ataques "
-             f"({V('q04.d.corr_patch_n_ataques_painel', 'n3')}) porque se correlaciona com servicos ({V('q04.d.corr_patch_servicos_painel', 'n3')}): "
-             "o efeito redutor de patch só aparece na regressão múltipla (Q11). Covariâncias em `q04d_covariancias.csv`.\n")
+    s.append(f"**(d)** No painel, n_ataques se correlaciona positivamente com servicos ({V('q04.d.correlacoes.n_ataques.servicos', 'n3')}) e com "
+             f"perda_total ({V('q04.d.correlacoes.n_ataques.perda_total', 'n3')}); soc ({V('q04.d.correlacoes.soc.n_ataques', 'n3')} e "
+             f"{V('q04.d.correlacoes.soc.perda_total', 'n3')}) e treino ({V('q04.d.correlacoes.treino.n_ataques', 'n3')} e "
+             f"{V('q04.d.correlacoes.treino.perda_total', 'n3')}) correlacionam-se negativamente com ataques e perdas, embora treino também "
+             f"tenha seu efeito bivariado atenuado pela correlação amostral com servicos ({V('q04.d.correlacoes.treino.servicos', 'n3')}). "
+             f"**Efeito mascarado:** patch quase não se correlaciona com n_ataques ({V('q04.d.corr_patch_n_ataques_painel', 'n3')}) porque se "
+             f"correlaciona positivamente com servicos ({V('q04.d.corr_patch_servicos_painel', 'n3')}): o efeito redutor de patch e treino só "
+             "aparece líquido na regressão múltipla (Q11). Matriz de covariâncias amostrais no painel (288 obs.):\n")
+    vars_p = ["n_ataques", "perda_total", "servicos", "patch", "treino", "soc"]
+    cab_cov = "| Variável | " + " | ".join(vars_p) + " |\n|---|" + "---|" * len(vars_p) + "\n"
+    for rv in vars_p:
+        cab_cov += "| " + rv + " | " + " | ".join(
+            V(f"q04.d.covariancias.{rv}.{cv}", "n0" if "perda_total" in (rv, cv) else "n2") for cv in vars_p
+        ) + " |\n"
+    s.append(cab_cov)
     s.append(figura("q04d_correlacoes_painel", "Matriz de correlações no painel trimestral"))
     s.append(f"**(e)** VaR histórico de 95% da perda mensal = **{V('q04.e.var95_mensal', 'mi')}**, na posição "
              f"{V('q04.e.posicao_quantil_base1', 'n2')} dos {V('q04.e.n_meses', 'int')} meses ordenados (entre "
@@ -188,11 +213,17 @@ def montar_relatorio(R: dict, rastro: list) -> str:
 
     # ----------------------------------------------------------- Q5
     s.append("## Questão 5 — Probabilidade e Bayes\n")
-    s.append(f"**(a)** P(materializou | ransomware) = {V('q05.a.n_ransomware_materializados', 'int')}/{V('q05.a.n_ransomware', 'int')} = "
+    s.append("**(a)** Tabela de contingência `tipo × materializou` e probabilidades conjuntas e marginais:\n")
+    s.append(tabela(V, "q05.a.contingencia", "tipo", TIPOS + ["Total"],
+                    [("tipo", "Tipo", None), ("nao_materializou", "Não mat. (n)", "int"),
+                     ("materializou", "Mat. (n)", "int"), ("total", "Total (n)", "int")]))
+    s.append(tabela(V, "q05.a.probabilidades", "tipo", TIPOS + ["Total"],
+                    [("tipo", "Tipo", None), ("nao_materializou", "P(tipo ∩ não mat.)", "n4"),
+                     ("materializou", "P(tipo ∩ mat.)", "n4"), ("total", "P(tipo) marginal", "n4")]))
+    s.append(f"P(materializou | ransomware) = {V('q05.a.n_ransomware_materializados', 'int')}/{V('q05.a.n_ransomware', 'int')} = "
              f"{V('q05.a.p_materializou_dado_ransomware', 'n3')}; P(ransomware | materializou) = "
              f"{V('q05.a.n_ransomware_materializados', 'int')}/{V('q05.a.n_materializados', 'int')} = {V('q05.a.p_ransomware_dado_materializou', 'n3')}. "
-             "O numerador é o mesmo; o denominador muda (ransomwares × todas as perdas). Contingência completa em "
-             "`q05a_contingencia_tipo_materializou.csv`.\n")
+             "O numerador conjunto é o mesmo, mas o espaço condicionado muda (ransomwares raros × todas as perdas).\n")
     s.append(f"**(b)** P(SOC ∩ materializou) = {V('q05.b.p_soc_e_materializou', 'n4')} ≠ P(SOC)·P(materializou) = "
              f"{V('q05.b.p_soc_vezes_p_materializou', 'n4')}; χ² sem Yates = {V('q05.b.qui_quadrado', 'n2')} "
              f"(p = {V('q05.b.p_valor', 'pval')}): os eventos **não são independentes**. P(materializou | SOC) = "
@@ -266,8 +297,12 @@ def montar_relatorio(R: dict, rastro: list) -> str:
     s.append(f"**(d) Backtesting.** {V('q08.d.escolha_do_grupo')} VaR = {V('q08.d.var95_unidade_mes', 'rs')}; taxa de exceções no próprio "
              f"treino = {V('q08.d.taxa_excecoes_treino', 'pct2')}. " +
              " · ".join(V(f"q08.d.kupiec.seis_passos.{p}") for p in
-                        ["passo1_hipoteses", "passo2_estatistica", "passo4_regra_decisao", "passo5_calculo", "passo6_decisao_conclusao"]) +
-             f" Abril/2025 teve {V('q08.d.excecoes_abril_2025', 'int')} exceções. {V('q08.d.nota')} Causas: a **tendência** de alta "
+                        ["passo1_hipoteses", "passo2_estatistica", "passo3_alfa_e_tipo", "passo4_regra_decisao",
+                         "passo5_calculo", "passo6_decisao_conclusao"]) +
+             f" Abril/2025 teve {V('q08.d.excecoes_abril_2025', 'int')} exceções, e em 2025 as violações concentraram-se nas "
+             f"unidades mais expostas ({V('q08.d.n_unidades_zero_excecoes_2025', 'int')} unidades tiveram zero exceções, enquanto "
+             f"{V('q08.d.n_unidades_max_excecoes_2025', 'int')} tiveram {V('q08.d.max_excecoes_unidade_2025', 'int')} cada). "
+             f"{V('q08.d.nota')} Causas: a **tendência** de alta "
              "eleva a frequência de 2025 acima do período de calibração e espalha o excesso pelo ano; a **campanha** de abril "
              "aumenta o número de ataques naquele mês, mas contribui pouco contra um VaR agrupado.\n")
     s.append(figura("q08d_excecoes_2025", "Exceções ao VaR por mês em 2025 (abril em destaque)"))
@@ -334,8 +369,12 @@ def montar_relatorio(R: dict, rastro: list) -> str:
                      ("z_contra_verdadeiro", "z", "n2"), ("ic_contem_verdadeiro", "IC contém?", "simnao")]))
     s.append(f"{V('q11.c.n_ic_contem_verdadeiro', 'int')} de {V('q11.c.de', 'int')} ICs contêm o verdadeiro. Se independentes, P(todos) = "
              f"0,95⁵ = {V('q11.c.p_todos_5_contem_se_independentes', 'n3')} e P(≤ 3) = {V('q11.c.p_3_ou_menos_de_5_binomial', 'n3')}. "
-             "\"95% de confiança\" descreve o procedimento em amostras repetidas, não uma amostra; aqui a tendência absorve a "
-             "campanha e o treino tem só 24 valores distintos.\n")
+             "\"95% de confiança\" descreve o procedimento em amostras repetidas, não uma amostra; além de a tendência absorver a "
+             "campanha e o treino ter só 24 valores distintos, a heterocedasticidade Poisson (item e) e a repetição das 24 unidades "
+             f"nos 12 trimestres estreitam os erros-padrão MQO clássicos (com EP robusto HC3, o EP de trimestre sobe a "
+             f"{V('q11.c.ep_hc3_trimestre', 'n3')} e cobre 0,15; com EP agrupado por unidade, o EP de treino sobe a "
+             f"{V('q11.c.ep_cluster_unidade_treino', 'n3')} e cobre −0,20, elevando a cobertura para "
+             f"{V('q11.c.n_ic_contem_cluster_unidade', 'int')}/{V('q11.c.de', 'int')}).\n")
     s.append(f"**(d)** Com Q2–Q4 e campanha (trimestre 10): R² ajustado {V('q11.d.r2_ajustado_base', 'n3')} → {V('q11.d.r2_ajustado', 'n3')}, "
              f"F parcial = {V('q11.d.F_parcial', 'n2')} (p = {V('q11.d.F_parcial_p', 'n4')}). Campanha = "
              f"{V('q11.d.dummies[termo=campanha].coeficiente', 'n2')} ataques por unidade (programado ≈ "
@@ -448,15 +487,22 @@ def montar_relatorio(R: dict, rastro: list) -> str:
     s.append(f"A decisão muda? **{V('q14.f.decisao_muda', 'simnao')}**.\n")
     s.append(figura("q14f_tornado", "Tornado do benefício líquido"))
     s.append(f"**(g) Erro de modelo** (gerador verdadeiro, {V('q14.g.n_anos', 'int')} anos, `default_rng([202604, 142])`):\n")
-    s.append(tabela(V, "q14.g.comparacao", "metrica", ["media", "desvio", "var95", "var99", "cvar95"],
-                    [("metrica", "Métrica", None), ("verdadeiro_gerador", "Verdadeiro", "mi"), ("smc_estimada_100k", "SMC estimada", "mi"),
-                     ("razao_verdadeiro_sobre_estimado", "Razão", "n3")]))
+    cab_14g = "| Métrica | Verdadeiro | SMC estimada | Razão |\n|---|---|---|---|\n"
+    for chave_m, rot_m, fmt_m in [("media", "Média", "mi"), ("mediana", "Mediana", "mi"),
+                                  ("desvio", "Desvio-padrão", "mi"), ("var95", "VaR 95%", "mi"),
+                                  ("var99", "VaR 99%", "mi"), ("cvar95", "CVaR 95%", "mi"),
+                                  ("p_maior_30mi", "P(perda > R$ 30 mi)", "pct1")]:
+        sel_m = f"q14.g.comparacao[metrica={chave_m}]"
+        cab_14g += (f"| {rot_m} | {V(sel_m + '.verdadeiro_gerador', fmt_m)} | "
+                    f"{V(sel_m + '.smc_estimada_100k', fmt_m)} | {V(sel_m + '.razao_verdadeiro_sobre_estimado', 'n3')} |\n")
+    s.append(cab_14g)
     s.append(f"O desvio estimado fica {V('q14.g.desvio_estimado_abaixo_do_verdadeiro_frac', 'pct1')} abaixo do verdadeiro. Decomposição: "
              f"ataques/ano {V('q14.g.decomposicao.ataques_ano_verdadeiro', 'n1')} (verdadeiro) × {V('q14.g.decomposicao.ataques_ano_estimado', 'n1')} "
              f"(estimado); materialização {V('q14.g.decomposicao.p_materializacao_verdadeira', 'n3')} × {V('q14.g.decomposicao.p_materializacao_estimada', 'n3')}; "
              f"severidade média {V('q14.g.decomposicao.severidade_media_verdadeira', 'rs')} × {V('q14.g.decomposicao.severidade_media_estimada', 'rs')}. "
-             "A frequência é superestimada (a tendência da Q11 carrega a campanha) e compensa, na média, a subestimação de "
-             "materialização e severidade. A **cauda é subestimada**: a severidade verdadeira é uma mistura de Lognormais "
+             "A frequência é superestimada (a tendência da Q11 carrega a campanha), o que desloca o centro-alto e explica P(> R$ 30 mi) "
+             "maior na SMC estimada, compensando na média a subestimação de materialização e severidade. Já a **cauda extrema é subestimada** "
+             "(VaR 99% e CVaR 95% menores que no gerador verdadeiro): a severidade verdadeira é uma mistura de Lognormais "
              "(mediana deslocada por e^(0,02·tempo), tempo Exponencial), mais pesada que uma Lognormal única por tipo; e a SMC "
              "ignora a incerteza dos parâmetros.\n")
     s.append(figura("q14g_erro_modelo", "Distribuição verdadeira × estimada"))

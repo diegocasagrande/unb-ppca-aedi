@@ -131,9 +131,19 @@ def executar(**_kw) -> dict:
                           "z_contra_verdadeiro": (c[v] - VERDADEIROS[v]) / fit.bse[v]} for v in VARIAVEIS])
     util.salvar_tabela(comp, "q11c_estimado_vs_verdadeiro")
     n_contem = int(comp["ic_contem_verdadeiro"].sum())
+    fit_hc3 = smf.ols(FORMULA_BASE, data=preparar(painel)).fit(cov_type="HC3")
+    fit_clu = smf.ols(FORMULA_BASE, data=preparar(painel)).fit(cov_type="cluster", cov_kwds={"groups": painel["unidade"]})
+    ic_hc3 = fit_hc3.conf_int(alpha=util.ALFA)
+    ic_clu = fit_clu.conf_int(alpha=util.ALFA)
+    n_contem_hc3 = sum(bool(ic_hc3.loc[v, 0] <= VERDADEIROS[v] <= ic_hc3.loc[v, 1]) for v in VARIAVEIS)
+    n_contem_clu = sum(bool(ic_clu.loc[v, 0] <= VERDADEIROS[v] <= ic_clu.loc[v, 1]) for v in VARIAVEIS)
     rc = {"comparacao": comp, "n_ic_contem_verdadeiro": n_contem, "de": len(VARIAVEIS),
           "p_todos_5_contem_se_independentes": 0.95 ** 5,
-          "p_3_ou_menos_de_5_binomial": float(stats.binom.cdf(3, 5, 0.95))}
+          "p_3_ou_menos_de_5_binomial": float(stats.binom.cdf(3, 5, 0.95)),
+          "ep_hc3_trimestre": float(fit_hc3.bse["trimestre"]),
+          "n_ic_contem_hc3": int(n_contem_hc3),
+          "ep_cluster_unidade_treino": float(fit_clu.bse["treino"]),
+          "n_ic_contem_cluster_unidade": int(n_contem_clu)}
 
     # d) sazonalidade e campanha
     fs = ajustar(painel, FORMULA_SAZONAL)

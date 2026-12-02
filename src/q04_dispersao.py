@@ -71,6 +71,15 @@ def executar(**_kw) -> dict:
 
     # b) box-plots
     boxplots(pe)
+    n_out_tipo = int(por_tipo["n_outliers"].sum())
+    soma_out_tipo = 0.0
+    for t_nome in util.TIPOS:
+        xt = pe.loc[pe["tipo"] == t_nome, "perda_rs"].to_numpy(dtype=float)
+        q1t, q3t = np.percentile(xt, [25, 75])
+        aiqt = q3t - q1t
+        soma_out_tipo += float(xt[(xt < q1t - 1.5 * aiqt) | (xt > q3t + 1.5 * aiqt)].sum())
+    lim_sup_geral = float(disp.iloc[-1]["lim_sup_outlier"])
+    n_rw_cerca_geral = int((pe.loc[pe["tipo"] == "Ransomware", "perda_rs"] > lim_sup_geral).sum())
 
     # c) assimetria e curtose
     lnp = np.log(perda)
@@ -103,9 +112,14 @@ def executar(**_kw) -> dict:
     res = {
         "a": {"tabela": disp, "tipo_maior_cv": maior_cv["tipo"], "maior_cv": float(maior_cv["cv"]),
               "tipo_maior_fatia_outliers": por_tipo.loc[por_tipo["fatia_perda_outliers"].idxmax(), "tipo"]},
-        "b": {"n_outliers_geral": int(disp.iloc[-1]["n_outliers"]),
+        "b": {"n_outliers_por_tipo": n_out_tipo,
+              "pct_outliers_por_tipo": float(n_out_tipo / len(perda)),
+              "fatia_perda_outliers_por_tipo": float(soma_out_tipo / perda.sum()),
+              "n_outliers_geral": int(disp.iloc[-1]["n_outliers"]),
               "pct_outliers_geral": float(disp.iloc[-1]["pct_outliers"]),
-              "fatia_perda_outliers_geral": float(disp.iloc[-1]["fatia_perda_outliers"])},
+              "fatia_perda_outliers_geral": float(disp.iloc[-1]["fatia_perda_outliers"]),
+              "lim_sup_geral": lim_sup_geral,
+              "n_ransomware_acima_cerca_geral": n_rw_cerca_geral},
         "c": {"forma": forma},
         "d": {"covariancias": cov.round(10).to_dict(), "correlacoes": corr.round(10).to_dict(),
               "corr_patch_servicos_painel": float(corr.loc["patch", "servicos"]),
