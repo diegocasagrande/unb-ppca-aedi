@@ -128,7 +128,65 @@
     },
     "c": {
       "n_ataques": 2965,
+      "tabela_tipos": [
+        {
+          "tipo": "Phishing",
+          "n_obs": 1005,
+          "p_programada": 0.35,
+          "freq_rel": 0.33895446880269814,
+          "ep_sigma_raiz_n": 0.008759480530078806,
+          "z": -1.260980164220134,
+          "n_esperado": 1037.75
+        },
+        {
+          "tipo": "Força bruta",
+          "n_obs": 658,
+          "p_programada": 0.2,
+          "freq_rel": 0.22192242833052275,
+          "ep_sigma_raiz_n": 0.0073459444937939876,
+          "z": 2.9842899506038036,
+          "n_esperado": 593.0
+        },
+        {
+          "tipo": "Malware",
+          "n_obs": 422,
+          "p_programada": 0.15,
+          "freq_rel": 0.14232715008431704,
+          "ep_sigma_raiz_n": 0.006557567105309774,
+          "z": -1.1700756991827224,
+          "n_esperado": 444.75
+        },
+        {
+          "tipo": "Exploração de vulnerabilidade",
+          "n_obs": 444,
+          "p_programada": 0.15,
+          "freq_rel": 0.14974704890387858,
+          "ep_sigma_raiz_n": 0.006557567105309774,
+          "z": -0.038573924148881195,
+          "n_esperado": 444.75
+        },
+        {
+          "tipo": "DDoS",
+          "n_obs": 279,
+          "p_programada": 0.1,
+          "freq_rel": 0.09409780775716695,
+          "ep_sigma_raiz_n": 0.0055094583703454904,
+          "z": -1.0712835720116243,
+          "n_esperado": 296.5
+        },
+        {
+          "tipo": "Ransomware",
+          "n_obs": 157,
+          "p_programada": 0.05,
+          "freq_rel": 0.052951096121416526,
+          "ep_sigma_raiz_n": 0.004002528711663379,
+          "z": 0.7373079205695692,
+          "n_esperado": 148.25
+        }
+      ],
+      "tipo_max_abs_z": "Força bruta",
       "tipos_max_abs_z": 2.9842899506038036,
+      "p_valor_max_abs_z": 0.0028423728242584806,
       "qui_quadrado": 10.872641130651248,
       "qui_quadrado_gl": 5,
       "qui_quadrado_p_valor": 0.05396443254650036,
@@ -384,9 +442,14 @@
       "tipo_maior_fatia_outliers": "DDoS"
     },
     "b": {
+      "n_outliers_por_tipo": 97,
+      "pct_outliers_por_tipo": 0.07772435897435898,
+      "fatia_perda_outliers_por_tipo": 0.31935318819351327,
       "n_outliers_geral": 140,
       "pct_outliers_geral": 0.11217948717948718,
-      "fatia_perda_outliers_geral": 0.5280599284847294
+      "fatia_perda_outliers_geral": 0.5280599284847294,
+      "lim_sup_geral": 154323.05125000002,
+      "n_ransomware_acima_cerca_geral": 61
     },
     "c": {
       "forma": [
@@ -528,6 +591,94 @@
   "q05": {
     "a": {
       "n_ataques": 2965,
+      "contingencia": [
+        {
+          "tipo": "Phishing",
+          "nao_materializou": 621,
+          "materializou": 384,
+          "total": 1005
+        },
+        {
+          "tipo": "Força bruta",
+          "nao_materializou": 459,
+          "materializou": 199,
+          "total": 658
+        },
+        {
+          "tipo": "Malware",
+          "nao_materializou": 230,
+          "materializou": 192,
+          "total": 422
+        },
+        {
+          "tipo": "Exploração de vulnerabilidade",
+          "nao_materializou": 190,
+          "materializou": 254,
+          "total": 444
+        },
+        {
+          "tipo": "DDoS",
+          "nao_materializou": 161,
+          "materializou": 118,
+          "total": 279
+        },
+        {
+          "tipo": "Ransomware",
+          "nao_materializou": 56,
+          "materializou": 101,
+          "total": 157
+        },
+        {
+          "tipo": "Total",
+          "nao_materializou": 1717,
+          "materializou": 1248,
+          "total": 2965
+        }
+      ],
+      "probabilidades": [
+        {
+          "tipo": "Phishing",
+          "nao_materializou": 0.2094435075885329,
+          "materializou": 0.12951096121416525,
+          "total": 0.33895446880269814
+        },
+        {
+          "tipo": "Força bruta",
+          "nao_materializou": 0.1548060708263069,
+          "materializou": 0.06711635750421585,
+          "total": 0.22192242833052275
+        },
+        {
+          "tipo": "Malware",
+          "nao_materializou": 0.0775716694772344,
+          "materializou": 0.06475548060708262,
+          "total": 0.14232715008431704
+        },
+        {
+          "tipo": "Exploração de vulnerabilidade",
+          "nao_materializou": 0.06408094435075885,
+          "materializou": 0.08566610455311972,
+          "total": 0.14974704890387858
+        },
+        {
+          "tipo": "DDoS",
+          "nao_materializou": 0.05430016863406408,
+          "materializou": 0.039797639123102864,
+          "total": 0.09409780775716695
+        },
+        {
+          "tipo": "Ransomware",
+          "nao_materializou": 0.01888701517706577,
+          "materializou": 0.03406408094435076,
+          "total": 0.052951096121416526
+        },
+        {
+          "tipo": "Total",
+          "nao_materializou": 0.5790893760539629,
+          "materializou": 0.4209106239460371,
+          "total": 1.0
+        }
+      ],
       "p_materializou_dado_ransomware": 0.643312101910828,
       "p_ransomware_dado_materializou": 0.08092948717948718,
       "n_ransomware": 157,
@@ -857,7 +1008,10 @@
         }
       },
       "excecoes_abril_2025": 2,
-      "nota": "Kupiec avalia só a cobertura incondicional (proporção de exceções), não a independência nem o agrupamento das exceções no tempo."
+      "n_unidades_zero_excecoes_2025": 9,
+      "max_excecoes_unidade_2025": 3,
+      "n_unidades_max_excecoes_2025": 3,
+      "nota": "Kupiec avalia só a cobertura incondicional (proporção agregada de exceções), não a independência nem o agrupamento no tempo; além disso, o VaR único agrupado induz probabilidades de exceção heterogêneas entre unidades (unidades mais expostas ou sem SOC violam o limite comum com mais frequência que os 5% homogêneos supostos na binomial de Kupiec)."
     }
   },
   "q09": {
@@ -1233,7 +1387,11 @@
       "n_ic_contem_verdadeiro": 3,
       "de": 5,
       "p_todos_5_contem_se_independentes": 0.7737809374999998,
-      "p_3_ou_menos_de_5_binomial": 0.02259250000000004
+      "p_3_ou_menos_de_5_binomial": 0.02259250000000004,
+      "ep_hc3_trimestre": 0.06016393798406004,
+      "n_ic_contem_hc3": 4,
+      "ep_cluster_unidade_treino": 0.06739193674665236,
+      "n_ic_contem_cluster_unidade": 4
     },
     "d": {
       "r2": 0.4492463630532786,
