@@ -511,8 +511,9 @@ def montar_relatorio(R: dict, rastro: list) -> str:
 
 
 # ---------------------------------------------------------------- conversões
-def _pandoc(md: Path, saida: Path, extra: list[str]) -> None:
-    cmd = ["pandoc", str(md), "-o", str(saida), "--resource-path", f"{md.parent}:{util.RAIZ}"] + extra
+def _pandoc(md: Path, saida: Path, extra: list[str], entrada: str | None = None) -> None:
+    cmd = (["pandoc", str(md), "-o", str(saida), "--resource-path", f"{md.parent}:{util.RAIZ}"]
+           + (["-f", entrada] if entrada else []) + extra)
     subprocess.run(cmd, check=True, cwd=md.parent)
 
 
@@ -538,14 +539,14 @@ def _chromium_pdf(html: Path, pdf: Path, rodape: bool) -> None:
         nav.close()
 
 
-def converter(md: Path, css: str, titulo: str, toc: bool, rodape: bool) -> None:
+def converter(md: Path, css: str, titulo: str, toc: bool, rodape: bool, entrada: str | None = None) -> None:
     css_arq = md.with_suffix(".css")
     css_arq.write_text(css, encoding="utf-8")
-    _pandoc(md, md.with_suffix(".docx"), (["--toc", "--toc-depth=2"] if toc else []))
+    _pandoc(md, md.with_suffix(".docx"), (["--toc", "--toc-depth=2"] if toc else []), entrada)
     html = md.with_suffix(".html")
     meta = [] if toc else ["--metadata", f"title={titulo}"]   # o relatório traz o título no YAML do .md
     _pandoc(md, html, ["--standalone", "--embed-resources", f"--css={css_arq.name}", "--metadata", "lang=pt-BR"]
-            + meta + (["--toc", "--toc-depth=2"] if toc else []))
+            + meta + (["--toc", "--toc-depth=2"] if toc else []), entrada)
     _chromium_pdf(html, md.with_suffix(".pdf"), rodape)
     html.unlink()
     css_arq.unlink()
