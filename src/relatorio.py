@@ -166,8 +166,15 @@ def montar_relatorio(R: dict, rastro: list) -> str:
                      ("n_outliers", "Outliers", "int"), ("fatia_perda_outliers", "Fatia da perda", "pct1")]))
     s.append(f"O tipo mais arriscado em termos relativos é **{V('q04.a.tipo_maior_cv')}** (CV = {V('q04.a.maior_cv', 'n2')}).\n")
     s.append(figura("q04b_boxplot_perda_tipo", "Box-plots da perda por tipo, escalas linear e log"))
-    s.append(f"**(b)** Pela regra de 1,5·AIQ, {V('q04.b.n_outliers_geral', 'int')} perdas ({V('q04.b.pct_outliers_geral', 'pct1')}) "
-             f"são outliers e somam {V('q04.b.fatia_perda_outliers_geral', 'pct1')} da perda total: **são a essência do risco**, não erros.\n")
+    s.append(f"**(b)** Nos 6 box-plots por tipo (regra de 1,5·AIQ aplicada dentro de cada tipo), "
+             f"**{V('q04.b.n_outliers_por_tipo', 'int')} perdas** ({V('q04.b.pct_outliers_por_tipo', 'pct1')}) "
+             f"são outliers e somam **{V('q04.b.fatia_perda_outliers_por_tipo', 'pct1')}** da perda total da ANDI "
+             f"(uma cerca única sobre o conjunto agregado, em {V('q04.b.lim_sup_geral', 'rs')}, marcaria "
+             f"{V('q04.b.n_outliers_geral', 'int')} perdas, ou {V('q04.b.pct_outliers_geral', 'pct1')} e "
+             f"{V('q04.b.fatia_perda_outliers_geral', 'pct1')} da perda total, por misturar severidades distintas — "
+             f"p. ex., {V('q04.b.n_ransomware_acima_cerca_geral', 'int')} das {V('q03.c.posicao[tipo=Ransomware].n', 'int')} "
+             f"perdas de Ransomware contra apenas {V('q04.a.tabela[tipo=Ransomware].n_outliers', 'int')} no próprio box-plot): "
+             "**são a essência do risco**, não erros a remover.\n")
     s.append(f"**(c)** Assimetria e curtose (Pearson): perda {V('q04.c.forma[variavel=perda_rs].assimetria', 'n2')} e "
              f"{V('q04.c.forma[variavel=perda_rs].curtose_pearson', 'n2')}; ln(perda) {V('q04.c.forma[variavel=ln(perda_rs)].assimetria', 'n2')} e "
              f"{V('q04.c.forma[variavel=ln(perda_rs)].curtose_pearson', 'n2')}. O logaritmo torna a distribuição quase simétrica e "
