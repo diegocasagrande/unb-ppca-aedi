@@ -14,6 +14,7 @@
 - numpy==2.5.5, pandas==3.1.2, scipy==1.18.1, matplotlib==3.11.2, statsmodels==0.15.0, scikit-learn==1.9.1, openpyxl==3.1.5, playwright==1.65.2, pypdf==7.2.0.
 - Ferramentas externas do relatório: pandoc (validado com 3.1.3) e um Chromium para o Playwright (o do `playwright install chromium` ou, na falta dele, o Chrome/Chromium do sistema).
 - matplotlib com backend Agg (sem janela). Para mudar uma versão, atualize requirements.txt e esta seção no mesmo commit.
+- Reprodutibilidade: bases CSV byte a byte; resultados.json e tabelas até tolerância relativa de 10⁻⁶; PNG, PDF, DOCX e XLSX sem exigência de igualdade byte a byte (registre o renderizador do PDF). As saídas versionadas devem ser geradas neste ambiente de referência.
 
 ## Fluxo de trabalho por etapa (issues, commits e PR)
 Cada prompt de etapa diz qual issue atende. Ao fim de cada etapa, faça SEMPRE este fechamento:

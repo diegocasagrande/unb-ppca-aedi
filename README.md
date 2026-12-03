@@ -25,6 +25,14 @@ O comando único `python main.py --grupo 4` executa, em ordem, o gerador das bas
 - O fluxo aleatório do gerador das bases não é reaproveitado pelas análises. Cada análise que sorteia números usa a inicialização definida para a sua etapa (ver `CLAUDE.md`).
 - Nível de significância padrão: α = 5%.
 
+### Ambiente de referência e política de reprodutibilidade
+
+- **Ambiente de referência:** Python 3.13.18 em `.venv`, versões fixadas em `requirements.txt`, `python main.py --grupo 4`. O PDF é renderizado pelo Chromium do Playwright (`playwright install chromium`) ou, na falta dele, pelo Chrome/Chromium do sistema. As saídas versionadas são as geradas nesse ambiente, com o PDF renderizado pelo Chrome do sistema (HeadlessChrome 158). A escolha formal do ambiente final cabe ao grupo, em issue ou PR.
+- **Bases CSV (`dados/*.csv`):** idênticas byte a byte (`dados/sha256.json`).
+- **`saidas/resultados.json` e `saidas/tabelas/*.csv`:** reprodutíveis até a tolerância relativa de 10⁻⁶. Em outro sistema ou build de scipy/LAPACK, podem aparecer diferenças na última casa de ponto flutuante; a maior observada entre ambientes foi 2×10⁻⁸, sem mudar nenhum número exibido.
+- **Figuras PNG:** o conteúdo é o mesmo, mas os bytes dependem da versão do matplotlib e da biblioteca de fontes.
+- **PDF, DOCX e XLSX:** não se exige igualdade byte a byte. Eles carregam carimbos de data internos, e o PDF depende da versão do Chrome/Chromium que o renderiza: versões diferentes podem diferir internamente e em espaços em branco do texto extraído, sem mudar o conteúdo.
+
 ## Estrutura de pastas
 
 | Pasta / arquivo | Conteúdo |
@@ -47,7 +55,7 @@ O comando único `python main.py --grupo 4` executa, em ordem, o gerador das bas
 3. Relatório técnico de até 30 páginas, organizado pelas Questões 1 a 14 (`relatorio/relatorio_tecnico.pdf`, também em .docx e .md).
 4. Parecer executivo de uma página, a Questão 15 (`relatorio/parecer_executivo.pdf`, também em .docx e .md).
 
-Todo número do relatório e do parecer é lido de `saidas/resultados.json` por marcadores `{{chave|formato}}` (`src/marcadores.py`). As seções "Leitura do grupo" e o parecer revisados pelo grupo ficam em `src/textos_grupo.py`; o validador reprova marcas de rascunho nesses templates. Os PDFs, DOCX e o XLSX carregam carimbos de data internos, então não são idênticos byte a byte entre execuções; as cinco bases CSV em `dados/` são idênticas byte a byte (`dados/sha256.json`), enquanto `saidas/resultados.json` e tabelas derivadas são reprodutíveis até a última casa de ponto flutuante IEEE-754 (~10⁻¹⁶, 1 ULP em rotinas matriciais/iterativas), sem alterar nenhum valor formatado nos documentos.
+Todo número do relatório e do parecer é lido de `saidas/resultados.json` por marcadores `{{chave|formato}}` (`src/marcadores.py`). As seções "Leitura do grupo" e o parecer revisados pelo grupo ficam em `src/textos_grupo.py`; o validador reprova marcas de rascunho nesses templates. A política de reprodutibilidade de cada tipo de saída está na seção "Ambiente de referência e política de reprodutibilidade".
 5. Memorial do Uso de IA (`memorial_ia/memorial.{md,docx,pdf}` e `memorial_ia/registro.xlsx`, com os anexos em `memorial_ia/anexos/`).
 
 O memorial não roda pelo `main.py`, porque lê os registros no GitHub. Ele é gerado por `src/memorial.py`, com `gh` autenticado:
