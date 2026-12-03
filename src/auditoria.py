@@ -227,6 +227,15 @@ def consistencia() -> list[dict]:
          f"histórico literal (citação de registros publicados): PENDENTE em {hist['PENDENTE']} linhas, [RASCUNHO em "
          f"{hist['[RASCUNHO']} linhas, [A ESCREVER em {hist['[A ESCREVER']} linhas; campos ausentes de registro incompleto "
          f"(listados como pendência): {listadas}; marcas atuais fora da lista de pendências: {atual[:8] or 'nenhuma'}")
+    marcas_literais = []
+    for p in alvos:
+        for n, ln in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            for marca in ("[RASCUNHO", "PENDENTE"):
+                if marca in ln:
+                    marcas_literais.append(f"{p.relative_to(util.RAIZ)}:{n} [{marca}]")
+    item("Nenhuma marca literal [RASCUNHO/PENDENTE nos documentos", not marcas_literais,
+         f"{len(marcas_literais)} ocorrências: " + ("; ".join(marcas_literais) if marcas_literais else "nenhuma"))
+
     item("Sem pendências atuais no memorial", not mem["pendencias"],
          f"{len(mem['pendencias'])} pendências em registro.json: " + " | ".join(mem["pendencias"]))
 
