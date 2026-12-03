@@ -119,8 +119,8 @@ Cada prompt de etapa diz qual issue atende. Ao fim de cada etapa, faça SEMPRE e
    - Resposta obtida: <síntese da solução; arquivos criados ou alterados; SHAs dos commits; link do PR>
    - Resultados-chave: <números obtidos e comparação com os valores de referência>
    - Erros da IA: <erros da própria IA nesta etapa e como foram corrigidos; "nenhum identificado" se for o caso>
-   - Verificação do grupo: PENDENTE — preencher pelo grupo
-   - Decisão do grupo: PENDENTE — preencher pelo grupo
+   - Verificação do grupo: [trecho omitido; original no registro.json] — preencher pelo grupo
+   - Decisão do grupo: [trecho omitido; original no registro.json] — preencher pelo grupo
 6. Marque na issue os itens do checklist que foram cumpridos. Responda ao usuário com: arquivos alterados, resultados, PR e próximos passos. Depois pare.
 - Se o usuário mandar correções durante a etapa, acrescente-as literalmente ao registro antes de encerrar.
 === fim ===
@@ -1909,7 +1909,7 @@ Siga o CLAUDE.md. Issue: "Validação por outra IA". A resposta de [OUTRA_IA] es
    - Ferramenta: [OUTRA_IA].
    - Prompt: o conteúdo literal de PROMPT_REVISAO.md, mais os esclarecimentos anotados.
    - Resposta obtida: aponte o arquivo da resposta e resuma os apontamentos.
-   - Verificação e Decisão do grupo: PENDENTE.
+   - Verificação e Decisão do grupo: [trecho omitido; original no registro.json].
 2. Para CADA apontamento (R01, R02…), verifique de forma independente: reproduza o cálculo, leia o código ou compare com o enunciado. Classifique como:
    - CONFIRMADO: é um erro real;
    - REFUTADO: não é erro; mostre a evidência;
@@ -2231,7 +2231,7 @@ Responsável: Diego Casagrande
 Siga o CLAUDE.md. Issue: "Memorial do Uso de IA".
 
 Monte o memorial SÓ a partir dos registros reais: os comentários "Registro da interação" das issues 1 a 14, incluindo as issues de correção com o rótulo revisao-externa, os comentários de verificação e decisão do grupo, os PRs e os commits (use gh issue list --state all, gh issue view N --comments, gh pr list --state merged e git log). A revisão por [OUTRA_IA] é uma interação própria, com a ferramenta dela, o prompt literal de revisao_externa/PROMPT_REVISAO.md e a resposta de revisao_externa/resposta_*.md (que entram também como anexo).
-1. memorial_ia/registro.json é a fonte única, com uma entrada por interação e os 9 campos do enunciado: Ferramenta, Data e responsável, Questão atendida, Exigência feita à IA, Prompt (integral, com os refinamentos na ordem), Resposta obtida, Verificação, Decisão do grupo, Erros da IA. Copie o texto literalmente dos registros. Onde o grupo não preencheu, escreva "PENDENTE" e liste as pendências. NÃO preencha nada por conta própria.
+1. memorial_ia/registro.json é a fonte única, com uma entrada por interação e os 9 campos do enunciado: Ferramenta, Data e responsável, Questão atendida, Exigência feita à IA, Prompt (integral, com os refinamentos na ordem), Resposta obtida, Verificação, Decisão do grupo, Erros da IA. Copie o texto literalmente dos registros. Onde o grupo não preencheu, escreva "[trecho omitido; original no registro.json]" e liste as pendências. NÃO preencha nada por conta própria.
 2. Anexos identificados, em memorial_ia/anexos/: para cada interação, git format-patch dos commits do PR, com nome no padrão "interacao-NN_issue-MM_<assunto>.patch", e um índice anexos/LEIA-ME.md (interação → issue → PR → commits → arquivos).
 3. A partir do registro.json, gere memorial_ia/memorial.md e, dele, memorial.docx e memorial.pdf (mesmo caminho do relatório), além de memorial_ia/registro.xlsx (uma linha por interação). Os quatro formatos devem ter o mesmo conteúdo.
 4. O cabeçalho declara que se trata de uma RECRIAÇÃO feita a partir de prompts elaborados pelo grupo em 30/11/2026 com base numa versão anterior do trabalho. Registre as ferramentas usadas na preparação e na execução com seus nomes/modelos e formas de acesso reais; não presuma Claude Code nem outro produto. Use as datas reais.

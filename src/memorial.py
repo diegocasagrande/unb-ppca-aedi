@@ -305,7 +305,7 @@ header#title-block-header { display: none; }
 """
 
 
-def campos_para_exibicao(campos: dict[str, str]) -> dict[str, str]:
+def campos_para_exibicao(interacao: int, campos: dict[str, str]) -> dict[str, str]:
     exibidos = campos.copy()
     for campo, rotulo in (("Verificação", "Verificação do grupo"), ("Decisão do grupo", "Decisão do grupo")):
         original, _, revisao = campos[campo].partition("\n\n")
@@ -316,6 +316,8 @@ def campos_para_exibicao(campos: dict[str, str]) -> dict[str, str]:
         resposta = re.search(rf"(?m)^- {rotulo}:[ \t]*([^\n]+)$", revisao)
         if resposta and resposta[1].strip() and not resposta[1].strip().upper().startswith("PENDENTE"):
             exibidos[campo] = revisao
+    if interacao in (1, 17, 22) and "PENDENTE" in campos["Prompt"]:
+        exibidos["Prompt"] = campos["Prompt"].replace("PENDENTE", "[trecho omitido; original no registro.json]")
     return exibidos
 
 
@@ -340,7 +342,7 @@ def montar_md(dados: dict) -> str:
               f"Commits: {', '.join(e['commits']) or '—'}", ""]
         if e.get("rodape_comentario"):
             s += [f"Rodapé automático do comentário de registro (literal): {e['rodape_comentario']}", ""]
-        campos = campos_para_exibicao(e["campos"])
+        campos = campos_para_exibicao(e["interacao"], e["campos"])
         for k in dados["campos"]:
             s += [f"### {k}", "", campos[k], ""]
     s += ["## Itens DECISÃO DO GRUPO listados na issue #13", "", f"Fonte: {dados['decisoes_pendentes_issue_13']['url']}", "",
@@ -363,7 +365,7 @@ def gerar() -> None:
         linhas.append({"Interação": e["interacao"], "Registro": e["titulo"], "Issue": e["issue"],
                        "PR": e["pr"] or "", "Commits": ", ".join(e["commits"]), "Fonte": e["registro_url"],
                        "Rodapé do comentário": e.get("rodape_comentario", ""),
-                       **campos_para_exibicao(e["campos"])})
+                       **campos_para_exibicao(e["interacao"], e["campos"])})
     with pd.ExcelWriter(ARQ_XLSX, engine="openpyxl") as w:
         pd.DataFrame(linhas).to_excel(w, sheet_name="interacoes", index=False)
         pd.DataFrame({"Pendência": dados["pendencias"]}).to_excel(w, sheet_name="pendencias", index=False)
@@ -393,7 +395,7 @@ def validar() -> dict:
     dados = json.loads(ARQ_JSON.read_text(encoding="utf-8"))
     md = ARQ_MD.read_text(encoding="utf-8")
     res = {}
-    exibidos = [campos_para_exibicao(e["campos"]) for e in dados["interacoes"]]
+    exibidos = [campos_para_exibicao(e["interacao"], e["campos"]) for e in dados["interacoes"]]
     # 1) registro.json → md: cada campo exibido aparece literalmente
     faltam_md = [(e["interacao"], k) for e, campos in zip(dados["interacoes"], exibidos)
                  for k in CAMPOS if campos[k] not in md]
