@@ -41,6 +41,21 @@ COMPARACOES = {2: "média de λ", 6: "θ programado", 7: "θ programado", 8: "θ
                11: "Verdadeiro", 12: "S_m", 13: "Programado", 14: "Verdadeiro"}
 
 
+# Valores em R$ do memorial que não são valores de resultados.json, com a classificação conferida na auditoria
+CLASSIFICACAO_RS = {
+    "R$ 6.568.607,81": "arredondamento histórico (registro da interação 12; nota de correção: resultados.json = 6.568.607,805)",
+    "R$ 4.674.150,02": "arredondamento histórico (registro da interação 12; nota de correção: resultados.json = 4.674.150,015)",
+    "R$ 35 mi": "arredondamento histórico declarado (\"cerca de\", registro da interação 13; resultados.json = R$ 34,93 mi)",
+    "R$ 87.423.560,45": "soma derivada (conferência das derivadas, registro da interação 05: soma do painel)",
+    "R$ 87.423.560,55": "soma derivada (conferência das derivadas, registro da interação 05: soma da série)",
+    "R$ 87.423.560,66": "soma derivada (conferência das derivadas, registro da interação 05: soma de perdas.csv)",
+    "R$ 0,42 mi": "hipótese da triagem (R04, lista DECISÃO DO GRUPO da issue #13; cálculo fora do pipeline)",
+    "R$ 8,91 mi": "hipótese da triagem (R04, lista DECISÃO DO GRUPO da issue #13; cálculo fora do pipeline)",
+    "R$ 30 mi": "constante literal do enunciado (limiar de perda)",
+    "R$ 8 mi": "constante literal do enunciado (custo do pacote)",
+}
+
+
 def _gh(caminho: str):
     return json.loads(subprocess.run(["gh", "api", caminho], capture_output=True, text=True, check=True).stdout)
 
@@ -165,8 +180,12 @@ def consistencia() -> list[dict]:
     mem_txt = MEM_MD.read_text(encoding="utf-8")
     citados = sorted(set(re.findall(r"R\$ \d{1,3}(?:\.\d{3})*(?:,\d{2})? mi|R\$ \d{1,3}(?:\.\d{3})*(?:,\d{2})?", mem_txt)))
     sem_par = [c for c in citados if c not in form and c.replace(",00", "") not in form]
-    item("Valores em R$ citados no memorial existem em resultados.json", not sem_par,
-         f"{len(citados)} valores distintos em R$; sem correspondência: {sem_par or 'nenhum'}")
+    classif = {c: CLASSIFICACAO_RS[c] for c in sem_par if c in CLASSIFICACAO_RS}
+    nao_doc = [c for c in sem_par if c not in CLASSIFICACAO_RS]
+    item("Valores em R$ do memorial conferidos e classificados", not nao_doc,
+         f"{len(citados)} valores distintos em R$; {len(citados) - len(sem_par)} conferem com resultados.json; "
+         + ("; ".join(f"{c}: {v}" for c, v in classif.items()) or "nenhum fora")
+         + f". Não documentados: {nao_doc or 'nenhum'}")
 
     # datas
     docs = {"relatório": REL_MD, "parecer": PAR_MD, "memorial": MEM_MD, "README": util.RAIZ / "README.md"}
@@ -185,20 +204,31 @@ def consistencia() -> list[dict]:
          f"páginas, parecer {_paginas(PAR_MD.with_suffix('.pdf'))}, memorial {_paginas(MEM_MD.with_suffix('.pdf'))}; "
          f"citações nos textos: {json.dumps({k: v for k, v in citacoes.items() if v}, ensure_ascii=False)}")
 
-    # marcas remanescentes
+    # marcas: histórico literal × pendência atual
+    mem = json.loads(MEM_JSON.read_text(encoding="utf-8"))
+    literais = [e["campos"][k] for e in mem["interacoes"] for k in e["campos"]
+                if "campo ausente no registro" not in e["campos"][k]]
     alvos = [REL_MD, PAR_MD, MEM_MD, util.RAIZ / "src" / "textos_grupo.py", util.RAIZ / "README.md"]
-    marcas = []
+    hist, atual, listadas = {"PENDENTE": 0, "[RASCUNHO": 0, "[A ESCREVER": 0}, [], 0
+    incompletos = [q for q in mem["pendencias"] if "incompleto" in q]
     for p in alvos:
         for n, ln in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
             for m in ("[RASCUNHO", "PENDENTE", "[A ESCREVER"):
                 if m in ln:
-                    marcas.append(f"{p.relative_to(util.RAIZ)}:{n}: {m}")
-    rasc = [m for m in marcas if "[RASCUNHO" in m]
-    pend = [m for m in marcas if "PENDENTE" in m or "[A ESCREVER" in m]
-    item("Nenhuma marca \"[RASCUNHO\"", not rasc, f"{len(rasc)} ocorrências" + (f": {rasc[:10]}" if rasc else ""))
-    item("Nenhuma marca \"PENDENTE\" / \"[A ESCREVER\"", not pend,
-         f"{len(pend)} linhas com marca, todas em memorial_ia/memorial.md" if pend and all(m.startswith("memorial_ia/") for m in pend)
-         else f"{len(pend)} linhas: {pend[:10]}")
+                    if p == MEM_MD and any(ln.strip() and ln.strip() in t for t in literais):
+                        hist[m] += 1   # inclui "[A ESCREVER" citado em prompt/registro publicado
+                    elif p == MEM_MD and "campo ausente no registro da issue" in ln and incompletos:
+                        listadas += 1  # campo faltante de registro incompleto, já na lista de pendências
+                    elif p == MEM_MD and ln.startswith("- ") and ln[2:] in mem["pendencias"]:
+                        pass   # é a própria lista de pendências atuais (avaliada no item seguinte)
+                    else:
+                        atual.append(f"{p.relative_to(util.RAIZ)}:{n}: {m}: {ln.strip()[:90]}")
+    item("Marcas PENDENTE/[RASCUNHO]: só histórico literal fora da lista de pendências", not atual,
+         f"histórico literal (citação de registros publicados): PENDENTE em {hist['PENDENTE']} linhas, [RASCUNHO em "
+         f"{hist['[RASCUNHO']} linhas, [A ESCREVER em {hist['[A ESCREVER']} linhas; campos ausentes de registro incompleto "
+         f"(listados como pendência): {listadas}; marcas atuais fora da lista de pendências: {atual[:8] or 'nenhuma'}")
+    item("Sem pendências atuais no memorial", not mem["pendencias"],
+         f"{len(mem['pendencias'])} pendências em registro.json: " + " | ".join(mem["pendencias"]))
 
     # revisão externa
     iss = _gh(f"repos/{REPO}/issues?state=all&labels=revisao-externa&per_page=100")
@@ -246,11 +276,11 @@ def entrega() -> list[dict]:
     sec = _secoes(REL_MD.read_text(encoding="utf-8"))
     exig = {  # decisão do grupo na issue #13 → o que o relatório deve registrar (termos que evidenciam)
         "R01": (12, ["sensível"], "Q12: abril/2025 retirado só da sazonalidade e da banda; manter t = 28 na tendência é hipótese sensível"),
-        "R02": (12, ["aproximação", "incerteza da reta"], "Q12: banda é aproximação da decomposição em duas etapas, sem a incerteza da reta e a covariância anual"),
+        "R02": (12, ["aproximação", r"incerteza (de estimação )?da reta", "covariância"], "Q12: banda é aproximação da decomposição em duas etapas, sem a incerteza da reta e a covariância anual"),
         "R04": (14, ["conservador"], "Q14: σ_k histórico mantido como aproximação conservadora"),
     }
     falta = [f"{r} ({desc})" for r, (q, termos, desc) in exig.items()
-             if not all(t in sec.get(q, "") for t in termos)]
+             if not all(re.search(t, sec.get(q, "")) for t in termos)]
     item("Decisões do grupo (issue #13) refletidas no relatório", not falta,
          "R13: manter o parecer — nada a mudar. Sem registro no relatório: " + ("; ".join(falta) if falta else "nenhuma"))
 
@@ -267,7 +297,7 @@ def entrega() -> list[dict]:
     from src.memorial import INTERACOES
     mapeados = {cid for _, _, _, cid, _, _ in INTERACOES}
     soltos = []
-    for n in range(1, 16):
+    for n in range(1, 15):   # a auditoria (issue #15) entra no memorial quando for concluída
         for c in _gh(f"repos/{REPO}/issues/{n}/comments?per_page=100"):
             if c["body"].lstrip().startswith("### Registro da interação") and c["id"] not in mapeados:
                 campos = re.findall(r"(?m)^- (Ferramenta|Data e responsável|Questão atendida|Exigência feita à IA|Prompt|"
