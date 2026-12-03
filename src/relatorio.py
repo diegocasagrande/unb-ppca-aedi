@@ -417,6 +417,12 @@ def montar_relatorio(R: dict, rastro: list) -> str:
              f"falso alarme em t = {V('q12.d.indices_todos.falsos_alarmes_sigma_sem_o_mes', 'lista')}. **Previsão de 2026** "
              f"(decisão do grupo: índices e σ sem abril/2025): **{V('q12.d.previsao_total_2026', 'int')} ataques**, banda aproximada "
              f"[{V('q12.d.banda_total_2026_aprox_independente.0', 'int')}; {V('q12.d.banda_total_2026_aprox_independente.1', 'int')}].\n")
+    s.append("**Ressalvas (decisões do grupo R01 e R02, issue #13).** Abril/2025 (t = 28) foi retirado apenas da estimação dos "
+             f"índices sazonais e do desvio residual da banda (σ = {V('q12.d.sigma_sem_abril', 'n2')}); a reta de tendência foi ajustada "
+             f"com os 36 meses, incluindo t = 28 (inclinação de {V('q12.d.indices_sem_t28.b1_tendencia_por_mes', 'n3')} ataque/mês). "
+             "Manter t = 28 na tendência é uma **hipótese sensível** a essa observação. A banda de 2026 é uma **aproximação** da "
+             "decomposição em duas etapas: não inclui a incerteza de estimação da reta de tendência nem a covariância entre os "
+             "12 meses previstos.\n")
     s.append(figura("q12d_previsao", "Modelo de tendência com sazonalidade e previsão de 2026"))
     s.append(leitura("q12", R, rastro))
 
@@ -468,6 +474,7 @@ def montar_relatorio(R: dict, rastro: list) -> str:
                     [("n", "n", "int"), ("media", "Média", "mi"), ("ep_media", "EP", "rs"), ("var95", "VaR 95%", "mi"),
                      ("razao_ep_anterior", "Razão EP", "n2"), ("razao_teorica_raiz_n", "√(n/n_ant.)", "n2")]))
     s.append("A razão entre EPs acompanha √(n/n_anterior): o erro cai como 1/√n.\n")
+    s.append(figura("q14c_convergencia", "Convergência da perda média (± 1,96·EP) e do VaR 95% com n"))
     s.append("**(d)** Atual × com controles (formato da Seção 12.7.3):\n")
     s.append(tabela(V, "q14.d.tabela", "metrica", ["Perda média anual", "VaR 95%", "VaR 99%", "CVaR 95%"],
                     [("metrica", "Métrica", None), ("atual", "Atual", "mi"), ("com_controles", "Com controles", "mi"),
@@ -476,6 +483,11 @@ def montar_relatorio(R: dict, rastro: list) -> str:
              f"O SOC entra na frequência (Q11) e na materialização (Q13); além disso, o tempo das unidades sem SOC é multiplicado por "
              f"θ̂_SOC/θ̂_semSOC = {V('q14.a.fator_tempo_soc', 'n3')}, o que reduz p e, via β_tempo = {V('q14.a.beta_tempo', 'n5')}, desloca μ_k "
              "para baixo (severidade menor).\n")
+    s.append("**Ressalva (decisão do grupo R04, issue #13).** No cenário com controles, σ_k é mantido igual ao desvio histórico de "
+             "ln(perda) estimado em `perdas.csv`, como **hipótese conservadora**: apenas μ_k é deslocado pela redução do tempo de "
+             "detecção. A sensibilidade de ±20% em σ (item f) continua avaliando essa hipótese: o benefício líquido é de "
+             f"{V('q14.f.tabela[variacao=σ × 0,8].beneficio_liquido', 'mi')} com σ × 0,8 e de "
+             f"{V('q14.f.tabela[variacao=σ × 1,2].beneficio_liquido', 'mi')} com σ × 1,2.\n")
     s.append(figura("q14d_atual_vs_controles", "Distribuições atual e com controles"))
     s.append(f"**(e)** Redução média {V('q14.e.reducao_media', 'mi')}; custo {V('q14.e.custo_pacote', 'mi')}; **ROI = {V('q14.e.roi', 'pct0')}**; "
              f"P(controles + custo > atual) = {V('q14.e.p_controles_mais_custo_maior_que_atual', 'pct1')}; custo máximo que se paga "
