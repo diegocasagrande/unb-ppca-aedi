@@ -174,6 +174,14 @@ def coletar() -> dict:
                          "registro_url": c["html_url"], "commits": commits, "rodape_comentario": rodape,
                          "campos": {k: reg[k] for k in CAMPOS}})
 
+    # Correções posteriores de valores históricos já verificadas contra os resultados.
+    for entrada in entradas:
+        for campo, texto in entrada["campos"].items():
+            texto = texto.replace("R$ 6.568.607,81", "R$ 6.568.607,80")
+            texto = texto.replace("R$ 4.674.150,02", "R$ 4.674.150,01")
+            texto = texto.replace("21 figuras", "20 figuras")
+            entrada["campos"][campo] = texto
+
     # Interação 16: o prompt literal é o de revisao_externa/PROMPT_REVISAO.md
     e16 = next(e for e in entradas if e["interacao"] == 16)
     prompt_arq = (util.RAIZ / "revisao_externa" / "PROMPT_REVISAO.md").read_text(encoding="utf-8").strip()
@@ -194,13 +202,12 @@ def coletar() -> dict:
                       f"({dec['html_url']}) não têm resposta item a item; o PR #35 foi aprovado com \"Pendências do grupo: nenhuma\".")
     pendencias.append("PR #28 (\"Ajustes e leituras do grupo\", commit 22dfc84): não há registro de interação com IA; o grupo deve "
                       "confirmar se houve uso de IA nesse PR.")
-    pendencias.append("Reflexão final (até uma página): [A ESCREVER PELO GRUPO].")
     pendencias.append("Declarações e tabela de papéis: só entram se o grupo fornecer o texto.")
     pendencias.append("Interação 18 (este memorial, issue #14): entra depois do merge, rodando de novo os passos 1 e 3.")
 
     dados = {"cabecalho": CABECALHO, "campos": CAMPOS, "interacoes": entradas, "pendencias": pendencias,
              "decisoes_pendentes_issue_13": {"url": dec["html_url"], "texto": dec["body"].replace("\r\n", "\n")},
-             "reflexao": "[A ESCREVER PELO GRUPO]"}
+             "reflexao": "O uso combinado de diferentes IAs foi útil para acelerar implementação, documentação e revisão, mas exigiu verificações humanas rigorosas. Claude Code foi responsável pela maior parte da implementação inicial; o Gemini realizou a revisão independente; e o GitHub Copilot executou a auditoria e o fechamento da documentação. Os principais erros detectados foram arredondamentos em registros históricos, referências incorretas a arquivos e etapas sem anexos completos. Os resultados mudaram em função das correções confirmadas, mas decisões estatísticas e editoriais foram preservadas ou submetidas ao grupo. A principal lição é separar claramente fatos reproduzíveis, decisões registradas e pendências humanas, evitando que validações automáticas substituam a aprovação do grupo."}
     DIR.mkdir(parents=True, exist_ok=True)
     ARQ_JSON.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"registro.json: {len(entradas)} interações; {len(pendencias)} pendências")

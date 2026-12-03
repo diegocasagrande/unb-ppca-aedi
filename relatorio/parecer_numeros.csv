@@ -3,13 +3,13 @@ texto,chave,formato,valor_bruto
 "R$ 40,74 mi",q14.b.atual.var95,mi,40740305.50578263
 "R$ 43,50 mi",q14.b.atual.var99,mi,43501142.53153801
 "R$ 42,49 mi",q14.b.atual.cvar95,mi,42489657.530519396
-"R$ 25,60 mi",q14.e.reducao_media,mi,25604399.74117042
+"R$ 25,60 mi",q14.e.reducao_media,mi,25604399.74117044
 "R$ 8,00 mi",q14.e.custo_pacote,mi,8000000.0
-220%,q14.e.roi,pct0,2.2005499676463027
-"R$ 12,28 mi",q14.d.com_controles.var95,mi,12284117.293167196
-"R$ 29,17 mi",q14.e.reducao_cvar95,mi,29174069.17158457
-"R$ 13,70 mi",q14.f.beneficio_liquido_min,mi,13704356.166058246
-"R$ 23,33 mi",q14.f.beneficio_liquido_max,mi,23332303.63306118
+220%,q14.e.roi,pct0,2.200549967646305
+"R$ 12,28 mi",q14.d.com_controles.var95,mi,12284117.293167178
+"R$ 29,17 mi",q14.e.reducao_cvar95,mi,29174069.17158459
+"R$ 13,70 mi",q14.f.beneficio_liquido_min,mi,13704356.166058261
+"R$ 23,33 mi",q14.f.beneficio_liquido_max,mi,23332303.6330612
 "R$ 34,27 mi",q14.g.verdadeiro.media,mi,34267509.30003369
 "R$ 44,72 mi",q14.g.verdadeiro.var99,mi,44721024.61591262
 25,q08.d.kupiec.N_excecoes,int,25

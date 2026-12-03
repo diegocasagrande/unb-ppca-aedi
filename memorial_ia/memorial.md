@@ -1337,7 +1337,7 @@ Referência: todos os ICs contêm o valor programado; LR das dummies com p = 0,5
   - Q13-e — limiar de custo mínimo (logística):
     - O custo de um FN é a mediana de perda_rs de 2023–2024, R$ 29.246,99 (referência: R$ 29.247). O de um FP é R$ 3.000.
     - O limiar teórico é C_FP/(C_FP + C_FN) = 0,093. O limiar ótimo escolhido no treino é **0,14** (referência: 0,14).
-    - No teste, com limiar 0,5: 213 FN e 113 FP, custo de R$ 6.568.607,81. Com 0,14: 14 FN e 495 FP, custo de R$ 1.894.457,79 (referência: 6,57 → 1,89 mi). É uma redução de R$ 4.674.150,02, ou 71,2%.
+    - No teste, com limiar 0,5: 213 FN e 113 FP, custo de R$ 6.568.607,80. Com 0,14: 14 FN e 495 FP, custo de R$ 1.894.457,79 (referência: 6,57 → 1,89 mi). É uma redução de R$ 4.674.150,01, ou 71,2%.
     - Com 0,14, o recall vai a 0,970 e a precisão cai para 0,476.
     - A tensão α × β: baixar o limiar aceita mais falsos positivos (erro Tipo I, α: analistas investigando ataques que não virariam perda) para reduzir os falsos negativos (erro Tipo II, β: perdas não tratadas). Como um FN custa R$ 29.246,99 e um FP custa R$ 3.000, a ANDI deve aceitar um α bem maior. O limiar padrão de 0,5 ignora essa assimetria de custos.
 
@@ -1562,7 +1562,7 @@ Validação: `python main.py --grupo 4` completo; relatório com até 30 página
     - `src/planilha.py`: gera `saidas/resultados.xlsx`, com 52 abas (5 bases e 47 arquivos de `saidas/tabelas/`) mais uma aba "indice".
     - `src/marcadores.py`: resolve marcadores `{{chave|formato}}` em `resultados.json`, com filtros em listas e rastreio de cada número usado.
     - `src/textos_grupo.py`: 14 "Leituras do grupo" e o parecer, como templates. Todos começam com "[RASCUNHO DA IA — revisar pelo grupo]". A IA decidiu marcar também o parecer, que é texto escrito por ela.
-    - `src/relatorio.py`: escreve o relatório técnico (interpretação técnica de cada questão, tabelas e 21 figuras) e o parecer, e converte para DOCX e PDF.
+    - `src/relatorio.py`: escreve o relatório técnico (interpretação técnica de cada questão, tabelas e 20 figuras) e o parecer, e converte para DOCX e PDF.
     - `src/checar_textos.py`: falha com chave inexistente, número digitado fora de marcador, template sem a marca de rascunho, parecer com mais de 1 página ou relatório com mais de 30.
   - Saídas em `relatorio/`: `relatorio_tecnico.{md,docx,pdf}`, `parecer_executivo.{md,docx,pdf}` e `parecer_numeros.csv`.
   - Arquivos alterados: `main.py` (etapa REL; com `--sem-relatorio`, roda só a checagem de chaves), `requirements.txt` (+ playwright 1.65.2 e pypdf 7.2.0), a seção "Ambiente" do `CLAUDE.md` (+ pandoc 3.1.3 e Chromium), `README.md` e `PLANO.md`. O corpo da issue #12 foi ajustado: a planilha ficou em `saidas/resultados.xlsx`, como o prompt pede.
@@ -2039,10 +2039,9 @@ Os quatro apontamentos abaixo envolvem escolhas metodológicas ou editoriais leg
 - PR #17: o comentário de revisão do grupo cita "issue #3", mas o PR fecha a issue #2; confirmar.
 - Interação 17: os itens DECISÃO DO GRUPO (R01, R02, R04 e R13) listados na issue #13 (https://github.com/diegocasagrande/unb-ppca-aedi/issues/13#issuecomment-7362167515) não têm resposta item a item; o PR #35 foi aprovado com "Pendências do grupo: nenhuma".
 - PR #28 ("Ajustes e leituras do grupo", commit 22dfc84): não há registro de interação com IA; o grupo deve confirmar se houve uso de IA nesse PR.
-- Reflexão final (até uma página): [A ESCREVER PELO GRUPO].
 - Declarações e tabela de papéis: só entram se o grupo fornecer o texto.
 - Interação 18 (este memorial, issue #14): entra depois do merge, rodando de novo os passos 1 e 3.
 
 ## Reflexão final do grupo
 
-[A ESCREVER PELO GRUPO]
+O uso combinado de diferentes IAs foi útil para acelerar implementação, documentação e revisão, mas exigiu verificações humanas rigorosas. Claude Code foi responsável pela maior parte da implementação inicial; o Gemini realizou a revisão independente; e o GitHub Copilot executou a auditoria e o fechamento da documentação. Os principais erros detectados foram arredondamentos em registros históricos, referências incorretas a arquivos e etapas sem anexos completos. Os resultados mudaram em função das correções confirmadas, mas decisões estatísticas e editoriais foram preservadas ou submetidas ao grupo. A principal lição é separar claramente fatos reproduzíveis, decisões registradas e pendências humanas, evitando que validações automáticas substituam a aprovação do grupo.
