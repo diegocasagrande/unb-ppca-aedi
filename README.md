@@ -14,6 +14,8 @@ python -m venv .venv
 
 O relatório precisa de duas ferramentas externas: **pandoc** (md → docx/html) e um **Chromium** para o Playwright (html → pdf A4). Use `.venv/bin/playwright install chromium` ou deixe o código usar o Chrome/Chromium instalado no sistema.
 
+Ambiente de referência aprovado pelo grupo: **Python 3.13.12**, com as dependências fixadas em `requirements.txt`, em `.venv`, e Chromium do Playwright ou Chrome/Chromium do sistema. As cinco bases CSV devem ser iguais byte a byte; tabelas e `resultados.json` seguem a política de precisão registrada no projeto; DOCX/PDF/XLSX não são exigidos byte a byte por conterem metadados e artefatos internos do renderizador.
+
 `main.py` termina rodando `src/checar_textos.py`, que falha se algum template de `src/textos_grupo.py` citar uma chave inexistente em `saidas/resultados.json`, se houver número digitado fora dos marcadores, se o parecer passar de 1 página ou se o relatório passar de 30.
 
 O comando único `python main.py --grupo 4` executa, em ordem, o gerador das bases (Parte A), as análises das Questões 2 a 13 (Parte B), a SMC de decisão da Questão 14 (Parte C) e a geração do relatório.

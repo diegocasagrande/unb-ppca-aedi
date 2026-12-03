@@ -10,7 +10,7 @@
 - Cada análise que sorteia números usa o fluxo determinístico especificado no prompt correspondente. Preserve exatamente a inicialização definida para cada etapa (por exemplo, Q1-b usa a semente 202604; Q7, Q11, Q13 e Q14 usam os fluxos compostos indicados nos prompts). Não imponha `default_rng([202604, k])` a uma etapa que especifica outra semente e nunca reaproveite o fluxo do gerador das bases.
 
 ## Ambiente (versões fixadas em requirements.txt)
-- Python 3.13 (validado com 3.13.18), em ambiente virtual `.venv`.
+- Python 3.13.12 (versão disponível aprovada pelo grupo), em ambiente virtual `.venv`.
 - numpy==2.5.5, pandas==3.1.2, scipy==1.18.1, matplotlib==3.11.2, statsmodels==0.15.0, scikit-learn==1.9.1, openpyxl==3.1.5, playwright==1.65.2, pypdf==7.2.0.
 - Ferramentas externas do relatório: pandoc (validado com 3.1.3) e um Chromium para o Playwright (o do `playwright install chromium` ou, na falta dele, o Chrome/Chromium do sistema).
 - matplotlib com backend Agg (sem janela). Para mudar uma versão, atualize requirements.txt e esta seção no mesmo commit.
