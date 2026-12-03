@@ -573,7 +573,7 @@ def executar(**_kw) -> dict:
     md_par = DIR / "parecer_executivo.md"
     md_par.write_text(renderizar(PARECER, R, rastro_par), encoding="utf-8")
     with open(DIR / "parecer_numeros.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["texto", "chave", "formato", "valor_bruto"])
+        w = csv.DictWriter(f, fieldnames=["texto", "chave", "formato", "valor_bruto"], lineterminator="\n")
         w.writeheader()
         for r in rastro_par:
             w.writerow({k: r[k] for k in ["texto", "chave", "formato", "valor_bruto"]})
