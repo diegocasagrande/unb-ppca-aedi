@@ -305,6 +305,26 @@ header#title-block-header { display: none; }
 """
 
 
+def campos_para_exibicao(interacao: int, campos: dict[str, str]) -> dict[str, str]:
+    exibidos = campos.copy()
+    for campo, rotulo in (("Verificação", "Verificação do grupo"), ("Decisão do grupo", "Decisão do grupo")):
+        original, _, revisao = campos[campo].partition("\n\n")
+        if original != "No registro da issue: PENDENTE — preencher pelo grupo":
+            continue
+        if not revisao.startswith('No comentário "Revisão do grupo"'):
+            continue
+        resposta = re.search(rf"(?m)^- {rotulo}:[ \t]*([^\n]+)$", revisao)
+        if resposta and resposta[1].strip() and not resposta[1].strip().upper().startswith("PENDENTE"):
+            exibidos[campo] = revisao
+    omissao = "[trecho omitido; original no registro.json]"
+    if interacao in (1, 17, 22):
+        exibidos["Prompt"] = campos["Prompt"].replace("PENDENTE", omissao)
+    elif interacao == 14:
+        for campo in ("Prompt", "Resposta obtida"):
+            exibidos[campo] = campos[campo].replace("[RASCUNHO DA IA — revisar pelo grupo]", omissao)
+    return exibidos
+
+
 def montar_md(dados: dict) -> str:
     c = dados["cabecalho"]
     s = [f"# {c['titulo']}", "", f"**{c['declaracao_recriacao']}**", "", f"**Datas:** {c['datas']}", "",
@@ -326,8 +346,9 @@ def montar_md(dados: dict) -> str:
               f"Commits: {', '.join(e['commits']) or '—'}", ""]
         if e.get("rodape_comentario"):
             s += [f"Rodapé automático do comentário de registro (literal): {e['rodape_comentario']}", ""]
+        campos = campos_para_exibicao(e["interacao"], e["campos"])
         for k in dados["campos"]:
-            s += [f"### {k}", "", e["campos"][k], ""]
+            s += [f"### {k}", "", campos[k], ""]
     s += ["## Itens DECISÃO DO GRUPO listados na issue #13", "", f"Fonte: {dados['decisoes_pendentes_issue_13']['url']}", "",
           dados["decisoes_pendentes_issue_13"]["texto"], ""]
     s += ["## Pendências", ""] + [f"- {p}" for p in dados["pendencias"]] + [""]
@@ -348,7 +369,7 @@ def gerar() -> None:
         linhas.append({"Interação": e["interacao"], "Registro": e["titulo"], "Issue": e["issue"],
                        "PR": e["pr"] or "", "Commits": ", ".join(e["commits"]), "Fonte": e["registro_url"],
                        "Rodapé do comentário": e.get("rodape_comentario", ""),
-                       **e["campos"]})
+                       **campos_para_exibicao(e["interacao"], e["campos"])})
     with pd.ExcelWriter(ARQ_XLSX, engine="openpyxl") as w:
         pd.DataFrame(linhas).to_excel(w, sheet_name="interacoes", index=False)
         pd.DataFrame({"Pendência": dados["pendencias"]}).to_excel(w, sheet_name="pendencias", index=False)
@@ -378,8 +399,10 @@ def validar() -> dict:
     dados = json.loads(ARQ_JSON.read_text(encoding="utf-8"))
     md = ARQ_MD.read_text(encoding="utf-8")
     res = {}
-    # 1) registro.json → md: cada campo aparece literalmente
-    faltam_md = [(e["interacao"], k) for e in dados["interacoes"] for k in CAMPOS if e["campos"][k] not in md]
+    exibidos = [campos_para_exibicao(e["interacao"], e["campos"]) for e in dados["interacoes"]]
+    # 1) registro.json → md: cada campo exibido aparece literalmente
+    faltam_md = [(e["interacao"], k) for e, campos in zip(dados["interacoes"], exibidos)
+                 for k in CAMPOS if campos[k] not in md]
     res["campos_ausentes_no_md"] = faltam_md
     # 2) registro.json → xlsx: cada célula igual ao campo
     wb = openpyxl.load_workbook(ARQ_XLSX, read_only=True)
@@ -387,9 +410,9 @@ def validar() -> dict:
     rows = list(ws.iter_rows(values_only=True))
     cab = list(rows[0])
     dif_xlsx = []
-    for e, r in zip(dados["interacoes"], rows[1:]):
+    for e, campos, r in zip(dados["interacoes"], exibidos, rows[1:]):
         for k in CAMPOS:
-            if (r[cab.index(k)] or "") != e["campos"][k]:
+            if (r[cab.index(k)] or "") != campos[k]:
                 dif_xlsx.append((e["interacao"], k))
     res["celulas_diferentes_no_xlsx"] = dif_xlsx
     res["linhas_xlsx"] = len(rows) - 1
