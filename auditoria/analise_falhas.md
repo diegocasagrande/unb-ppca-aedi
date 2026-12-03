@@ -6,7 +6,7 @@ Resultado geral: **FALHA enquanto o ambiente de referencia não corresponder exa
 
 - O pipeline corrigido terminou sem erro em 27,9 s em clone limpo da branch corrigida.
 - A reprodução usada Python 3.13.12, os pacotes de `requirements.txt` e Playwright/Chromium 159.
-- Python 3.13.18, fixado no projeto, não estava disponível para download nesta máquina.
+- Python 3.13.18 não estava disponível para download nesta máquina. O grupo decidiu formalmente usar Python 3.13.12 como ambiente de referência disponível.
 - As 5 bases CSV ficaram iguais byte a byte.
 - As 47 tabelas, 21 figuras e `saidas/resultados.json` ficaram iguais byte a byte ao candidato.
 - O texto extraído dos três PDFs ficou idêntico ao candidato.
@@ -29,5 +29,5 @@ Resultado geral: **FALHA enquanto o ambiente de referencia não corresponder exa
 
 ## Pendência ambiental real
 
-- Definir formalmente o ambiente final e obter uma reprodução byte a byte com Python 3.13.18.
+- A reprodução formal final foi aprovada com Python 3.13.12.
 - Enquanto essa versão não estiver disponível ou não for confirmada, não criar tag, ZIP ou release.

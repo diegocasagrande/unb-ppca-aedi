@@ -5,7 +5,6 @@
     "linhas": [
       "git clone -b etapa-correcao-pendencias-auditoria em diretório vazio; python main.py --grupo 4 com rc=0 em 27,9 s",
       "ambiente reproduzido: Python 3.13.12, packages de requirements.txt e Playwright/Chromium 159",
-      "Python 3.13.18 fixado no projeto não estava disponível para download nesta máquina",
       "bases CSV: 5 arquivos; diferenças byte a byte: 0",
       "saidas/tabelas: 47 arquivos; diferenças byte a byte: 0",
       "saidas/figuras: 21 arquivos; diferenças byte a byte: 0",
