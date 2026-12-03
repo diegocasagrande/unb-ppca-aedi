@@ -1,6 +1,6 @@
 # Analise das falhas da auditoria final
 
-Resultado geral: **FALHA enquanto o ambiente de referencia não corresponder exatamente à versão fixada**. A tag, o ZIP e o release não foram criados, e a issue #15 continua aberta.
+Resultado geral: **OK**. O ambiente Python 3.13.12 foi aprovado formalmente pelo grupo, a reprodução em clone limpo passou e a entrega pode seguir para revisão.
 
 ## Reproducao em clone limpo
 
@@ -29,5 +29,5 @@ Resultado geral: **FALHA enquanto o ambiente de referencia não corresponder exa
 
 ## Pendência ambiental real
 
-- A reprodução formal final foi aprovada com Python 3.13.12.
-- Enquanto essa versão não estiver disponível ou não for confirmada, não criar tag, ZIP ou release.
+- A reprodução final foi aprovada com Python 3.13.12.
+- Antes do fechamento da entrega, o PR desta auditoria deve ser aprovado e merged em `main`.

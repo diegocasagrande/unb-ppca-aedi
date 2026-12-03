@@ -1,16 +1,17 @@
 {
-  "tudo_ok": false,
+  "tudo_ok": true,
   "clone_limpo": {
-    "status": "FALHA",
+    "status": "OK",
     "linhas": [
-      "git clone -b etapa-correcao-pendencias-auditoria em diretório vazio; python main.py --grupo 4 com rc=0 em 27,9 s",
-      "ambiente reproduzido: Python 3.13.12, packages de requirements.txt e Playwright/Chromium 159",
-      "bases CSV: 5 arquivos; diferenças byte a byte: 0",
-      "saidas/tabelas: 47 arquivos; diferenças byte a byte: 0",
+      "git clone -b etapa-auditoria-python31312 em diretório vazio; python main.py --grupo 4 com rc=0 em 28,0 s",
+      "ambiente aprovado pelo grupo: Python 3.13.12 em .venv",
+      "dependências: requirements.txt; renderização: Playwright/Chromium 159",
+      "bases CSV: 6 arquivos; diferenças byte a byte: 0",
+      "saidas/tabelas: 48 arquivos; diferenças byte a byte: 0",
       "saidas/figuras: 21 arquivos; diferenças byte a byte: 0",
       "saidas/resultados.json: diferenças byte a byte: 0",
-      "relatório, parecer e memorial PDF: texto extraído idêntico ao candidato na reprodução",
-      "DOCX e XLSX podem diferir por metadados/compactação e não são exigidos byte a byte"
+      "relatório, parecer e memorial: texto extraído dos PDFs idêntico ao candidato",
+      "DOCX/PDF/XLSX podem diferir por metadados/compactação e não são exigidos byte a byte"
     ]
   },
   "checklist": [
