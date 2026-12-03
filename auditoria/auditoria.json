@@ -40,7 +40,7 @@
     {
       "item": "Relatório com até 30 páginas",
       "status": "OK",
-      "evidencia": "relatorio_tecnico.pdf: 17 páginas"
+      "evidencia": "relatorio_tecnico.pdf: 18 páginas"
     },
     {
       "item": "Parecer com 1 página e sem fórmulas",
@@ -50,17 +50,17 @@
     {
       "item": "Memorial com os 9 campos por interação",
       "status": "OK",
-      "evidencia": "20 interações × 9 campos, todos não vazios"
+      "evidencia": "22 interações × 9 campos, todos não vazios"
     },
     {
       "item": "Memorial com anexos identificados",
       "status": "OK",
-      "evidencia": "21 anexos + LEIA-ME.md; interações com commits sem anexo: nenhuma"
+      "evidencia": "23 anexos + LEIA-ME.md; interações com commits sem anexo: nenhuma"
     },
     {
       "item": "Memorial com reflexão final do grupo",
       "status": "OK",
-      "evidencia": "reflexão em registro.json: 'O uso combinado de diferentes IAs foi útil para acelerar implementação, document'"
+      "evidencia": "reflexão em registro.json: 'O uso combinado de diferentes IAs foi útil para acelerar a implementação, a docu'"
     },
     {
       "item": "Planilha Excel",
@@ -87,7 +87,7 @@
     {
       "item": "Valores em R$ do memorial conferidos e classificados",
       "status": "OK",
-      "evidencia": "91 valores distintos em R$; 83 conferem com resultados.json; R$ 0,42 mi: hipótese da triagem (R04, lista DECISÃO DO GRUPO da issue #13; cálculo fora do pipeline); R$ 30 mi: constante literal do enunciado (limiar de perda); R$ 35 mi: arredondamento histórico declarado (\"cerca de\", registro da interação 13; resultados.json = R$ 34,93 mi); R$ 8 mi: constante literal do enunciado (custo do pacote); R$ 8,91 mi: hipótese da triagem (R04, lista DECISÃO DO GRUPO da issue #13; cálculo fora do pipeline); R$ 87.423.560,45: soma derivada (conferência das derivadas, registro da interação 05: soma do painel); R$ 87.423.560,55: soma derivada (conferência das derivadas, registro da interação 05: soma da série); R$ 87.423.560,66: soma derivada (conferência das derivadas, registro da interação 05: soma de perdas.csv). Não documentados: nenhum"
+      "evidencia": "93 valores distintos em R$; 83 conferem com resultados.json; R$ 0,42 mi: hipótese da triagem (R04, lista DECISÃO DO GRUPO da issue #13; cálculo fora do pipeline); R$ 30 mi: constante literal do enunciado (limiar de perda); R$ 35 mi: arredondamento histórico declarado (\"cerca de\", registro da interação 13; resultados.json = R$ 34,93 mi); R$ 4.674.150,02: arredondamento histórico (registro da interação 12; nota de correção: resultados.json = 4.674.150,015); R$ 6.568.607,81: arredondamento histórico (registro da interação 12; nota de correção: resultados.json = 6.568.607,805); R$ 8 mi: constante literal do enunciado (custo do pacote); R$ 8,91 mi: hipótese da triagem (R04, lista DECISÃO DO GRUPO da issue #13; cálculo fora do pipeline); R$ 87.423.560,45: soma derivada (conferência das derivadas, registro da interação 05: soma do painel); R$ 87.423.560,55: soma derivada (conferência das derivadas, registro da interação 05: soma da série); R$ 87.423.560,66: soma derivada (conferência das derivadas, registro da interação 05: soma de perdas.csv). Não documentados: nenhum"
     },
     {
       "item": "Datas consistentes entre documentos",
@@ -96,13 +96,13 @@
     },
     {
       "item": "Páginas e figuras citadas",
-      "status": "FALHA",
-      "evidencia": "figuras no relatório: 20 (arquivos em saidas/figuras: 21); relatório 17 páginas, parecer 1, memorial 44; citações nos textos: {\"memorial\": [[\"30\", \"páginas\"], [\"30\", \"páginas\"], [\"20\", \"figuras\"], [\"1\", \"página\"], [\"17\", \"páginas\"], [\"1\", \"página\"], [\"17\", \"páginas\"], [\"30\", \"páginas\"], [\"16\", \"páginas\"], [\"1\", \"página\"], [\"30\", \"páginas\"], [\"1\", \"página\"], [\"16\", \"páginas\"], [\"1\", \"página\"], [\"1\", \"página\"], [\"1\", \"página\"]], \"README\": [[\"1\", \"página\"], [\"30\", \"páginas\"]]}"
+      "status": "OK",
+      "evidencia": "figuras no relatório: 21 (arquivos em saidas/figuras: 21); relatório 18 páginas, parecer 1, memorial 48; citações nos textos: {\"memorial\": [[\"30\", \"páginas\"], [\"30\", \"páginas\"], [\"21\", \"figuras\"], [\"1\", \"página\"], [\"17\", \"páginas\"], [\"1\", \"página\"], [\"17\", \"páginas\"], [\"21\", \"figuras\"], [\"21\", \"figuras\"], [\"30\", \"páginas\"], [\"16\", \"páginas\"], [\"1\", \"página\"], [\"30\", \"páginas\"], [\"1\", \"página\"], [\"16\", \"páginas\"], [\"1\", \"página\"], [\"30\", \"páginas\"], [\"1\", \"página\"], [\"2\", \"figuras\"], [\"17\", \"páginas\"], [\"1\", \"página\"], [\"42\", \"páginas\"], [\"17\", \"páginas\"], [\"1\", \"página\"], [\"1\", \"página\"]], \"README\": [[\"1\", \"página\"], [\"30\", \"páginas\"]]}"
     },
     {
       "item": "Marcas PENDENTE/[RASCUNHO]: só histórico literal fora da lista de pendências",
       "status": "OK",
-      "evidencia": "histórico literal (citação de registros publicados): PENDENTE em 33 linhas, [RASCUNHO em 2 linhas, [A ESCREVER em 0 linhas; campos ausentes de registro incompleto (listados como pendência): 0; marcas atuais fora da lista de pendências: nenhuma"
+      "evidencia": "histórico literal (citação de registros publicados): PENDENTE em 37 linhas, [RASCUNHO em 3 linhas, [A ESCREVER em 2 linhas; campos ausentes de registro incompleto (listados como pendência): 0; marcas atuais fora da lista de pendências: nenhuma"
     },
     {
       "item": "Sem pendências atuais no memorial",
@@ -123,28 +123,28 @@
   "entrega": [
     {
       "item": "Decisões do grupo (issue #13) refletidas no relatório",
-      "status": "FALHA",
-      "evidencia": "R13: manter o parecer — nada a mudar. Sem registro no relatório: R01 (Q12: abril/2025 retirado só da sazonalidade e da banda; manter t = 28 na tendência é hipótese sensível); R02 (Q12: banda é aproximação da decomposição em duas etapas, sem a incerteza da reta e a covariância anual); R04 (Q14: σ_k histórico mantido como aproximação conservadora)"
+      "status": "OK",
+      "evidencia": "R13: manter o parecer — nada a mudar. Sem registro no relatório: nenhuma"
     },
     {
       "item": "Memorial é cópia literal dos registros",
-      "status": "FALHA",
-      "evidencia": "src/memorial.py reescreve o texto coletado depois da coleta: 'R$ 6.568.607,81' → 'R$ 6.568.607,80', 'R$ 4.674.150,02' → 'R$ 4.674.150,01', '21 figuras' → '20 figuras'; os comentários de origem (issues #10 e #12) continuam com o texto original, então registro.json diverge da fonte"
+      "status": "OK",
+      "evidencia": "src/memorial.py reescreve o texto coletado depois da coleta: nenhuma substituição"
     },
     {
       "item": "Sem arquivos temporários versionados",
-      "status": "FALHA",
-      "evidencia": "arquivos intermediários da conversão versionados: ['relatorio/relatorio_tecnico.css', 'relatorio/relatorio_tecnico.html'] (o converter os apaga ao terminar)"
+      "status": "OK",
+      "evidencia": "arquivos intermediários da conversão versionados: nenhum (o converter os apaga ao terminar)"
     },
     {
       "item": "Todos os registros de interação estão no memorial e completos",
-      "status": "FALHA",
-      "evidencia": "registros fora do memorial: issue #14, https://github.com/diegocasagrande/unb-ppca-aedi/issues/14#issuecomment-7362568055 — \"Registro da interação — Etapa 14: Memorial do Uso de IA\": 9 de 9 campos (a auditoria, issue #15, entra no memorial quando for concluída)"
+      "status": "OK",
+      "evidencia": "registros fora do memorial: nenhum (a auditoria, issue #15, entra no memorial quando for concluída)"
     },
     {
       "item": "Reflexão coerente com os registros (texto do grupo; a IA não altera)",
-      "status": "FALHA",
-      "evidencia": "cita \"Claude Code\", mas os registros informam \"Claude (claude-opus-5-5) no app Claude (claude.ai)\"; atribui a auditoria ao GitHub Copilot, mas o registro da auditoria (issue #15) informa: Claude (claude-opus-5-5) no app Claude (claude.ai), em sessão com execução de código e acesso ao repositório GitHub; diz que \"os resultados mudaram\", mas o registro 14C informa que nenhum valor numérico pré-existente mudou"
+      "status": "OK",
+      "evidencia": "sem conflito detectado"
     }
   ]
 }

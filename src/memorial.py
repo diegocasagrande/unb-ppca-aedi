@@ -54,6 +54,9 @@ INTERACOES = [
     (18, "memorial-correcoes-pos-merge", 14, 7363836760, None, []),
     (19, "decisoes-memorial", 14, 7364921232, None, ["c43ee4d"]),
     (20, "ajustes-memorial", 14, 7364921508, None, ["33dc416"]),
+    (21, "auditoria-final-entrega", 15, 7365149751, 42, ["2beb18e"]),
+    (22, "memorial-issue14-registro-original", 14, 7362568055, 36,
+     ["5465818", "024d3ab", "e4b1dff", "cf8c924"]),
 ]
 ANEXOS_EXTRA = {16: ["revisao_externa/PROMPT_REVISAO.md", "revisao_externa/resposta_gemini-4-carbon.md"],
                 17: ["revisao_externa/triagem.md"]}
@@ -183,7 +186,7 @@ def coletar() -> dict:
         else:
             reg["Verificação"] = ver_reg or "PENDENTE — verificar pelo grupo"
             reg["Decisão do grupo"] = dec_reg or "PENDENTE — decidir pelo grupo"
-            if iid not in {1, 2, 18, 19, 20}:
+            if iid not in {1, 2, 18, 19, 20, 21, 22}:
                 pendencias.append(f"Interação {iid:02d}: Verificação e Decisão do grupo não preenchidas (sem PR nem comentário de revisão do grupo).")
 
         if commits is None:
@@ -194,11 +197,19 @@ def coletar() -> dict:
 
     # Correções posteriores de valores históricos já verificadas contra os resultados.
     for entrada in entradas:
-        for campo, texto in entrada["campos"].items():
-            texto = texto.replace("R$ 6.568.607,81", "R$ 6.568.607,80")
-            texto = texto.replace("R$ 4.674.150,02", "R$ 4.674.150,01")
-            texto = texto.replace("21 figuras", "20 figuras")
-            entrada["campos"][campo] = texto
+        if entrada["interacao"] == 12:
+            entrada["campos"]["Erros da IA"] += (
+                "\n\nNota de correção posterior: os registros históricos informam "
+                "R$ 6.568.607,81 e R$ 4.674.150,02. Em saidas/resultados.json os "
+                "valores são 6.568.607,805 e 4.674.150,015; no relatório aparecem "
+                "R$ 6.568.607,80 e R$ 4.674.150,01. Nenhum resultado foi recalculado."
+            )
+        if entrada["interacao"] == 14:
+            entrada["campos"]["Erros da IA"] += (
+                "\n\nNota de correção posterior: o registro histórico cita 21 figuras "
+                "no relatório. A figura q14c_convergencia.png foi incorporada à Q14-c, "
+                "confirmando que o relatório contém 21 figuras."
+            )
 
     # Decisões humanas fornecidas explicitamente pelo grupo.
     verificacao_decisoes = {
@@ -236,7 +247,7 @@ def coletar() -> dict:
 
     dados = {"cabecalho": CABECALHO, "campos": CAMPOS, "interacoes": entradas, "pendencias": pendencias,
              "decisoes_pendentes_issue_13": {"url": dec["html_url"], "texto": dec["body"].replace("\r\n", "\n")},
-             "reflexao": "O uso combinado de diferentes IAs foi útil para acelerar implementação, documentação e revisão, mas exigiu verificações humanas rigorosas. Claude Code foi responsável pela maior parte da implementação inicial; o Gemini realizou a revisão independente; e o GitHub Copilot executou a auditoria e o fechamento da documentação. Os principais erros detectados foram arredondamentos em registros históricos, referências incorretas a arquivos e etapas sem anexos completos. Os resultados mudaram em função das correções confirmadas, mas decisões estatísticas e editoriais foram preservadas ou submetidas ao grupo. A principal lição é separar claramente fatos reproduzíveis, decisões registradas e pendências humanas, evitando que validações automáticas substituam a aprovação do grupo."}
+             "reflexao": "O uso combinado de diferentes IAs foi útil para acelerar a implementação, a documentação e a revisão. Claude no app Claude executou a maior parte das interações de implementação. O Gemini realizou a revisão independente. O GitHub Copilot realizou as interações registradas como 15 e 17. A auditoria desta etapa foi executada por Claude no app Claude. Os registros históricos não foram alterados apenas para padronizar arredondamentos ou números de versões anteriores. Os principais erros identificados foram erros de arredondamento em registros históricos, referências incorretas e a ausência de anexos. Nenhum número de saidas/resultados.json mudou na correção da interação 18. A principal lição foi separar claramente resultados reproduzíveis, decisões humanas e pendências documentais."}
     DIR.mkdir(parents=True, exist_ok=True)
     ARQ_JSON.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"registro.json: {len(entradas)} interações; {len(pendencias)} pendências")

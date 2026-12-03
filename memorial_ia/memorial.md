@@ -54,6 +54,8 @@ O grupo confirmou que o PR #28 teve apoio de IA, com controle e comando humanos.
 | 18 | Registro da interação — Etapa 14C: Correções pós-merge do Memorial | #14 | — | — |
 | 19 | Registro da interação — Interação 19: Decisões humanas R01, R02, R04 e R13 | #14 | — | c43ee4d |
 | 20 | Registro da interação — Interação 20: Ajustes finais do Memorial | #14 | — | 33dc416 |
+| 21 | Registro da interação — Etapa 15: Auditoria final e entrega | #15 | #42 | 2beb18e |
+| 22 | Registro da interação — Etapa 14: Memorial do Uso de IA | #14 | #36 | 5465818, 024d3ab, e4b1dff, cf8c924 |
 
 Os anexos identificados (patches dos commits e textos integrais) estão em `memorial_ia/anexos/`, com o índice em `memorial_ia/anexos/LEIA-ME.md`.
 
@@ -1357,7 +1359,7 @@ Referência: todos os ICs contêm o valor programado; LR das dummies com p = 0,5
   - Q13-e — limiar de custo mínimo (logística):
     - O custo de um FN é a mediana de perda_rs de 2023–2024, R$ 29.246,99 (referência: R$ 29.247). O de um FP é R$ 3.000.
     - O limiar teórico é C_FP/(C_FP + C_FN) = 0,093. O limiar ótimo escolhido no treino é **0,14** (referência: 0,14).
-    - No teste, com limiar 0,5: 213 FN e 113 FP, custo de R$ 6.568.607,80. Com 0,14: 14 FN e 495 FP, custo de R$ 1.894.457,79 (referência: 6,57 → 1,89 mi). É uma redução de R$ 4.674.150,01, ou 71,2%.
+    - No teste, com limiar 0,5: 213 FN e 113 FP, custo de R$ 6.568.607,81. Com 0,14: 14 FN e 495 FP, custo de R$ 1.894.457,79 (referência: 6,57 → 1,89 mi). É uma redução de R$ 4.674.150,02, ou 71,2%.
     - Com 0,14, o recall vai a 0,970 e a precisão cai para 0,476.
     - A tensão α × β: baixar o limiar aceita mais falsos positivos (erro Tipo I, α: analistas investigando ataques que não virariam perda) para reduzir os falsos negativos (erro Tipo II, β: perdas não tratadas). Como um FN custa R$ 29.246,99 e um FP custa R$ 3.000, a ANDI deve aceitar um α bem maior. O limiar padrão de 0,5 ignora essa assimetria de custos.
 
@@ -1384,6 +1386,8 @@ PR #25 mergeado em 2026-12-01T01:14:46Z (UTC) por diegocasagrande.
 ### Erros da IA
 
 nenhum identificado
+
+Nota de correção posterior: os registros históricos informam R$ 6.568.607,81 e R$ 4.674.150,02. Em saidas/resultados.json os valores são 6.568.607,805 e 4.674.150,015; no relatório aparecem R$ 6.568.607,80 e R$ 4.674.150,01. Nenhum resultado foi recalculado.
 
 ## Interação 13 — Registro da interação — Etapa 11: Q14 — SMC de risco e decisão
 
@@ -1582,7 +1586,7 @@ Validação: `python main.py --grupo 4` completo; relatório com até 30 página
     - `src/planilha.py`: gera `saidas/resultados.xlsx`, com 52 abas (5 bases e 47 arquivos de `saidas/tabelas/`) mais uma aba "indice".
     - `src/marcadores.py`: resolve marcadores `{{chave|formato}}` em `resultados.json`, com filtros em listas e rastreio de cada número usado.
     - `src/textos_grupo.py`: 14 "Leituras do grupo" e o parecer, como templates. Todos começam com "[RASCUNHO DA IA — revisar pelo grupo]". A IA decidiu marcar também o parecer, que é texto escrito por ela.
-    - `src/relatorio.py`: escreve o relatório técnico (interpretação técnica de cada questão, tabelas e 20 figuras) e o parecer, e converte para DOCX e PDF.
+    - `src/relatorio.py`: escreve o relatório técnico (interpretação técnica de cada questão, tabelas e 21 figuras) e o parecer, e converte para DOCX e PDF.
     - `src/checar_textos.py`: falha com chave inexistente, número digitado fora de marcador, template sem a marca de rascunho, parecer com mais de 1 página ou relatório com mais de 30.
   - Saídas em `relatorio/`: `relatorio_tecnico.{md,docx,pdf}`, `parecer_executivo.{md,docx,pdf}` e `parecer_numeros.csv`.
   - Arquivos alterados: `main.py` (etapa REL; com `--sem-relatorio`, roda só a checagem de chaves), `requirements.txt` (+ playwright 1.65.2 e pypdf 7.2.0), a seção "Ambiente" do `CLAUDE.md` (+ pandoc 3.1.3 e Chromium), `README.md` e `PLANO.md`. O corpo da issue #12 foi ajustado: a planilha ficou em `saidas/resultados.xlsx`, como o prompt pede.
@@ -1661,6 +1665,8 @@ PR #27 mergeado em 2026-12-01T01:34:01Z (UTC) por diegocasagrande.
 ### Erros da IA
 
 no primeiro rascunho, a IA errou uma chave e um filtro nos templates, e usou um separador de filtro (`;`) que conflitava com valores dos dados. Também digitou três números à mão no texto técnico. Todos esses erros foram corrigidos antes do commit, como descrito acima.
+
+Nota de correção posterior: o registro histórico cita 21 figuras no relatório. A figura q14c_convergencia.png foi incorporada à Q14-c, confirmando que o relatório contém 21 figuras.
 
 ## Interação 15 — Registro da interação — Etapa 13 (14A): Preparação do pacote para revisão externa
 
@@ -2193,6 +2199,182 @@ aprovar o registro da interação 20 e o commit 33dc416.
 
 nenhum identificado
 
+## Interação 21 — Registro da interação — Etapa 15: Auditoria final e entrega
+
+Fonte: https://github.com/diegocasagrande/unb-ppca-aedi/issues/15#issuecomment-7365149751 · Issue #15 · PR #42 · Commits: 2beb18e
+
+### Ferramenta
+
+GitHub Copilot (Copilot SDK no VS Code) — modelo não informado nesta sessão
+
+### Data e responsável
+
+02/12/2026 · Silvio Sznifer
+
+### Questão atendida
+
+Auditoria final (entregáveis 1 a 5, Q1–Q15 e Memorial)
+
+### Exigência feita à IA
+
+reproduzir o trabalho em clone limpo, comparar artefatos, preencher o checklist do enunciado e das consistências, registrar falhas e criar a entrega somente se tudo estivesse OK
+
+### Prompt
+
+```text
+Responsável: Silvio Sznifer
+
+Siga o CLAUDE.md. Issue: "Auditoria final e entrega".
+
+1. Clone o repositório numa pasta temporária, crie um .venv limpo, instale requirements.txt e o Chromium do Playwright e rode `python main.py --grupo 4`. Compare com o repositório: os sha256 das 5 bases, todas as tabelas e figuras (byte a byte) e o texto dos PDFs (pdftotext). Relate qualquer diferença.
+2. Checklist do enunciado: 5 bases com as colunas mínimas e as contagens (24, 288, 36); Q1 a Q14 com todos os itens e interpretação; comparação estimado × verdadeiro onde é pedida; relatório com até 30 páginas; parecer com 1 página e sem fórmulas; memorial com os 9 campos, anexos e reflexão; planilha Excel; comando único. Para cada item: OK ou FALHA com evidência.
+3. Consistência: todo número do parecer, das leituras e do memorial confere com resultados.json; as datas são iguais em todos os documentos; o número de páginas e de figuras citado nos textos está correto; não sobrou nenhuma marca "[RASCUNHO" ou "PENDENTE" (se sobrou, liste e NÃO feche a issue). Todas as issues com o rótulo revisao-externa estão fechadas, e cada apontamento de revisao_externa/triagem.md tem um desfecho (corrigido, refutado com evidência ou decidido pelo grupo).
+4. Se tudo estiver OK: crie a tag v1.0-grupo04, gere grupo04.zip (git archive) e anexe-o a um release com `gh release create`.
+Depois, faça o fechamento padrão.
+```
+
+**Prompts de correção/refinamento (na ordem):** nenhum
+
+### Resposta obtida
+
+- Criada a branch `etapa-15-auditoria-entrega` a partir da `main` atual.
+  - Criado `src/auditoria.py` para reproduzir o checklist do enunciado e as consistências.
+  - Gerados `auditoria/checklist_entrega.md`, `auditoria/auditoria.json` e `auditoria/analise_falhas.md`.
+  - Commit `2beb18e` (`feat(auditoria): executa auditoria final e registra falhas (#15)`).
+  - PR: https://github.com/diegocasagrande/unb-ppca-aedi/pull/42.
+
+**Resultados-chave:** - Reprodução em clone limpo de `main`: pipeline concluído em 39,5 s, sem erro.
+  - Ambiente real: Python 3.12.3 e Playwright/Chromium 159; Python 3.13.18 não estava disponível.
+  - Bases: 5 CSV iguais byte a byte.
+  - Contagens: 24 unidades, 288 linhas no painel trimestral e 36 linhas na série mensal; 2965 ataques e 1248 perdas.
+  - 23 tabelas e 2 figuras diferiram byte a byte neste ambiente; `resultados.json` também diferiu sem alterar números exibidos.
+  - Relatório: 17 páginas; parecer: 1 página e sem fórmulas.
+  - Checklist principal, consistência de números, datas, memorial e issues de revisão externa: principalmente OK.
+  - Auditoria geral: FALHA por diferenças ambientais e pelas pendências documentais: R01/R02/R04 sem ressalvas no relatório, literalidade da coleta do memorial, reflexão contraditória, figura de convergência, HTML/CSS temporários e registro completo da auditoria no memorial.
+  - Não foram criados tag, ZIP nem release.
+
+### Verificação
+
+FALHA — reprodução concluída, com diferenças ambientais e pendências documentais listadas no registro
+
+### Decisão do grupo
+
+não criar tag, ZIP nem release enquanto as pendências documentais e ambientais não forem resolvidas
+
+### Erros da IA
+
+- Nenhum erro identificado nos artefatos desta execução; as divergências foram relatadas sem forçar resultados.
+
+## Interação 22 — Registro da interação — Etapa 14: Memorial do Uso de IA
+
+Fonte: https://github.com/diegocasagrande/unb-ppca-aedi/issues/14#issuecomment-7362568055 · Issue #14 · PR #36 · Commits: 5465818, 024d3ab, e4b1dff, cf8c924
+
+Rodapé automático do comentário de registro (literal): _Generated by [Claude Code](https://claude.ai/code)_
+
+### Ferramenta
+
+Claude (claude-opus-5-5) no app Claude (claude.ai), em sessão com execução de código e acesso ao repositório GitHub
+
+### Data e responsável
+
+02/12/2026 · Diego Casagrande
+
+### Questão atendida
+
+Memorial do Uso de IA (entregável 5)
+
+### Exigência feita à IA
+
+montar o memorial só a partir dos registros reais (issues, comentários de revisão do grupo, PRs e commits), com `registro.json` como fonte única, anexos identificados, quatro formatos com o mesmo conteúdo e a lista de pendências, sem preencher nada pelo grupo
+
+### Prompt
+
+```text
+Responsável: Diego Casagrande
+
+Siga o CLAUDE.md. Issue: "Memorial do Uso de IA".
+
+Monte o memorial SÓ a partir dos registros reais: os comentários "Registro da interação" das issues 1 a 14, incluindo as issues de correção com o rótulo revisao-externa, os comentários de verificação e decisão do grupo, os PRs e os commits (use gh issue list --state all, gh issue view N --comments, gh pr list --state merged e git log). A revisão por [OUTRA_IA] é uma interação própria, com a ferramenta dela, o prompt literal de revisao_externa/PROMPT_REVISAO.md e a resposta de revisao_externa/resposta_*.md (que entram também como anexo).
+1. memorial_ia/registro.json é a fonte única, com uma entrada por interação e os 9 campos do enunciado: Ferramenta, Data e responsável, Questão atendida, Exigência feita à IA, Prompt (integral, com os refinamentos na ordem), Resposta obtida, Verificação, Decisão do grupo, Erros da IA. Copie o texto literalmente dos registros. Onde o grupo não preencheu, escreva "PENDENTE" e liste as pendências. NÃO preencha nada por conta própria.
+2. Anexos identificados, em memorial_ia/anexos/: para cada interação, git format-patch dos commits do PR, com nome no padrão "interacao-NN_issue-MM_<assunto>.patch", e um índice anexos/LEIA-ME.md (interação → issue → PR → commits → arquivos).
+3. A partir do registro.json, gere memorial_ia/memorial.md e, dele, memorial.docx e memorial.pdf (mesmo caminho do relatório), além de memorial_ia/registro.xlsx (uma linha por interação). Os quatro formatos devem ter o mesmo conteúdo.
+4. O cabeçalho declara que se trata de uma RECRIAÇÃO feita a partir de prompts elaborados pelo grupo em 30/11/2026 com base numa versão anterior do trabalho. Registre as ferramentas usadas na preparação e na execução com seus nomes/modelos e formas de acesso reais; não presuma Claude Code nem outro produto. Use as datas reais.
+5. A reflexão final (até uma página) é escrita pelo grupo. Deixe a seção com a marca "[A ESCREVER PELO GRUPO]". Declarações e tabelas de papéis entram só se o grupo fornecer o texto.
+6. Valide que os 4 formatos batem entre si (comparação de texto) e liste as pendências.
+Depois, faça o fechamento padrão. Esta interação também entra no memorial: depois do merge, rode de novo apenas os passos 1 e 3.
+```
+
+**Prompts de correção/refinamento (na ordem):** nenhum
+
+### Resposta obtida
+
+- Fontes lidas pela API REST do GitHub (`gh api`):
+    - todas as issues e os PRs de #1 a #35, com os comentários;
+    - os metadados de merge e os commits de cada PR;
+    - o histórico git.
+  - Durante a pausa entre as etapas, a etapa 13 tinha sido feita em outra sessão. As subetapas 14A e 14C foram feitas com o GitHub Copilot e a 14B com o Gemini 4 Carbon, com as correções #29–#34 e o PR #35. Também entrou o PR #28 ("Ajustes e leituras do grupo"). Tudo isso foi incorporado a partir dos registros.
+  - Arquivo criado: `src/memorial.py`, com quatro subcomandos:
+    - `coletar` gera `memorial_ia/registro.json`. São 17 interações, com os 9 campos copiados literalmente: o Prompt inclui os refinamentos; a Resposta obtida inclui "Resultados-chave" e os campos extras do registro; a Verificação e a Decisão do grupo trazem o registro da issue mais as linhas literais do comentário "Revisão do grupo" do PR e a data e o autor do merge. Estão também o cabeçalho, a lista literal de itens DECISÃO DO GRUPO da issue #13 e as pendências.
+    - `anexos` gera 15 arquivos `.patch` (`git format-patch` dos commits de cada interação), 4 cópias `.md` (o prompt e a resposta do Gemini para a interação 16 e a triagem para a 17) e o índice `memorial_ia/anexos/LEIA-ME.md`.
+    - `gerar` produz `memorial.md`, `memorial.docx` e `memorial.pdf` (o mesmo caminho do relatório: pandoc e Playwright/Chromium) e `registro.xlsx`, com uma linha por interação mais as abas de pendências, cabeçalho, ferramentas e decisões da issue #13.
+    - `validar` compara os 4 formatos e lista as pendências.
+  - Arquivos alterados:
+    - `src/relatorio.py`: parâmetro opcional `entrada` em `converter()`, usado pelo memorial. O relatório e o parecer não mudaram (o `.md` e o `resultados.json` ficaram idênticos).
+    - `README.md` (como gerar o memorial) e `PLANO.md`.
+  - O prompt do registro da interação 16 coincide literalmente com `revisao_externa/PROMPT_REVISAO.md`.
+  - Os comentários de registro publicados pela sessão do Claude (interações 01–14) contêm um rodapé automático, `_Generated by [Claude Code](https://claude.ai/code)_`, acrescentado na postagem. Ele foi separado do último campo e guardado literalmente como "rodapé do comentário". O cabeçalho do memorial menciona esse rodapé, sem presumir que a ferramenta fosse o Claude Code.
+  - Commits: `5465818` (`src/memorial.py` e `relatorio.py`), `024d3ab` (`registro.json`), `e4b1dff` (anexos), `cf8c924` (memorial nos 4 formatos, README e PLANO).
+  - PR: https://github.com/diegocasagrande/unb-ppca-aedi/pull/36
+
+**Resultados-chave:** - 17 interações:
+    - 01–14 com o Claude (claude-opus-5-5) no app Claude, em 30/11/2026;
+    - 15 e 17 com o GitHub Copilot (Copilot SDK no VS Code), em 02/12/2026;
+    - 16 com o Gemini 4 Carbon (VS Code), em 02/12/2026.
+  - Validação dos formatos:
+    - `registro.json` → `memorial.md`: os 153 campos (17 × 9) aparecem literalmente;
+    - `registro.json` → `registro.xlsx`: 17 linhas, com todas as células iguais aos campos;
+    - md × docx: 20.709 tokens em cada um, **0 diferenças de conteúdo**. As 8 diferenças são do estilo do marcador de lista "a)" → "a.";
+    - md × pdf (42 páginas): **0 diferenças de conteúdo**. As 61 diferenças são de formatação: 43 quebras de linha ou hífen, 8 marcadores de lista, 6 de ordem de leitura de célula de tabela, 3 cabeçalhos de tabela repetidos na quebra de página e 1 glifo.
+  - `python main.py --grupo 4` continua OK: relatório com 17 páginas, parecer com 1 e `checar_textos` OK.
+  - Pendências (copiadas de `registro.json`):
+    1. Interações 01 e 02: Verificação e Decisão do grupo não preenchidas (sem PR nem comentário de revisão do grupo).
+    2. Interações 15 e 17: o registro informa "GitHub Copilot (Copilot SDK no VS Code)" sem o modelo; o grupo deve informar o modelo usado.
+    3. Cabeçalho: a ferramenta, o modelo e a forma de acesso usados na preparação dos prompts (30/11/2026) não foram informados.
+    4. PR #17: o comentário de revisão do grupo cita "issue #3", mas o PR fecha a issue #2; confirmar.
+    5. Interação 17: os itens DECISÃO DO GRUPO (R01, R02, R04 e R13) listados na issue #13 não têm resposta item a item; o PR #35 foi aprovado com "Pendências do grupo: nenhuma".
+    6. PR #28 ("Ajustes e leituras do grupo", commit 22dfc84): não há registro de interação com IA; o grupo deve confirmar se houve uso de IA nesse PR.
+    7. Reflexão final (até uma página): [A ESCREVER PELO GRUPO].
+    8. Declarações e tabela de papéis: só entram se o grupo fornecer o texto.
+    9. Interação 18 (este memorial, issue #14): entra depois do merge, rodando de novo os passos 1 e 3.
+
+### Verificação
+
+No registro da issue: PENDENTE — preencher pelo grupo
+
+No comentário "Revisão do grupo" de diegocasagrande no PR #36 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/36#issuecomment-7362661212):
+- Escopo revisado: OK
+- Verificação do grupo: OK
+- Conferência dos requisitos: aceite conferidos.
+- Divergências ou erros encontrados: nenhum identificado.
+
+### Decisão do grupo
+
+No registro da issue: PENDENTE — preencher pelo grupo
+
+No comentário "Revisão do grupo" de diegocasagrande no PR #36 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/36#issuecomment-7362661212):
+- Decisão do grupo: aprovar.
+- Pendências do grupo: nenhuma.
+
+PR #36 mergeado em 2026-12-02T23:59:17Z (UTC) por diegocasagrande.
+
+### Erros da IA
+
+1. A primeira versão do parser de campos tinha uma condição confusa e um laço sem efeito. Foi simplificada antes da primeira execução.
+  2. A primeira conversão falhou porque o pandoc leu linhas `---` do conteúdo literal como um bloco YAML. A IA desligou `yaml_metadata_block` (e `tex_math_dollars`, para preservar o TeX literal) só para o memorial.
+  3. O rodapé automático dos comentários tinha sido colado ao campo "Decisão do grupo", e isso quebrou a renderização: títulos `###` apareciam literais no PDF. A IA separou o rodapé num campo próprio, também literal.
+  4. A primeira comparação dos formatos acusava como diferença os artefatos de formatação (traços de tabela, hífens, cabeçalhos repetidos). A IA classificou cada diferença por categoria e confirmou que nenhuma é de conteúdo.
+  5. Um script auxiliar de análise falhou uma vez com `NameError` e foi corrigido em seguida, sem efeito nos arquivos.
+
 ## Itens DECISÃO DO GRUPO listados na issue #13
 
 Fonte: https://github.com/diegocasagrande/unb-ppca-aedi/issues/13#issuecomment-7362167515
@@ -2223,4 +2405,4 @@ Os quatro apontamentos abaixo envolvem escolhas metodológicas ou editoriais leg
 
 ## Reflexão final do grupo
 
-O uso combinado de diferentes IAs foi útil para acelerar implementação, documentação e revisão, mas exigiu verificações humanas rigorosas. Claude Code foi responsável pela maior parte da implementação inicial; o Gemini realizou a revisão independente; e o GitHub Copilot executou a auditoria e o fechamento da documentação. Os principais erros detectados foram arredondamentos em registros históricos, referências incorretas a arquivos e etapas sem anexos completos. Os resultados mudaram em função das correções confirmadas, mas decisões estatísticas e editoriais foram preservadas ou submetidas ao grupo. A principal lição é separar claramente fatos reproduzíveis, decisões registradas e pendências humanas, evitando que validações automáticas substituam a aprovação do grupo.
+O uso combinado de diferentes IAs foi útil para acelerar a implementação, a documentação e a revisão. Claude no app Claude executou a maior parte das interações de implementação. O Gemini realizou a revisão independente. O GitHub Copilot realizou as interações registradas como 15 e 17. A auditoria desta etapa foi executada por Claude no app Claude. Os registros históricos não foram alterados apenas para padronizar arredondamentos ou números de versões anteriores. Os principais erros identificados foram erros de arredondamento em registros históricos, referências incorretas e a ausência de anexos. Nenhum número de saidas/resultados.json mudou na correção da interação 18. A principal lição foi separar claramente resultados reproduzíveis, decisões humanas e pendências documentais.
