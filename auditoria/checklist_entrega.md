@@ -6,12 +6,15 @@ Resultado geral: **FALHA — há pendências; a entrega não foi fechada**
 
 Status: **FALHA**
 
-- git clone -b main em diretório vazio; python main.py --grupo 4 com rc=0 em 39,5 s
+- git clone -b etapa-correcao-pendencias-auditoria em diretório vazio; python main.py --grupo 4 com rc=0 em 27,9 s
+- ambiente reproduzido: Python 3.13.12, packages de requirements.txt e Playwright/Chromium 159
+- Python 3.13.18 fixado no projeto não estava disponível para download nesta máquina
 - bases CSV: 5 arquivos; diferenças byte a byte: 0
-- Tabelas: 23 arquivos diferem byte a byte; figuras: 2 arquivos diferem byte a byte
-- resultados.json: difere de saídas batched no clone neste ambiente; a diferença não muda números exibidos
-- DOCX/PDF/XLSX diferem por metadados/compactação e não são exigidos byte a byte
-- ambiente reproduzido: Python 3.12.3 com requirements.txt; o Playwright/Chromium 159 foi usado; o ambiente de referência fixado como Python 3.13.18 não estava disponível
+- saidas/tabelas: 47 arquivos; diferenças byte a byte: 0
+- saidas/figuras: 21 arquivos; diferenças byte a byte: 0
+- saidas/resultados.json: diferenças byte a byte: 0
+- relatório, parecer e memorial PDF: texto extraído idêntico ao candidato na reprodução
+- DOCX e XLSX podem diferir por metadados/compactação e não são exigidos byte a byte
 
 ## 2. Checklist do enunciado
 
