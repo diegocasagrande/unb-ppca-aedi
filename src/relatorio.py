@@ -417,6 +417,11 @@ def montar_relatorio(R: dict, rastro: list) -> str:
              f"falso alarme em t = {V('q12.d.indices_todos.falsos_alarmes_sigma_sem_o_mes', 'lista')}. **Previsão de 2026** "
              f"(decisão do grupo: índices e σ sem abril/2025): **{V('q12.d.previsao_total_2026', 'int')} ataques**, banda aproximada "
              f"[{V('q12.d.banda_total_2026_aprox_independente.0', 'int')}; {V('q12.d.banda_total_2026_aprox_independente.1', 'int')}].\n")
+    s.append("R01 — hipótese sensível: manter t = 28 na tendência é uma decisão metodológica registrada pelo grupo. "
+             "Os índices sazonais e o desvio residual isolam abril/2025, mas a observação de abril continua influenciando "
+             "o ajuste da tendência; excluir t = 28 também do `np.polyfit` deslocaria a previsão para baixo. "
+             "R02 — a banda de 2026 é uma aproximação da decomposição em duas etapas; ela não incorpora a incerteza "
+             "de estimação da reta nem a covariância anual entre os 12 meses.\n")
     s.append(figura("q12d_previsao", "Modelo de tendência com sazonalidade e previsão de 2026"))
     s.append(leitura("q12", R, rastro))
 
@@ -468,6 +473,7 @@ def montar_relatorio(R: dict, rastro: list) -> str:
                     [("n", "n", "int"), ("media", "Média", "mi"), ("ep_media", "EP", "rs"), ("var95", "VaR 95%", "mi"),
                      ("razao_ep_anterior", "Razão EP", "n2"), ("razao_teorica_raiz_n", "√(n/n_ant.)", "n2")]))
     s.append("A razão entre EPs acompanha √(n/n_anterior): o erro cai como 1/√n.\n")
+    s.append(figura("q14c_convergencia", "Convergência da média, do EP e do VaR 95%"))
     s.append("**(d)** Atual × com controles (formato da Seção 12.7.3):\n")
     s.append(tabela(V, "q14.d.tabela", "metrica", ["Perda média anual", "VaR 95%", "VaR 99%", "CVaR 95%"],
                     [("metrica", "Métrica", None), ("atual", "Atual", "mi"), ("com_controles", "Com controles", "mi"),
@@ -476,6 +482,9 @@ def montar_relatorio(R: dict, rastro: list) -> str:
              f"O SOC entra na frequência (Q11) e na materialização (Q13); além disso, o tempo das unidades sem SOC é multiplicado por "
              f"θ̂_SOC/θ̂_semSOC = {V('q14.a.fator_tempo_soc', 'n3')}, o que reduz p e, via β_tempo = {V('q14.a.beta_tempo', 'n5')}, desloca μ_k "
              "para baixo (severidade menor).\n")
+    s.append("R04 — hipótese conservadora: σ_k histórico é mantido no cenário com controles. "
+             "Essa aproximação não desconta artificialmente a dispersão, e a sensibilidade de ±20% da "
+             "Questão 14-f testa a influência dessa escolha sem mudar a decisão de investir.\n")
     s.append(figura("q14d_atual_vs_controles", "Distribuições atual e com controles"))
     s.append(f"**(e)** Redução média {V('q14.e.reducao_media', 'mi')}; custo {V('q14.e.custo_pacote', 'mi')}; **ROI = {V('q14.e.roi', 'pct0')}**; "
              f"P(controles + custo > atual) = {V('q14.e.p_controles_mais_custo_maior_que_atual', 'pct1')}; custo máximo que se paga "

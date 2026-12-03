@@ -363,6 +363,8 @@ Erro absoluto médio contra S_m: 0,062 (todos) e 0,048 (sem t = 28); a campanha 
 
 **(d)** Índices sem t = 28: abril/2025 a 4,80σ (σ global) e **8,60σ** (σ sem o mês); alarmes: 28; falsos alarmes: nenhum. Com índices de todos os meses e σ sem o mês, há falso alarme em t = 16. **Previsão de 2026** (decisão do grupo: índices e σ sem abril/2025): **1.153 ataques**, banda aproximada [1.094; 1.212].
 
+R01 — hipótese sensível: manter t = 28 na tendência é uma decisão metodológica registrada pelo grupo. Os índices sazonais e o desvio residual isolam abril/2025, mas a observação de abril continua influenciando o ajuste da tendência; excluir t = 28 também do `np.polyfit` deslocaria a previsão para baixo. R02 — a banda de 2026 é uma aproximação da decomposição em duas etapas; ela não incorpora a incerteza de estimação da reta nem a covariância anual entre os 12 meses.
+
 ![Modelo de tendência com sazonalidade e previsão de 2026](../saidas/figuras/q12d_previsao.png)
 
 
@@ -455,6 +457,8 @@ Erro absoluto médio contra S_m: 0,062 (todos) e 0,048 (sem t = 28); a campanha 
 
 A razão entre EPs acompanha √(n/n_anterior): o erro cai como 1/√n.
 
+![Convergência da média, do EP e do VaR 95%](../saidas/figuras/q14c_convergencia.png)
+
 **(d)** Atual × com controles (formato da Seção 12.7.3):
 
 | Métrica | Atual | Com controles | Redução | % |
@@ -465,6 +469,8 @@ A razão entre EPs acompanha √(n/n_anterior): o erro cai como 1/√n.
 | CVaR 95% | R$ 42,49 mi | R$ 13,32 mi | R$ 29,17 mi | 68,7% |
 
 P(> R$ 30 mi) cai de 94,0% para 0,0%. O SOC entra na frequência (Q11) e na materialização (Q13); além disso, o tempo das unidades sem SOC é multiplicado por θ̂_SOC/θ̂_semSOC = 0,338, o que reduz p e, via β_tempo = 0,02254, desloca μ_k para baixo (severidade menor).
+
+R04 — hipótese conservadora: σ_k histórico é mantido no cenário com controles. Essa aproximação não desconta artificialmente a dispersão, e a sensibilidade de ±20% da Questão 14-f testa a influência dessa escolha sem mudar a decisão de investir.
 
 ![Distribuições atual e com controles](../saidas/figuras/q14d_atual_vs_controles.png)
 
