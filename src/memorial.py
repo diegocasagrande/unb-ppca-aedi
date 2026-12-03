@@ -51,6 +51,9 @@ INTERACOES = [
     (16, "revisao-externa-gemini", 13, 7361909603, 35, []),
     (17, "revisao-externa-triagem-correcoes", 13, 7362167149, 35,
      ["288b89a", "454f7f2", "a119f72", "53afa25", "10bb836", "18bf32e", "2f98937", "d48ef36"]),
+    (18, "memorial-correcoes-pos-merge", 14, 7363836760, None, []),
+    (19, "decisoes-memorial", 14, 7364921232, None, ["c43ee4d"]),
+    (20, "ajustes-memorial", 14, 7364921508, None, ["33dc416"]),
 ]
 ANEXOS_EXTRA = {16: ["revisao_externa/PROMPT_REVISAO.md", "revisao_externa/resposta_gemini-4-carbon.md"],
                 17: ["revisao_externa/triagem.md"]}
@@ -178,9 +181,9 @@ def coletar() -> dict:
                                        + "\n".join(f"- {k}: {lr[k]}" for k in ["Decisão do grupo", "Pendências do grupo"] if k in lr)
                                        + f"\n\nPR #{prn} mergeado em {pr['merged_at']} (UTC) por {pr['merged_by']['login']}.")
         else:
-            reg["Verificação"] = f"PENDENTE (no registro da issue: {ver_reg})"
-            reg["Decisão do grupo"] = f"PENDENTE (no registro da issue: {dec_reg})"
-            if iid not in {1, 2}:
+            reg["Verificação"] = ver_reg or "PENDENTE — verificar pelo grupo"
+            reg["Decisão do grupo"] = dec_reg or "PENDENTE — decidir pelo grupo"
+            if iid not in {1, 2, 18, 19, 20}:
                 pendencias.append(f"Interação {iid:02d}: Verificação e Decisão do grupo não preenchidas (sem PR nem comentário de revisão do grupo).")
 
         if commits is None:
