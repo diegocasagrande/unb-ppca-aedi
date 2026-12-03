@@ -51,6 +51,9 @@ O grupo confirmou que o PR #28 teve apoio de IA, com controle e comando humanos.
 | 15 | Registro da interação — Etapa 13 (14A): Preparação do pacote para revisão externa | #13 | #35 | 97fc119 |
 | 16 | Registro da interação — Etapa 13 (14B): Revisão independente por outra IA | #13 | #35 | — |
 | 17 | Registro da interação — Etapa 13 (14C): Triagem independente e correções da revisão externa | #13 | #35 | 288b89a, 454f7f2, a119f72, 53afa25, 10bb836, 18bf32e, 2f98937, d48ef36 |
+| 18 | Registro da interação — Etapa 14C: Correções pós-merge do Memorial | #14 | — | — |
+| 19 | Registro da interação — Interação 19: Decisões humanas R01, R02, R04 e R13 | #14 | — | c43ee4d |
+| 20 | Registro da interação — Interação 20: Ajustes finais do Memorial | #14 | — | 33dc416 |
 
 Os anexos identificados (patches dos commits e textos integrais) estão em `memorial_ia/anexos/`, com o índice em `memorial_ia/anexos/LEIA-ME.md`.
 
@@ -2021,6 +2024,174 @@ PR #35 mergeado em 2026-12-02T23:39:14Z (UTC) por diegocasagrande.
 
 1. No primeiro script auxiliar em memória para reproduzir o cálculo de `R04`, uma variável local `C` sombreou o operador `C(...)` do Patsy (`PatsyError`), corrigido na hora renomeando a variável local para `ctrl_d`.
   2. Na primeira tentativa de postar este comentário via script Python inline, chaves de expansão de extensões dentro de uma f-string levantaram `NameError` antes da chamada à API; corrigido usando concatenação simples de strings. Nenhum erro nos arquivos do repositório.
+
+## Interação 18 — Registro da interação — Etapa 14C: Correções pós-merge do Memorial
+
+Fonte: https://github.com/diegocasagrande/unb-ppca-aedi/issues/14#issuecomment-7363836760 · Issue #14 · PR — (commit direto na main) · Commits: —
+
+### Ferramenta
+
+Gemini 4 Carbon (VS Code)
+
+### Data e responsável
+
+02/12/2026 · Silvio Sznifer
+
+### Questão atendida
+
+Memorial do Uso de IA — entregável 5
+
+### Exigência feita à IA
+
+corrigir os registros históricos do Memorial, inserir a reflexão do grupo e regenerar os formatos derivados após o merge do PR #36
+
+### Prompt
+
+```text
+Responsável: Diego Casagrande
+
+Após o merge do PR #36, complete a correção do Memorial do Uso de IA.
+Insira as decisões humanas fornecidas pelo grupo para R01, R02, R04 e R13, preserve a proveniência dos registros históricos, preencha a reflexão do grupo e regenere registro.json, memorial.md, memorial.docx, memorial.pdf e registro.xlsx.
+Não invente responsáveis, ferramentas, decisões ou resultados.
+```
+
+**Prompts de correção/refinamento (na ordem):** nenhum
+
+### Resposta obtida
+
+- A interação foi registrada na Issue #14 para registrar a correção pós-merge do Memorial.
+  - Foram tratados R01, R02, R04 e R13 com as decisões humanas fornecidas pelo grupo.
+  - Os formatos derivados do Memorial foram preparados para regeneração.
+  - Os commits associados às decisões e ajustes foram identificados como c43ee4d e 33dc416.
+
+**Resultados-chave:** - R01: manter t = 28 na tendência da Q12-d.
+  - R02: manter a banda aproximada clássica da Q12-d.
+  - R04: manter sigma_k histórico como hipótese conservadora na Q14.
+  - R13: manter a redação atual do Parecer Executivo.
+
+### Verificação
+
+OK — decisões conferidas pelo grupo e commits associados identificados.
+
+### Decisão do grupo
+
+aprovar o registro desta interação com controle humano.
+
+### Erros da IA
+
+nenhum novo erro foi identificado nesta descrição; decisões e resultados devem ser conferidos contra os commits e o registro literário das issues.
+
+## Interação 19 — Registro da interação — Interação 19: Decisões humanas R01, R02, R04 e R13
+
+Fonte: https://github.com/diegocasagrande/unb-ppca-aedi/issues/14#issuecomment-7364921232 · Issue #14 · PR — (commit direto na main) · Commits: c43ee4d
+
+### Ferramenta
+
+Gemini 4 Carbon (VS Code)
+
+### Data e responsável
+
+02/12/2026 · Diego Casagrande
+
+### Questão atendida
+
+Memorial do Uso de IA — decisões humanas R01, R02, R04 e R13
+
+### Exigência feita à IA
+
+registrar as decisões humanas fornecidas pelo grupo e consolidá-las no memorial
+
+### Prompt
+
+```text
+Responsável: Diego Casagrande
+
+Consolidar no Memorial do Uso de IA as decisões do grupo:
+- R01: manter t = 28 na tendência da Q12-d;
+- R02: manter a banda aproximada clássica da Q12-d;
+- R04: manter sigma_k histórico como hipótese conservadora na Q14;
+- R13: manter a redação atual do Parecer Executivo.
+
+Usar commit c43ee4d como evidência desta consolidação e manter os resultados existentes em saidas/resultados.json.
+```
+
+**Prompts de correção/refinamento (na ordem):** nenhum
+
+### Resposta obtida
+
+- O commit c43ee4d (mensagem “decisoes”) consolidou as decisões humanas no Memorial e regenerou os arquivos derivados.
+  - O commit permanece na main e não altera os números de saidas/resultados.json para forçar os documentos.
+  - O uso de IA ocorreu com controle e comando humanos.
+
+**Resultados-chave:** - R01: manter t = 28 na tendência.
+  - R02: manter a banda aproximada clássica.
+  - R04: manter sigma_k histórico conservador.
+  - R13: manter o parecer atual.
+
+### Verificação
+
+OK — decisões conferidas contra o conteúdo aprovado pelo grupo.
+
+### Decisão do grupo
+
+aprovar o registro da interação 19 e o commit c43ee4d.
+
+### Erros da IA
+
+nenhum identificado
+
+## Interação 20 — Registro da interação — Interação 20: Ajustes finais do Memorial
+
+Fonte: https://github.com/diegocasagrande/unb-ppca-aedi/issues/14#issuecomment-7364921508 · Issue #14 · PR — (commit direto na main) · Commits: 33dc416
+
+### Ferramenta
+
+GitHub Copilot (Copilot SDK no VS Code) — Claude Opus 5.5
+
+### Data e responsável
+
+02/12/2026 · Diego Casagrande
+
+### Questão atendida
+
+Memorial do Uso de IA — ajustes pós-decisões
+
+### Exigência feita à IA
+
+registrar e aplicar os ajustes finais do Memorial associados ao commit 33dc416
+
+### Prompt
+
+```text
+Responsável: Diego Casagrande
+
+Consolidar os ajustes finais do Memorial associados ao commit 33dc416 (mensagem “ajustes”), verificando os arquivos alterados e regenerando os formatos derivados.
+O grupo confirma que houve uso de IA, com controle humano, nesta interação.
+Não alterar retroativamente os registros literais das issues históricas.
+```
+
+**Prompts de correção/refinamento (na ordem):** nenhum
+
+### Resposta obtida
+
+- O commit 33dc416 alterou src/memorial.py e os formatos derivados do Memorial.
+  - Os ajustes foram feitos sob controle humano e registrados no Memorial.
+  - O uso de IA foi confirmado pelo grupo para esta interação.
+
+**Resultados-chave:** - Memorial atualizado com decisões humanas, declaração e responsáveis registrados.
+  - Arquivos derivados MD, DOCX, PDF e XLSX preparados para consistência.
+
+### Verificação
+
+OK — arquivos alterados pelo commit foram conferidos.
+
+### Decisão do grupo
+
+aprovar o registro da interação 20 e o commit 33dc416.
+
+### Erros da IA
+
+nenhum identificado
 
 ## Itens DECISÃO DO GRUPO listados na issue #13
 
