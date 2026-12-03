@@ -289,8 +289,6 @@ atualize o claude.md com a versão disponível e siga normalmente
 
 ### Verificação
 
-No registro da issue: PENDENTE — preencher pelo grupo
-
 No comentário "Revisão do grupo" de diegocasagrande no PR #16 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/16#issuecomment-7296149223):
 - Escopo revisado: OK
 - Verificação do grupo: OK
@@ -298,8 +296,6 @@ No comentário "Revisão do grupo" de diegocasagrande no PR #16 (https://github.
 - Divergências ou erros encontrados: nenhum identificado.
 
 ### Decisão do grupo
-
-No registro da issue: PENDENTE — preencher pelo grupo
 
 No comentário "Revisão do grupo" de diegocasagrande no PR #16 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/16#issuecomment-7296149223):
 - Decisão do grupo: aprovar.
@@ -412,8 +408,6 @@ Validação: rode comparar_com_biblioteca. Referência: KS com p-valores entre 0
 
 ### Verificação
 
-No registro da issue: PENDENTE — preencher pelo grupo
-
 No comentário "Revisão do grupo" de diegocasagrande no PR #17 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/17#issuecomment-7296487865):
 - Escopo revisado: OK
 - Verificação do grupo: OK
@@ -421,8 +415,6 @@ No comentário "Revisão do grupo" de diegocasagrande no PR #17 (https://github.
 - Divergências ou erros encontrados: nenhum identificado.
 
 ### Decisão do grupo
-
-No registro da issue: PENDENTE — preencher pelo grupo
 
 No comentário "Revisão do grupo" de diegocasagrande no PR #17 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/17#issuecomment-7296487865):
 - Decisão do grupo: aprovar.
@@ -522,8 +514,6 @@ Se algum hash não bater, compare a sua ordem de sorteios com a especificação 
 
 ### Verificação
 
-No registro da issue: PENDENTE — preencher pelo grupo
-
 No comentário "Revisão do grupo" de diegocasagrande no PR #18 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/18#issuecomment-7296606136):
 - Escopo revisado: OK
 - Verificação do grupo: OK
@@ -531,8 +521,6 @@ No comentário "Revisão do grupo" de diegocasagrande no PR #18 (https://github.
 - Divergências ou erros encontrados: nenhum identificado.
 
 ### Decisão do grupo
-
-No registro da issue: PENDENTE — preencher pelo grupo
 
 No comentário "Revisão do grupo" de diegocasagrande no PR #18 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/18#issuecomment-7296606136):
 - Decisão do grupo: aprovar.
@@ -636,8 +624,6 @@ Referência: k = 11; mediana geral R$ 29.734; DDoS com o maior CV (2,27); assime
 
 ### Verificação
 
-No registro da issue: PENDENTE — preencher pelo grupo
-
 No comentário "Revisão do grupo" de diegocasagrande no PR #19 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/19#issuecomment-7296737481):
 - Escopo revisado: OK
 - Verificação do grupo: OK
@@ -645,8 +631,6 @@ No comentário "Revisão do grupo" de diegocasagrande no PR #19 (https://github.
 - Divergências ou erros encontrados: nenhum identificado.
 
 ### Decisão do grupo
-
-No registro da issue: PENDENTE — preencher pelo grupo
 
 No comentário "Revisão do grupo" de diegocasagrande no PR #19 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/19#issuecomment-7296737481):
 - Decisão do grupo: aprovar.
@@ -748,8 +732,6 @@ Referência: VPP de 0,626 que cai para 0,380 com a prevalência pela metade; uni
 
 ### Verificação
 
-No registro da issue: PENDENTE — preencher pelo grupo
-
 No comentário "Revisão do grupo" de diegocasagrande no PR #20 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/20#issuecomment-7296873049):
 - Escopo revisado: OK
 - Verificação do grupo: OK
@@ -757,8 +739,6 @@ No comentário "Revisão do grupo" de diegocasagrande no PR #20 (https://github.
 - Divergências ou erros encontrados: nenhum identificado.
 
 ### Decisão do grupo
-
-No registro da issue: PENDENTE — preencher pelo grupo
 
 No comentário "Revisão do grupo" de diegocasagrande no PR #20 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/20#issuecomment-7296873049):
 - Decisão do grupo: aprovar.
@@ -867,8 +847,6 @@ Referência: ICs com SOC [4,39; 5,01] e sem SOC [13,27; 14,51], ambos sem conter
 
 ### Verificação
 
-No registro da issue: PENDENTE — preencher pelo grupo
-
 No comentário "Revisão do grupo" de diegocasagrande no PR #21 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/21#issuecomment-7296969241):
 - Escopo revisado: OK
 - Verificação do grupo: OK
@@ -876,8 +854,6 @@ No comentário "Revisão do grupo" de diegocasagrande no PR #21 (https://github.
 - Divergências ou erros encontrados: nenhum identificado.
 
 ### Decisão do grupo
-
-No registro da issue: PENDENTE — preencher pelo grupo
 
 No comentário "Revisão do grupo" de diegocasagrande no PR #21 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/21#issuecomment-7296969241):
 - Decisão do grupo: aprovar.
@@ -1004,8 +980,6 @@ Referência: β1 = 0,01661 (+1,68%/h); R² = 0,052; F = 68,44; IC [0,0127; 0,020
 
 ### Verificação
 
-No registro da issue: PENDENTE — preencher pelo grupo
-
 No comentário "Revisão do grupo" de diegocasagrande no PR #22 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/22#issuecomment-7297047763):
 - Escopo revisado: OK
 - Verificação do grupo: OK
@@ -1013,8 +987,6 @@ No comentário "Revisão do grupo" de diegocasagrande no PR #22 (https://github.
 - Divergências ou erros encontrados: nenhum identificado.
 
 ### Decisão do grupo
-
-No registro da issue: PENDENTE — preencher pelo grupo
 
 No comentário "Revisão do grupo" de diegocasagrande no PR #22 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/22#issuecomment-7297047763):
 - Decisão do grupo: aprovar.
@@ -1142,8 +1114,6 @@ Referência: servicos 0,564; patch −0,146; treino −0,325; soc −1,534; trim
 
 ### Verificação
 
-No registro da issue: PENDENTE — preencher pelo grupo
-
 No comentário "Revisão do grupo" de diegocasagrande no PR #23 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/23#issuecomment-7297130171):
 - Escopo revisado: OK
 - Verificação do grupo: OK
@@ -1151,8 +1121,6 @@ No comentário "Revisão do grupo" de diegocasagrande no PR #23 (https://github.
 - Divergências ou erros encontrados: nenhum identificado.
 
 ### Decisão do grupo
-
-No registro da issue: PENDENTE — preencher pelo grupo
 
 No comentário "Revisão do grupo" de diegocasagrande no PR #23 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/23#issuecomment-7297130171):
 - Decisão do grupo: aprovar.
@@ -1248,8 +1216,6 @@ Referência: α ≈ 0,11; previsão de 1.153 ataques em 2026; abril/2025 a 8,6σ
 
 ### Verificação
 
-No registro da issue: PENDENTE — preencher pelo grupo
-
 No comentário "Revisão do grupo" de diegocasagrande no PR #24 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/24#issuecomment-7297210287):
 - Escopo revisado: OK
 - Verificação do grupo: OK
@@ -1257,8 +1223,6 @@ No comentário "Revisão do grupo" de diegocasagrande no PR #24 (https://github.
 - Divergências ou erros encontrados: nenhum identificado.
 
 ### Decisão do grupo
-
-No registro da issue: PENDENTE — preencher pelo grupo
 
 No comentário "Revisão do grupo" de diegocasagrande no PR #24 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/24#issuecomment-7297210287):
 - Decisão do grupo: aprovar.
@@ -1365,8 +1329,6 @@ Referência: todos os ICs contêm o valor programado; LR das dummies com p = 0,5
 
 ### Verificação
 
-No registro da issue: PENDENTE — preencher pelo grupo
-
 No comentário "Revisão do grupo" de diegocasagrande no PR #25 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/25#issuecomment-7297268150):
 - Escopo revisado: OK
 - Verificação do grupo: OK
@@ -1374,8 +1336,6 @@ No comentário "Revisão do grupo" de diegocasagrande no PR #25 (https://github.
 - Divergências ou erros encontrados: nenhum identificado.
 
 ### Decisão do grupo
-
-No registro da issue: PENDENTE — preencher pelo grupo
 
 No comentário "Revisão do grupo" de diegocasagrande no PR #25 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/25#issuecomment-7297268150):
 - Decisão do grupo: aprovar.
@@ -1518,8 +1478,6 @@ Referência: 1.192 ataques e 493 perdas/ano; média R$ 34,93 mi; VaR95 R$ 40,74 
 
 ### Verificação
 
-No registro da issue: PENDENTE — preencher pelo grupo
-
 No comentário "Revisão do grupo" de diegocasagrande no PR #26 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/26#issuecomment-7297393973):
 - Escopo revisado: OK
 - Verificação do grupo: OK
@@ -1527,8 +1485,6 @@ No comentário "Revisão do grupo" de diegocasagrande no PR #26 (https://github.
 - Divergências ou erros encontrados: nenhum identificado.
 
 ### Decisão do grupo
-
-No registro da issue: PENDENTE — preencher pelo grupo
 
 No comentário "Revisão do grupo" de diegocasagrande no PR #26 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/26#issuecomment-7297393973):
 - Decisão do grupo: aprovar.
@@ -1644,8 +1600,6 @@ Validação: `python main.py --grupo 4` completo; relatório com até 30 página
 
 ### Verificação
 
-No registro da issue: PENDENTE — preencher pelo grupo
-
 No comentário "Revisão do grupo" de diegocasagrande no PR #27 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/27#issuecomment-7297646948):
 - Escopo revisado: OK
 - Verificação do grupo: OK
@@ -1653,8 +1607,6 @@ No comentário "Revisão do grupo" de diegocasagrande no PR #27 (https://github.
 - Divergências ou erros encontrados: nenhum identificado.
 
 ### Decisão do grupo
-
-No registro da issue: PENDENTE — preencher pelo grupo
 
 No comentário "Revisão do grupo" de diegocasagrande no PR #27 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/27#issuecomment-7297646948):
 - Decisão do grupo: aprovar.
@@ -1740,8 +1692,6 @@ Prepare uma revisão independente do trabalho por [OUTRA_IA]:
 
 ### Verificação
 
-No registro da issue: PENDENTE — preencher pelo grupo
-
 No comentário "Revisão do grupo" de diegocasagrande no PR #35 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/35#issuecomment-7362262375):
 - Escopo revisado: OK
 - Verificação do grupo: OK
@@ -1749,8 +1699,6 @@ No comentário "Revisão do grupo" de diegocasagrande no PR #35 (https://github.
 - Divergências ou erros encontrados: nenhum identificado.
 
 ### Decisão do grupo
-
-No registro da issue: PENDENTE — preencher pelo grupo
 
 No comentário "Revisão do grupo" de diegocasagrande no PR #35 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/35#issuecomment-7362262375):
 - Decisão do grupo: aprovar.
@@ -1908,8 +1856,6 @@ Liste explicitamente qualquer aspecto (por exemplo, execução dinâmica do bin�
 
 ### Verificação
 
-No registro da issue: PENDENTE — preencher pelo grupo
-
 No comentário "Revisão do grupo" de diegocasagrande no PR #35 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/35#issuecomment-7362262375):
 - Escopo revisado: OK
 - Verificação do grupo: OK
@@ -1917,8 +1863,6 @@ No comentário "Revisão do grupo" de diegocasagrande no PR #35 (https://github.
 - Divergências ou erros encontrados: nenhum identificado.
 
 ### Decisão do grupo
-
-No registro da issue: PENDENTE — preencher pelo grupo
 
 No comentário "Revisão do grupo" de diegocasagrande no PR #35 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/35#issuecomment-7362262375):
 - Decisão do grupo: aprovar.
@@ -2008,8 +1952,6 @@ Siga o CLAUDE.md. Issue: "Validação por outra IA". A resposta de [OUTRA_IA] es
 
 ### Verificação
 
-No registro da issue: PENDENTE — preencher pelo grupo
-
 No comentário "Revisão do grupo" de diegocasagrande no PR #35 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/35#issuecomment-7362262375):
 - Escopo revisado: OK
 - Verificação do grupo: OK
@@ -2017,8 +1959,6 @@ No comentário "Revisão do grupo" de diegocasagrande no PR #35 (https://github.
 - Divergências ou erros encontrados: nenhum identificado.
 
 ### Decisão do grupo
-
-No registro da issue: PENDENTE — preencher pelo grupo
 
 No comentário "Revisão do grupo" de diegocasagrande no PR #35 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/35#issuecomment-7362262375):
 - Decisão do grupo: aprovar.
@@ -2345,8 +2285,6 @@ Depois, faça o fechamento padrão. Esta interação também entra no memorial: 
 
 ### Verificação
 
-No registro da issue: PENDENTE — preencher pelo grupo
-
 No comentário "Revisão do grupo" de diegocasagrande no PR #36 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/36#issuecomment-7362661212):
 - Escopo revisado: OK
 - Verificação do grupo: OK
@@ -2354,8 +2292,6 @@ No comentário "Revisão do grupo" de diegocasagrande no PR #36 (https://github.
 - Divergências ou erros encontrados: nenhum identificado.
 
 ### Decisão do grupo
-
-No registro da issue: PENDENTE — preencher pelo grupo
 
 No comentário "Revisão do grupo" de diegocasagrande no PR #36 (https://github.com/diegocasagrande/unb-ppca-aedi/pull/36#issuecomment-7362661212):
 - Decisão do grupo: aprovar.

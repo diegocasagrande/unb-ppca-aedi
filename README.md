@@ -54,6 +54,8 @@ Todo número do relatório e do parecer é lido de `saidas/resultados.json` por 
 
 O memorial não roda pelo `main.py`, porque lê os registros no GitHub. Ele é gerado por `src/memorial.py`, com `gh` autenticado:
 
+O `registro.json` preserva o texto original. As versões geradas omitem o marcador de preenchimento da issue quando o comentário de revisão do grupo já responde explicitamente ao campo correspondente, sem alterar prompts nem citações históricas.
+
 ```bash
 .venv/bin/python -m src.memorial coletar   # memorial_ia/registro.json, fonte única, copiada dos registros das issues e PRs
 .venv/bin/python -m src.memorial anexos    # memorial_ia/anexos/: patches dos commits de cada interação e LEIA-ME.md
