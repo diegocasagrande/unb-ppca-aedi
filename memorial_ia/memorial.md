@@ -1527,7 +1527,7 @@ Siga o CLAUDE.md. Issue: "Relatório técnico, parecer (Q15) e planilha Excel".
 
 1. saidas/resultados.xlsx: as 5 bases e todas as tabelas de saidas/tabelas/, uma aba por arquivo, gerada pelo main.py.
 2. src/relatorio.py gera relatorio/relatorio_tecnico.md e relatorio/parecer_executivo.md a partir de saidas/resultados.json, com TODOS os números vindos dos resultados (f-strings). Nada de número digitado. Converta para DOCX (pandoc) e PDF (pandoc → HTML → Playwright/Chromium em A4). As figuras entram com caminho relativo à pasta relatorio/ (../saidas/figuras/…), e o pandoc recebe --resource-path com a pasta do .md e a raiz. O relatório vai de Q1 a Q14, até 30 páginas; o parecer tem uma página, sem fórmulas, e responde às três perguntas da diretoria: perda esperada e cauda (VaR e CVaR); decisão sobre o pacote, com ROI e redução de cauda; e pelo menos três limitações (Seção 12.7). A data de entrega é 09/12/2026.
-3. Textos interpretativos: escreva a interpretação técnica de cada questão no contexto da ANDI. As seções "Leitura do grupo" ficam em src/textos_grupo.py como TEMPLATES com marcadores dos resultados (nunca valores fixos). Comece cada uma com um rascunho marcado "[RASCUNHO DA IA — revisar pelo grupo]". O grupo reescreve; você não remove essa marca por conta própria.
+3. Textos interpretativos: escreva a interpretação técnica de cada questão no contexto da ANDI. As seções "Leitura do grupo" ficam em src/textos_grupo.py como TEMPLATES com marcadores dos resultados (nunca valores fixos). Comece cada uma com um rascunho marcado "[trecho omitido; original no registro.json]". O grupo reescreve; você não remove essa marca por conta própria.
 4. Crie src/checar_textos.py, rodado pelo main.py: falha se algum template citar uma chave inexistente em resultados.json ou se o parecer passar de uma página.
 5. Não afirme "recálculo independente em Excel" nem nenhuma validação manual que não tenha ocorrido.
 
@@ -1541,7 +1541,7 @@ Validação: `python main.py --grupo 4` completo; relatório com até 30 página
 - Arquivos criados:
     - `src/planilha.py`: gera `saidas/resultados.xlsx`, com 52 abas (5 bases e 47 arquivos de `saidas/tabelas/`) mais uma aba "indice".
     - `src/marcadores.py`: resolve marcadores `{{chave|formato}}` em `resultados.json`, com filtros em listas e rastreio de cada número usado.
-    - `src/textos_grupo.py`: 14 "Leituras do grupo" e o parecer, como templates. Todos começam com "[RASCUNHO DA IA — revisar pelo grupo]". A IA decidiu marcar também o parecer, que é texto escrito por ela.
+    - `src/textos_grupo.py`: 14 "Leituras do grupo" e o parecer, como templates. Todos começam com "[trecho omitido; original no registro.json]". A IA decidiu marcar também o parecer, que é texto escrito por ela.
     - `src/relatorio.py`: escreve o relatório técnico (interpretação técnica de cada questão, tabelas e 21 figuras) e o parecer, e converte para DOCX e PDF.
     - `src/checar_textos.py`: falha com chave inexistente, número digitado fora de marcador, template sem a marca de rascunho, parecer com mais de 1 página ou relatório com mais de 30.
   - Saídas em `relatorio/`: `relatorio_tecnico.{md,docx,pdf}`, `parecer_executivo.{md,docx,pdf}` e `parecer_numeros.csv`.

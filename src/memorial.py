@@ -316,8 +316,12 @@ def campos_para_exibicao(interacao: int, campos: dict[str, str]) -> dict[str, st
         resposta = re.search(rf"(?m)^- {rotulo}:[ \t]*([^\n]+)$", revisao)
         if resposta and resposta[1].strip() and not resposta[1].strip().upper().startswith("PENDENTE"):
             exibidos[campo] = revisao
-    if interacao in (1, 17, 22) and "PENDENTE" in campos["Prompt"]:
-        exibidos["Prompt"] = campos["Prompt"].replace("PENDENTE", "[trecho omitido; original no registro.json]")
+    omissao = "[trecho omitido; original no registro.json]"
+    if interacao in (1, 17, 22):
+        exibidos["Prompt"] = campos["Prompt"].replace("PENDENTE", omissao)
+    elif interacao == 14:
+        for campo in ("Prompt", "Resposta obtida"):
+            exibidos[campo] = campos[campo].replace("[RASCUNHO DA IA — revisar pelo grupo]", omissao)
     return exibidos
 
 
